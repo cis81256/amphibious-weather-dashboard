@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import type { BeachAssessment, DailySnapshot } from './types';
-import { loadLatestAssessment } from './lib/dataLoader';
+import { isDataStaleForTaipei0600, loadLatestAssessment, triggerRemoteRefresh } from './lib/dataLoader';
 import { exportDashboardToPng } from './lib/exportImage';
 import { HeaderBar } from './components/HeaderBar';
 import { Coastline3DMap, type Coastline3DMapHandle } from './components/Coastline3DMap';
@@ -15,18 +15,46 @@ export default function App() {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [isExporting, setIsExporting] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [autoRefreshMsg, setAutoRefreshMsg] = useState<string | null>(null);
 
   const dashboardRef = useRef<HTMLDivElement | null>(null);
   const mapHandleRef = useRef<Coastline3DMapHandle | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     loadLatestAssessment()
-      .then((data) => {
+      .then(async (data) => {
+        if (cancelled) return;
         setSnapshot(data);
+
+        // 前台偵測：若資料早於最新一次台灣時間 06:00，自動觸發雲端補抓更新
+        if (isDataStaleForTaipei0600(data.generated_at)) {
+          setAutoRefreshMsg('偵測到資料早於今日 06:00，正在自動連線中央氣象署抓取最新數據...');
+          const res = await triggerRemoteRefresh(false);
+          if (cancelled) return;
+          if (res.ok) {
+            const fresh = await loadLatestAssessment();
+            if (!cancelled) {
+              setSnapshot(fresh);
+              setAutoRefreshMsg(res.updated ? '✅ 已自動連線中央氣象署更新為今日最新資料！' : null);
+              if (res.updated) {
+                setTimeout(() => setAutoRefreshMsg(null), 5000);
+              }
+            }
+          } else {
+            // 若 Edge Function 尚未部署，不干擾正常瀏覽，僅顯示溫和提示
+            setAutoRefreshMsg(null);
+          }
+        }
       })
       .catch((err) => {
-        setError(err instanceof Error ? err.message : '資料載入失敗');
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : '資料載入失敗');
+        }
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleToggleExpand = useCallback((beachId: string) => {
@@ -115,6 +143,15 @@ export default function App() {
         />
 
         <main className="max-w-[1600px] mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-5">
+          {autoRefreshMsg && (
+            <div
+              className="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-200"
+              data-export-ignore="true"
+            >
+              {autoRefreshMsg}
+            </div>
+          )}
+
           {/* 今日綜評大字橫幅 */}
           <div className="rounded-xl border border-sky-500/30 bg-[#0a1426] px-4 py-3 text-sm sm:text-base text-slate-100 leading-relaxed">
             <span className="font-bold text-sky-400 mr-2">今日綜評：</span>

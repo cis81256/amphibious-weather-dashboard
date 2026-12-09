@@ -121,6 +121,78 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
   return res.json();
 }
 
+/**
+ * 判斷目前資料是否早於「最新一次台灣時間 06:00」基準：
+ * - 若現在台灣時間 >= 06:00，基準為「今日 06:00」
+ * - 若現在台灣時間 < 06:00，基準為「昨日 06:00」
+ */
+export function isDataStaleForTaipei0600(generatedAtIso: string): boolean {
+  try {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hour12: false
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(now).map((p) => [p.type, p.value]));
+    const today0600 = new Date(`${parts.year}-${parts.month}-${parts.day}T06:00:00+08:00`);
+    const cutoff = parseInt(parts.hour, 10) >= 6
+      ? today0600
+      : new Date(today0600.getTime() - 24 * 60 * 60 * 1000);
+    return new Date(generatedAtIso).getTime() < cutoff.getTime();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 呼叫 Supabase Edge Function (refresh-assessment) 執行即時氣象抓取與入庫
+ */
+export async function triggerRemoteRefresh(force = false): Promise<{
+  ok: boolean;
+  updated: boolean;
+  message: string;
+}> {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return { ok: false, updated: false, message: '未設定 Supabase 連線資訊' };
+  }
+
+  try {
+    const headers: Record<string, string> = {
+      apikey: supabaseAnonKey,
+      'Content-Type': 'application/json'
+    };
+    if (supabaseAnonKey.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${supabaseAnonKey}`;
+    }
+    const res = await fetch(`${supabaseUrl.replace(/\/$/, '')}/functions/v1/refresh-assessment`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ force })
+    });
+    if (!res.ok) {
+      return { ok: false, updated: false, message: `雲端更新端點回應 HTTP ${res.status}` };
+    }
+    const json = await res.json();
+    return {
+      ok: true,
+      updated: Boolean(json.updated),
+      message: json.updated ? '已即時連線氣象署完成更新' : '後端資料庫已是最新資料'
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      updated: false,
+      message: err instanceof Error ? err.message : '無法連線自動更新服務'
+    };
+  }
+}
+
 function windToBeaufort(ms: number): number {
   const limits = [0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
   for (let i = 0; i < limits.length; i++) {
