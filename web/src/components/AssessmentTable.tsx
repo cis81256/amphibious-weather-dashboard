@@ -18,6 +18,8 @@ interface AssessmentTableProps {
   onSelectBeach: (beach: BeachAssessment) => void;
 }
 
+// 狀態色彩語意分離：適合 = 翠綠 (Emerald)，勉強 = 琥珀黃 (Yellow)，不適合 = 警戒紅 (Red)
+// 與系統互動強調色（天藍色 Sky）清楚區隔
 const STATUS_STYLE: Record<
   StatusLevel,
   { label: string; short: string; pill: string; dot: string; borderLeft: string }
@@ -25,9 +27,9 @@ const STATUS_STYLE: Record<
   blue: {
     label: '適合登陸',
     short: '適合',
-    pill: 'bg-sky-500/20 text-sky-200 border-sky-400/55',
-    dot: 'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
-    borderLeft: 'border-l-sky-400'
+    pill: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55',
+    dot: 'bg-emerald-400 shadow-[0_0_8px_#10b981]',
+    borderLeft: 'border-l-emerald-400'
   },
   yellow: {
     label: '勉強可以',
@@ -52,47 +54,53 @@ const CROSSWIND_STYLE: Record<CrosswindImpact, { label: string; badge: string }>
 };
 
 /**
- * 展開後的載具明細卡片（桌機與手機共用，字體大、高對比）
+ * 展開後的載具明細卡片：結構化掃描排版（名稱／狀態／吃水線徽章／精簡限制原因）
  */
 const ExpandedVehicleDetails: React.FC<{ beach: BeachAssessment }> = ({ beach }) => (
-  <div className="space-y-4">
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+  <div className="space-y-3.5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2.5">
       {beach.category_assessments.map((cat) => {
         const cst = STATUS_STYLE[cat.status];
         return (
           <div
             key={cat.category_id}
-            className="rounded-xl border border-slate-700/80 bg-[#0b1528] p-3.5 flex flex-col gap-2.5"
+            className="rounded-xl border border-slate-700/80 bg-[#0b1528] p-3 flex flex-col gap-2"
           >
-            <div className="flex items-center justify-between border-b border-slate-700/80 pb-2">
-              <div className="flex items-center gap-2">
-                <VehicleSilhouetteIcon iconKey={cat.icon} className="w-7 h-5 text-sky-300 shrink-0" />
-                <span className="text-sm font-bold text-white">{cat.short_name}</span>
+            {/* 類別標題列 */}
+            <div className="flex items-center justify-between gap-2 border-b border-slate-700/70 pb-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <VehicleSilhouetteIcon iconKey={cat.icon} className="w-6 h-4 text-sky-300 shrink-0" />
+                <span className="text-sm font-bold text-white truncate">{cat.short_name}</span>
               </div>
-              <span className={`px-2 py-0.5 rounded-md border text-xs font-bold ${cst.pill}`}>
+              <span className={`shrink-0 px-2 py-0.5 rounded border text-xs font-bold ${cst.pill}`}>
                 {cst.short}
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            {/* 各型載具快速掃描列 */}
+            <div className="divide-y divide-slate-800/90">
               {cat.vehicles.map((v) => {
                 const vst = STATUS_STYLE[v.status];
                 return (
-                  <div
-                    key={v.vehicle_id}
-                    className="rounded-lg bg-[#060d1a] border border-slate-800 p-2.5"
-                  >
+                  <div key={v.vehicle_id} className="py-2 first:pt-0.5 last:pb-0.5 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-sm text-slate-100">{v.name}</span>
-                      <span className={`shrink-0 px-2 py-0.5 rounded border text-xs font-bold ${vst.pill}`}>
+                      <span className="font-bold text-[13px] text-slate-100 leading-snug">{v.name}</span>
+                      <span className={`shrink-0 px-1.5 py-0.5 rounded border text-[11px] font-bold ${vst.pill}`}>
                         {vst.short}
                       </span>
                     </div>
-                    <div className="mt-1.5 text-xs text-sky-200/90 font-mono-num">
-                      吃水線：{v.draft_display}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[11px] font-mono-num text-sky-200">
+                        吃水 {v.draft_display}
+                      </span>
+                      {v.min_beaching_depth_m > 0 && (
+                        <span className="text-[11px] font-mono-num text-slate-400">
+                          需水深≥{v.min_beaching_depth_m}m
+                        </span>
+                      )}
                     </div>
-                    <div className="mt-1 text-xs text-slate-300 leading-relaxed">
-                      {v.reasons.join('、')}
+                    <div className="text-xs text-slate-300 leading-snug">
+                      {v.reasons.join('・')}
                     </div>
                   </div>
                 );
@@ -103,22 +111,22 @@ const ExpandedVehicleDetails: React.FC<{ beach: BeachAssessment }> = ({ beach })
       })}
     </div>
 
-    {/* 精簡版 24 小時潮位時段 */}
+    {/* 24 小時潮位與適宜度時段 */}
     {beach.hourly_slots && beach.hourly_slots.length > 0 && (
       <div className="pt-3 border-t border-slate-800">
-        <div className="text-sm font-semibold text-slate-300 mb-2">
+        <div className="text-xs sm:text-sm font-semibold text-slate-300 mb-2">
           今日逐 3 小時潮位與適宜度
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5">
           {beach.hourly_slots.map((slot) => {
             const sst = STATUS_STYLE[slot.overall_status];
             return (
               <div
                 key={slot.time_label}
-                className={`rounded-lg border px-2.5 py-2 text-center font-mono-num ${sst.pill}`}
+                className={`rounded-lg border px-2 py-1.5 text-center font-mono-num ${sst.pill}`}
               >
                 <div className="text-xs font-bold">{slot.time_label}</div>
-                <div className="text-xs mt-0.5">
+                <div className="text-[11px] mt-0.5">
                   潮位 {slot.tide_height_m >= 0 ? '+' : ''}
                   {slot.tide_height_m.toFixed(1)}m
                 </div>
@@ -140,12 +148,12 @@ export const AssessmentTable: React.FC<AssessmentTableProps> = ({
 }) => {
   return (
     <section className="rounded-xl border border-sky-500/25 bg-[#08101e]/95 shadow-[0_12px_36px_rgba(0,0,0,0.45)] overflow-hidden">
-      <div className="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-[#0b1526]">
+      <div className="px-4 sm:px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-[#0b1526]">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
+          <h2 className="text-balance text-base sm:text-lg font-bold text-white tracking-wide">
             各段海灘天候與載具登陸評估（由北向南）
           </h2>
-          <p className="text-sm text-slate-300 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
             點選海灘可定位上方地圖，並展開查看各型載具圖示與吃水線高度。
           </p>
         </div>

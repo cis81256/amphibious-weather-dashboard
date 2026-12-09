@@ -34,8 +34,8 @@ export const RulesModal: React.FC<RulesModalProps> = ({ open, onClose }) => {
             <h4 className="font-bold text-sky-300 mb-2">一、三色燈號意義</h4>
             <ul className="space-y-2 text-slate-200">
               <li>
-                <span className="inline-block w-3 h-3 rounded-full bg-sky-400 mr-2" />
-                <strong className="text-sky-300">藍色（適合登陸）</strong>：風速、浪高、側風、潮位與海灘底質均在安全範圍內。
+                <span className="inline-block w-3 h-3 rounded-full bg-emerald-400 mr-2" />
+                <strong className="text-emerald-300">綠色（適合登陸）</strong>：風速、浪高、側風、潮位與海灘底質均在安全範圍內。
               </li>
               <li>
                 <span className="inline-block w-3 h-3 rounded-full bg-yellow-400 mr-2" />

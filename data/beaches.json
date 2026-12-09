@@ -14,7 +14,10 @@
       "short_name": "竹圍漁港",
       "county": "桃園市",
       "township": "大園區",
-      "center": { "lat": 25.1078, "lng": 121.2218 },
+      "center": {
+        "lat": 25.11163,
+        "lng": 121.21668
+      },
       "length_km": 4.7,
       "coastline_bearing_deg": 242,
       "approach_heading_deg": 152,
@@ -39,7 +42,10 @@
       "short_name": "老街溪口／許厝港",
       "county": "桃園市",
       "township": "大園區",
-      "center": { "lat": 25.0856, "lng": 121.1730 },
+      "center": {
+        "lat": 25.09369,
+        "lng": 121.17474
+      },
       "length_km": 4.9,
       "coastline_bearing_deg": 240,
       "approach_heading_deg": 150,
@@ -64,7 +70,10 @@
       "short_name": "草漯沙丘",
       "county": "桃園市",
       "township": "觀音區",
-      "center": { "lat": 25.0645, "lng": 121.1365 },
+      "center": {
+        "lat": 25.07812,
+        "lng": 121.13258
+      },
       "length_km": 5.2,
       "coastline_bearing_deg": 238,
       "approach_heading_deg": 148,
@@ -89,7 +98,10 @@
       "short_name": "觀音海岸",
       "county": "桃園市",
       "township": "觀音區",
-      "center": { "lat": 25.0430, "lng": 121.0860 },
+      "center": {
+        "lat": 25.05643,
+        "lng": 121.08663
+      },
       "length_km": 5.1,
       "coastline_bearing_deg": 248,
       "approach_heading_deg": 158,
@@ -114,7 +126,10 @@
       "short_name": "大潭藻礁",
       "county": "桃園市",
       "township": "觀音區",
-      "center": { "lat": 25.0220, "lng": 121.0445 },
+      "center": {
+        "lat": 25.03284,
+        "lng": 121.0409
+      },
       "length_km": 5.2,
       "coastline_bearing_deg": 222,
       "approach_heading_deg": 132,
@@ -139,7 +154,10 @@
       "short_name": "永安／黃金海岸",
       "county": "桃園市",
       "township": "新屋區",
-      "center": { "lat": 24.9835, "lng": 121.0125 },
+      "center": {
+        "lat": 24.98874,
+        "lng": 121.01224
+      },
       "length_km": 6.1,
       "coastline_bearing_deg": 212,
       "approach_heading_deg": 122,
@@ -164,7 +182,10 @@
       "short_name": "蚵間／福興溪口",
       "county": "桃園市",
       "township": "新屋區",
-      "center": { "lat": 24.9435, "lng": 120.9870 },
+      "center": {
+        "lat": 24.94361,
+        "lng": 120.98474
+      },
       "length_km": 3.7,
       "coastline_bearing_deg": 210,
       "approach_heading_deg": 120,
@@ -189,14 +210,17 @@
       "short_name": "新豐紅毛港",
       "county": "新竹縣",
       "township": "新豐鄉",
-      "center": { "lat": 24.9180, "lng": 120.9715 },
+      "center": {
+        "lat": 24.92183,
+        "lng": 120.96625
+      },
       "length_km": 2.6,
       "coastline_bearing_deg": 212,
       "approach_heading_deg": 122,
       "substrate": "mudflat",
       "substrate_label": "紅樹林泥灘／小型漁港",
       "slope_ratio": "1:80",
-      "mean_nearshore_depth_m": 1.0,
+      "mean_nearshore_depth_m": 1,
       "tidal_range_m": 4.3,
       "cwa_mapping": {
         "forecast_county": "新竹縣",

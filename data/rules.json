@@ -9,7 +9,7 @@
       "label": "適合登陸",
       "short_label": "適合",
       "severity": 0,
-      "color_hex": "#38BDF8",
+      "color_hex": "#10B981",
       "description": "氣象、海象、潮位與海灘底質均在載具安全作業門檻內，敵軍登陸風險低。"
     },
     "yellow": {
