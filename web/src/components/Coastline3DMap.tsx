@@ -283,28 +283,28 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
         <div
           ref={containerRef}
           data-map-canvas-container="true"
-          className="relative w-full h-[320px] sm:h-[400px] lg:h-[440px]"
+          className="relative w-full h-[260px] sm:h-[380px] lg:h-[440px]"
         />
 
-        {/* 左上角：大字清晰 2D 圖例（會一併出現在匯出圖片中） */}
-        <div className="absolute top-3 left-3 z-10 pointer-events-none">
-          <div className="rounded-xl bg-[#060d1a]/92 backdrop-blur-md border border-sky-500/35 px-4 py-3 shadow-xl">
-            <div className="flex items-center gap-2 text-sm font-bold text-sky-300">
-              <Compass className="w-4 h-4 shrink-0" />
-              海岸登陸適宜度（2D 平面圖）
+        {/* 左上角：清晰 2D 圖例（手機精巧、桌機大字） */}
+        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 pointer-events-none">
+          <div className="rounded-lg sm:rounded-xl bg-[#060d1a]/90 backdrop-blur-md border border-sky-500/35 px-2.5 py-2 sm:px-4 sm:py-3 shadow-xl">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              2D 海岸適宜度
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-semibold">
-              <span className="inline-flex items-center gap-2 text-slate-100">
-                <span className="w-5 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-xs sm:text-sm font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-slate-100">
+                <span className="w-3.5 sm:w-5 h-1.5 sm:h-2 rounded-full bg-sky-400" />
                 適合
               </span>
-              <span className="inline-flex items-center gap-2 text-slate-100">
-                <span className="w-5 h-2 rounded-full bg-yellow-400 shadow-[0_0_8px_#facc15]" />
-                勉強可以
+              <span className="inline-flex items-center gap-1.5 text-slate-100">
+                <span className="w-3.5 sm:w-5 h-1.5 sm:h-2 rounded-full bg-yellow-400" />
+                勉強
               </span>
-              <span className="inline-flex items-center gap-2 text-slate-100">
-                <span className="w-5 h-2 rounded-full bg-red-400 shadow-[0_0_8px_#f87171]" />
-                不適合
+              <span className="inline-flex items-center gap-1.5 text-slate-100">
+                <span className="w-3.5 sm:w-5 h-1.5 sm:h-2 rounded-full bg-red-400" />
+                不宜
               </span>
             </div>
           </div>
@@ -312,16 +312,16 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
 
         {/* 左下角：重置視角按鈕（匯出時隱藏） */}
         <div
-          className="absolute bottom-3 left-3 z-10 flex items-center gap-2"
+          className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 flex items-center gap-2"
           data-export-ignore="true"
         >
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4 text-sky-400" />
-            返回全區視角
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400" />
+            全區視角
           </button>
           {selectedBeachId && (
             <span className="hidden sm:inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-100 backdrop-blur-md">

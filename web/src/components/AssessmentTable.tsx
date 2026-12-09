@@ -152,7 +152,7 @@ export const AssessmentTable: React.FC<AssessmentTableProps> = ({
       </div>
 
       {/* =========================================================
-          手機／平板專用：大字卡片視圖（無須左右滑動，長輩也輕鬆看）
+          手機／平板專用：適中比例清晰卡片（不擠迫、不佔滿整頁）
          ========================================================= */}
       <div className="block lg:hidden divide-y divide-slate-800">
         {beaches.map((b) => {
@@ -164,122 +164,114 @@ export const AssessmentTable: React.FC<AssessmentTableProps> = ({
           return (
             <article
               key={b.beach_id}
-              className={`p-4 border-l-4 ${st.borderLeft} ${
+              className={`p-3 border-l-4 ${st.borderLeft} ${
                 isSelected ? 'bg-sky-500/10' : 'bg-[#08101e]'
               }`}
             >
-              {/* 卡片頂部：海灘大名稱 + 大燈號 */}
+              {/* 卡片頂部：海灘名稱 + 燈號 */}
               <div
-                className="flex items-start justify-between gap-3 cursor-pointer"
+                className="flex items-center justify-between gap-2 cursor-pointer"
                 onClick={() => {
                   onSelectBeach(b);
                   onToggleExpand(b.beach_id);
                 }}
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono-num text-sm font-bold text-sky-400">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono-num text-xs font-bold text-sky-400">
                       {String(b.order).padStart(2, '0')}
                     </span>
-                    <h3 className="text-lg font-black text-white">{b.short_name}</h3>
-                  </div>
-                  <div className="text-sm text-slate-400 mt-0.5">
-                    {b.county}
-                    {b.township}・{b.substrate_label}
+                    <h3 className="text-base font-bold text-white truncate">{b.short_name}</h3>
+                    <span className="text-xs text-slate-400 truncate">({b.township})</span>
                   </div>
                 </div>
-                <span className={`shrink-0 px-3 py-1 rounded-lg border text-sm font-bold ${st.pill}`}>
+                <span className={`shrink-0 px-2.5 py-0.5 rounded-md border text-xs font-bold ${st.pill}`}>
                   {st.label}
                 </span>
               </div>
 
-              {/* 4 格大字核心海氣象數據 */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-                <div className="rounded-lg bg-[#0d182b] border border-slate-800 p-3">
-                  <div className="text-xs text-slate-400">當天天氣</div>
-                  <div className="mt-1 flex items-center gap-2">
-                    <WeatherIcon code={b.weather_code} hasLightning={b.has_lightning} className="w-7 h-7 shrink-0" />
-                    <span className="text-base font-bold text-white leading-tight">{b.weather_label}</span>
+              {/* 4 格精巧清晰海氣象數據 */}
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
+                <div className="rounded-lg bg-[#0d182b] border border-slate-800 px-2.5 py-2">
+                  <div className="text-[11px] text-slate-400">當天天氣</div>
+                  <div className="mt-0.5 flex items-center gap-1.5">
+                    <WeatherIcon code={b.weather_code} hasLightning={b.has_lightning} className="w-5 h-5 shrink-0" />
+                    <span className="text-sm font-bold text-white truncate">{b.weather_label}</span>
+                    <LightningBadge active={b.has_lightning} />
                   </div>
-                  {b.has_lightning && (
-                    <div className="mt-1">
-                      <LightningBadge active={b.has_lightning} />
-                    </div>
-                  )}
                 </div>
 
-                <div className="rounded-lg bg-[#0d182b] border border-slate-800 p-3">
-                  <div className="text-xs text-slate-400">平均風速與側風</div>
-                  <div className="mt-1 flex items-baseline gap-1 font-mono-num">
-                    <span className="text-xl font-black text-white">{b.avg_wind_speed_ms}</span>
-                    <span className="text-sm text-slate-300">m/s ({b.wind_dir_label})</span>
+                <div className="rounded-lg bg-[#0d182b] border border-slate-800 px-2.5 py-2">
+                  <div className="text-[11px] text-slate-400">風速／側風</div>
+                  <div className="mt-0.5 flex items-center justify-between gap-1 font-mono-num">
+                    <span className="text-sm font-bold text-white">
+                      {b.avg_wind_speed_ms}m/s <span className="text-xs font-normal text-slate-300">{b.wind_dir_label}</span>
+                    </span>
+                    <span className={`px-1.5 py-0.5 rounded border text-[10px] font-bold ${cw.badge}`}>
+                      {cw.label.replace('影響', '')}
+                    </span>
                   </div>
-                  <span className={`mt-1 inline-block px-2 py-0.5 rounded border text-xs font-bold ${cw.badge}`}>
-                    {cw.label}
-                  </span>
                 </div>
 
-                <div className="rounded-lg bg-[#0d182b] border border-slate-800 p-3">
-                  <div className="text-xs text-slate-400">浪高／海象</div>
-                  <div className="mt-1 flex items-baseline gap-1 font-mono-num">
-                    <span className="text-xl font-black text-cyan-300">{b.wave_height_m.toFixed(1)}</span>
-                    <span className="text-sm text-slate-300">公尺</span>
+                <div className="rounded-lg bg-[#0d182b] border border-slate-800 px-2.5 py-2">
+                  <div className="text-[11px] text-slate-400">浪高／海象</div>
+                  <div className="mt-0.5 flex items-baseline gap-1.5 font-mono-num">
+                    <span className="text-sm font-bold text-cyan-300">{b.wave_height_m.toFixed(1)}m</span>
+                    <span className="text-xs text-slate-400">{b.sea_state_label.split(' ')[0]}</span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">{b.sea_state_label}</div>
                 </div>
 
-                <div className="rounded-lg bg-[#0d182b] border border-slate-800 p-3">
-                  <div className="text-xs text-slate-400">潮汐與潮位</div>
-                  <div className="mt-1 text-sm font-bold text-sky-200 font-mono-num">
+                <div className="rounded-lg bg-[#0d182b] border border-slate-800 px-2.5 py-2">
+                  <div className="text-[11px] text-slate-400">潮位／滿潮</div>
+                  <div className="mt-0.5 text-xs font-bold text-sky-200 font-mono-num truncate">
                     {b.tide_level_range_m}
                   </div>
-                  <div className="text-xs text-slate-300 font-mono-num mt-0.5 leading-snug">
+                  <div className="text-[11px] text-slate-400 font-mono-num truncate">
                     {b.tide_summary.split('・')[0]}
                   </div>
                 </div>
               </div>
 
-              {/* 最佳登陸時間 + 綜合研判 */}
-              <div className="mt-3 rounded-lg bg-[#0b1629] border border-slate-800 px-3.5 py-2.5 space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-bold text-sky-300">
-                  <Clock className="w-4 h-4 shrink-0" />
-                  最佳登陸時間：<span className="font-mono-num text-white">{b.best_landing_window}</span>
+              {/* 最佳登陸時間 + 簡短綜評 */}
+              <div className="mt-2 rounded-lg bg-[#0b1629] border border-slate-800/90 px-2.5 py-2 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300">
+                  <Clock className="w-3.5 h-3.5 shrink-0" />
+                  最佳登陸：<span className="font-mono-num text-white">{b.best_landing_window}</span>
                 </div>
-                <p className="text-sm text-slate-200 leading-relaxed">{b.tactical_summary}</p>
+                <p className="text-xs text-slate-300 leading-relaxed">{b.tactical_summary}</p>
               </div>
 
-              {/* 載具類別大徽章 */}
-              <div className="mt-3 flex flex-wrap gap-2">
+              {/* 載具類別精巧徽章 + 展開鈕 */}
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 {b.category_assessments.map((cat) => {
                   const cst = STATUS_STYLE[cat.status];
                   return (
                     <span
                       key={cat.category_id}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm font-semibold ${cst.pill}`}
+                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border text-xs font-semibold ${cst.pill}`}
                     >
-                      <VehicleSilhouetteIcon iconKey={cat.icon} className="w-6 h-4 shrink-0" />
+                      <VehicleSilhouetteIcon iconKey={cat.icon} className="w-4 h-3 shrink-0" />
                       {cat.short_name}
                     </span>
                   );
                 })}
               </div>
 
-              {/* 展開／收合大按鈕 */}
               <button
                 type="button"
                 onClick={() => {
                   onSelectBeach(b);
                   onToggleExpand(b.beach_id);
                 }}
-                className="mt-3 w-full py-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-sm font-bold text-sky-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="mt-2 w-full py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-200 flex items-center justify-center gap-1 cursor-pointer"
                 data-export-ignore="true"
               >
-                {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                {isExpanded ? '收合載具明細' : '展開各型載具與吃水線明細'}
+                {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                {isExpanded ? '收合載具明細' : '查看載具型號與吃水線'}
               </button>
 
               {isExpanded && (
-                <div className="mt-3 pt-3 border-t border-slate-800">
+                <div className="mt-2.5 pt-2.5 border-t border-slate-800">
                   <ExpandedVehicleDetails beach={b} />
                 </div>
               )}
