@@ -145,3 +145,12 @@ CREATE POLICY "Public read daily_runs"
 
 CREATE POLICY "Public read daily_beach_assessments"
   ON public.daily_beach_assessments FOR SELECT TO anon, authenticated USING (true);
+
+-- ============================================================================
+-- 角色資料表權限授權（相容 Supabase 新版預設權限設定）
+-- ============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
+

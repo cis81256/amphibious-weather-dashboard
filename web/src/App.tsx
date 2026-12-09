@@ -85,8 +85,8 @@ export default function App() {
       <div className="min-h-screen flex items-center justify-center p-6">
         <div className="max-w-md rounded-xl border border-red-500/40 bg-red-950/30 p-6 text-center">
           <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-slate-100">無法載入評估資料</h2>
-          <p className="text-xs text-slate-300 mt-2">{error}</p>
+          <h2 className="text-xl font-bold text-white">無法載入評估資料</h2>
+          <p className="text-sm text-slate-300 mt-2">{error}</p>
         </div>
       </div>
     );
@@ -94,8 +94,8 @@ export default function App() {
 
   if (!snapshot) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-sky-300 text-sm font-mono-num">
-        正在初始化戰情評估資料...
+      <div className="min-h-screen flex items-center justify-center text-sky-300 text-lg font-medium">
+        正在載入今日海岸氣象評估...
       </div>
     );
   }
@@ -104,7 +104,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* 可匯出成單張高解析度 PNG 的完整戰情面板容器 */}
       <div ref={dashboardRef} className="flex-1 bg-[#060b14]">
         <HeaderBar
           snapshot={snapshot}
@@ -115,17 +114,14 @@ export default function App() {
           onOpenRules={() => setRulesOpen(true)}
         />
 
-        <main className="max-w-[1680px] mx-auto px-4 sm:px-6 py-5 space-y-5">
-          {/* 戰情研判總結橫幅 */}
-          <div className="rounded-lg border border-sky-500/25 bg-[#0a1426]/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="text-slate-200">
-              <span className="font-bold text-sky-400 mr-2">[今日綜評]</span>
-              {snapshot.overall_summary}
-            </div>
-            <div className="text-[11px] text-slate-400">{snapshot.note}</div>
+        <main className="max-w-[1600px] mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-5">
+          {/* 今日綜評大字橫幅 */}
+          <div className="rounded-xl border border-sky-500/30 bg-[#0a1426] px-4 py-3 text-sm sm:text-base text-slate-100 leading-relaxed">
+            <span className="font-bold text-sky-400 mr-2">今日綜評：</span>
+            {snapshot.overall_summary}
           </div>
 
-          {/* 上方：3D 立體海岸線地形圖 */}
+          {/* 上方：清晰 2D 海岸平面地圖 */}
           <Coastline3DMap
             ref={mapHandleRef}
             geojson={snapshot.geojson}
@@ -134,7 +130,7 @@ export default function App() {
             onSelectBeach={handleSelectBeachFromMap}
           />
 
-          {/* 下方：各段海灘與載具評估總表（依類別彙整，點擊可展開詳細型號） */}
+          {/* 下方：桌機大字表格／手機大字卡片總表 */}
           <AssessmentTable
             beaches={snapshot.beaches}
             selectedBeachId={selectedBeachId}
@@ -143,14 +139,9 @@ export default function App() {
             onSelectBeach={handleSelectBeachFromTable}
           />
 
-          {/* 頁尾資訊（會保留在匯出圖片底部作為出處與時間戳） */}
-          <footer className="pt-2 pb-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <div>
-              資料來源：中央氣象署開放資料平台 (CWA Open Data) ／ 基礎知識庫：共軍兩棲載具與桃竹海岸地理資料庫
-            </div>
-            <div className="font-mono-num">
-              產出時間：{snapshot.generated_display} ・ 僅供氣象海象研判參考
-            </div>
+          <footer className="pt-3 pb-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
+            <div>資料來源：中央氣象署開放資料平台（每日 06:00 自動更新）</div>
+            <div className="font-mono-num">更新：{snapshot.generated_display}</div>
           </footer>
         </main>
       </div>
