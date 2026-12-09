@@ -1,0 +1,41 @@
+name: Daily 06:00 Weather & Landing Assessment Update
+
+on:
+  schedule:
+    # 每日 UTC 22:00 = 台灣時間 (UTC+8) 每日上午 06:00
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-assessment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run weather fetcher, evaluation engine & Supabase sync
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/update_assessment.mjs
+
+      - name: Commit updated daily snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/latest.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily 06:00 weather landing assessment update"
+            git push
+          fi

@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "updated_at": "2026-12-09",
+    "description": "天候對敵登陸影響判斷標準與綜合評估演算法規格"
+  },
+  "status_levels": {
+    "blue": {
+      "label": "適合登陸",
+      "short_label": "適合",
+      "severity": 0,
+      "color_hex": "#38BDF8",
+      "description": "氣象、海象、潮位與海灘底質均在載具安全作業門檻內，敵軍登陸風險低。"
+    },
+    "yellow": {
+      "label": "勉強可以",
+      "short_label": "勉強",
+      "severity": 1,
+      "color_hex": "#FACC15",
+      "description": "部分天候或地形條件進入警戒區間（如中度側風、浪高逼近上限、局部降雨或僅特定高潮時段可行），作業風險與效能折損升高。"
+    },
+    "red": {
+      "label": "不適合登陸",
+      "short_label": "不適合",
+      "severity": 2,
+      "color_hex": "#F87171",
+      "description": "任一關鍵指標超出載具作業極限（如浪高超標、強陣風/劇烈側風、雷擊警報、低能見度、底質阻絕或水深不足），高機率導致翻覆、擱淺或任務中止。"
+    }
+  },
+  "formulas": {
+    "crosswind_ms": {
+      "expression": "wind_speed_ms * abs(sin(radians(wind_dir_deg - beach.approach_heading_deg)))",
+      "description": "計算風向對垂直搶灘航向所產生之橫向側風分量（m/s）。",
+      "general_beach_thresholds": {
+        "none_max_ms": 5.5,
+        "moderate_max_ms": 9.5,
+        "labels": {
+          "none": "無明顯影響",
+          "moderate": "輕微／中度影響",
+          "severe": "顯著影響"
+        }
+      }
+    },
+    "effective_water_depth_m": {
+      "expression": "beach.mean_nearshore_depth_m + tide_height_m",
+      "description": "結合海灘平均近岸基準水深與當下潮位（相對平均海平面之高度，公尺），比對載具最小搶灘水深需求。",
+      "margin_m": {
+        "blue_buffer": 0.3,
+        "yellow_buffer": 0.0
+      }
+    }
+  },
+  "vehicle_evaluation_rules": {
+    "substrate_check": {
+      "blocked_substrate_status": "red",
+      "caution_substrate_status": "yellow",
+      "allowed_substrate_status": "blue"
+    },
+    "weather_factors": [
+      "wind_speed_ms",
+      "wave_height_m",
+      "crosswind_ms",
+      "visibility_km",
+      "rainfall_mm_hr",
+      "lightning",
+      "tide_depth"
+    ],
+    "aggregation": "worst_case",
+    "aggregation_note": "單一載具採木桶原則（worst-case）：任一關鍵因子達紅色即判紅；無紅色但任一因子達黃色（或多個因子臨界）即判黃；全數符合安全標準才判藍。"
+  },
+  "category_rollup_rules": {
+    "description": "網頁表格依載具類別彙整顯示時之燈號規則",
+    "all_blue": "blue",
+    "any_blue_or_yellow": "yellow",
+    "all_red": "red",
+    "note": "若該類別所有型號皆為藍色則顯示藍燈；若全部為紅色則顯示紅燈；若混合狀態或皆為黃色則顯示黃燈，並於徽章上標示可用型號比例（如 1/2 可行）。"
+  },
+  "beach_overall_rollup_rules": {
+    "description": "決定上方 3D 地形圖該段海岸線顯示藍色／黃色／紅色之綜合評估規則",
+    "primary_assault_categories": ["lcac", "aav", "lcu", "lst"],
+    "blue_condition": "至少 3 個主力登陸類別達『適合 (blue)』，且無雷擊警報",
+    "yellow_condition": "至少 1 個主力登陸類別達『適合 (blue)』或至少 2 個類別達『勉強 (yellow)』",
+    "red_condition": "其餘情況（主力搶灘載具普遍受限或不適合登陸）"
+  },
+  "best_landing_window_rules": {
+    "slot_hours": 3,
+    "min_acceptable_status": "yellow",
+    "preference_order": [
+      "highest_count_of_blue_vehicles",
+      "lowest_wave_height_m",
+      "highest_tide_height_m",
+      "lowest_crosswind_ms"
+    ],
+    "fallback_label": "全日不建議登陸"
+  }
+}

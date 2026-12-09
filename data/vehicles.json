@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "updated_at": "2026-12-09",
+    "description": "共軍現有主要兩棲登陸載具能力與天候限制資料庫（依公開防務資料與兩棲作戰海象通則整理）",
+    "units": {
+      "draft_m": "公尺 (m)",
+      "wind_speed_ms": "公尺/秒 (m/s)",
+      "wave_height_m": "有效浪高 公尺 (m)",
+      "crosswind_ms": "側風分量 公尺/秒 (m/s)",
+      "visibility_km": "公里 (km)",
+      "rainfall_mm_hr": "毫米/小時 (mm/hr)"
+    }
+  },
+  "categories": [
+    {
+      "id": "lcac",
+      "name": "氣墊登陸艇",
+      "name_en": "LCAC",
+      "short_name": "氣墊艇",
+      "icon": "lcac",
+      "description": "高速越障兩棲氣墊載具，受潮高與吃水影響極低，但對風速、側風偏航與浪高敏感。"
+    },
+    {
+      "id": "aav",
+      "name": "兩棲裝甲車",
+      "name_en": "AAV",
+      "short_name": "兩棲裝甲",
+      "icon": "aav",
+      "description": "具備泛水滑行能力之兩棲突擊/步戰車，乾舷低，對近岸碎浪、湧浪與能見度極為敏感。"
+    },
+    {
+      "id": "lcu",
+      "name": "機械化/通用登陸艇",
+      "name_en": "LCM / LCU",
+      "short_name": "通用登陸艇",
+      "icon": "lcu",
+      "description": "中小型搶灘登陸艇與雙體登陸艦，需考量吃水線深度、潮位水深與海灘坡度。"
+    },
+    {
+      "id": "lst",
+      "name": "坦克登陸艦",
+      "name_en": "LST",
+      "short_name": "坦克登陸艦",
+      "icon": "lst",
+      "description": "大型直接搶灘登陸艦，吃水深，高度依賴高潮位、平緩沙岸與穩定海象。"
+    },
+    {
+      "id": "lpd_lhd",
+      "name": "兩棲母艦（外海泛水/航空）",
+      "name_en": "LPD / LHD",
+      "short_name": "兩棲母艦",
+      "icon": "lpd_lhd",
+      "description": "於外海執行塢艙泛水釋放載具及直升機垂直突擊，受外海浪高、陣風、能見度與雷擊影響。"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "type-726",
+      "category_id": "lcac",
+      "name": "726型氣墊登陸艇",
+      "alias": "野馬級",
+      "icon": "type-726",
+      "draft_m": 0.0,
+      "draft_display": "0.0m (氣墊墊升)",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 50,
+      "capacity": "1輛主戰坦克或2輛兩棲戰車",
+      "tide_sensitivity": "none",
+      "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp"],
+      "blocked_substrates": ["tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 10.7, "yellow_max": 13.8 },
+        "wave_height_m": { "blue_max": 1.2, "yellow_max": 1.8 },
+        "crosswind_ms": { "blue_max": 7.5, "yellow_max": 10.5 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 25.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "不受潮高與淺灘水深限制，但強側風易造成橫向漂移失控，浪高逾 1.8m 時氣墊圍裙穩定性大幅下降。"
+    },
+    {
+      "id": "type-728",
+      "category_id": "lcac",
+      "name": "728型重型氣墊登陸艇",
+      "alias": "歐洲野牛級 (Zubr)",
+      "icon": "type-728",
+      "draft_m": 0.0,
+      "draft_display": "0.0m (氣墊墊升)",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 60,
+      "capacity": "3輛主戰坦克或10輛裝甲車",
+      "tide_sensitivity": "none",
+      "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp"],
+      "blocked_substrates": ["tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 12.0, "yellow_max": 15.5 },
+        "wave_height_m": { "blue_max": 1.5, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 8.5, "yellow_max": 12.0 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 12.0, "yellow_max": 30.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "排水量與耐海性優於726型，可越過約1.6m障礙，但受寬闊沙灘需求與強側風操縱影響。"
+    },
+    {
+      "id": "ztd-05",
+      "category_id": "aav",
+      "name": "05式兩棲突擊車",
+      "alias": "ZTD-05",
+      "icon": "ztd-05",
+      "draft_m": 1.5,
+      "draft_display": "1.5m (泛水狀態)",
+      "min_beaching_depth_m": 0.8,
+      "max_speed_knots": 13.5,
+      "capacity": "105mm線膛砲 / 乘員4人",
+      "tide_sensitivity": "low",
+      "allowed_substrates": ["sand", "gravel", "port_ramp"],
+      "caution_substrates": ["mudflat"],
+      "blocked_substrates": ["shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 8.0, "yellow_max": 11.0 },
+        "wave_height_m": { "blue_max": 1.0, "yellow_max": 1.5 },
+        "crosswind_ms": { "blue_max": 6.5, "yellow_max": 9.5 },
+        "visibility_km": { "blue_min": 2.0, "yellow_min": 1.0 },
+        "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 20.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "高速泛水滑行對浪高與碎浪敏感；泥灘（如濕地河口）易陷車，藻礁與消波塊區無法通行。"
+    },
+    {
+      "id": "zbd-05",
+      "category_id": "aav",
+      "name": "05式兩棲步兵戰車",
+      "alias": "ZBD-05",
+      "icon": "zbd-05",
+      "draft_m": 1.5,
+      "draft_display": "1.5m (泛水狀態)",
+      "min_beaching_depth_m": 0.8,
+      "max_speed_knots": 13.5,
+      "capacity": "30mm機砲 / 乘員3+載員7人",
+      "tide_sensitivity": "low",
+      "allowed_substrates": ["sand", "gravel", "port_ramp"],
+      "caution_substrates": ["mudflat"],
+      "blocked_substrates": ["shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 8.0, "yellow_max": 11.0 },
+        "wave_height_m": { "blue_max": 1.0, "yellow_max": 1.5 },
+        "crosswind_ms": { "blue_max": 6.5, "yellow_max": 9.5 },
+        "visibility_km": { "blue_min": 2.0, "yellow_min": 1.0 },
+        "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 20.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "與ZTD-05共底盤，浪高超過1.5m時進水與人員暈眩失能風險急遽升高。"
+    },
+    {
+      "id": "type-067",
+      "category_id": "lcu",
+      "name": "067型通用登陸艇",
+      "alias": "雲南級 (LCU)",
+      "icon": "type-067",
+      "draft_m": 1.3,
+      "draft_display": "1.3m",
+      "min_beaching_depth_m": 1.5,
+      "max_speed_knots": 12,
+      "capacity": "1輛坦克或約46噸物資",
+      "tide_sensitivity": "medium",
+      "allowed_substrates": ["sand", "gravel", "port_ramp"],
+      "caution_substrates": ["mudflat"],
+      "blocked_substrates": ["shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 8.5, "yellow_max": 11.5 },
+        "wave_height_m": { "blue_max": 1.0, "yellow_max": 1.5 },
+        "crosswind_ms": { "blue_max": 6.5, "yellow_max": 9.0 },
+        "visibility_km": { "blue_min": 2.5, "yellow_min": 1.2 },
+        "rainfall_mm_hr": { "blue_max": 12.0, "yellow_max": 25.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "小型平底搶灘艇，需注意潮位水深以避免退潮擱淺，且耐浪性偏低。"
+    },
+    {
+      "id": "type-074a",
+      "category_id": "lcu",
+      "name": "074A型雙體登陸艦",
+      "alias": "玉北級 (LSM)",
+      "icon": "type-074a",
+      "draft_m": 2.2,
+      "draft_display": "2.2m",
+      "min_beaching_depth_m": 2.4,
+      "max_speed_knots": 18,
+      "capacity": "3輛主戰坦克或6輛裝甲車",
+      "tide_sensitivity": "high",
+      "allowed_substrates": ["sand", "port_ramp"],
+      "caution_substrates": ["gravel"],
+      "blocked_substrates": ["mudflat", "shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 10.5, "yellow_max": 13.8 },
+        "wave_height_m": { "blue_max": 1.5, "yellow_max": 2.0 },
+        "crosswind_ms": { "blue_max": 8.0, "yellow_max": 11.0 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 30.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "雙體構型穩定性較佳，但吃水2.2m，於桃園—新竹緩坡淺灘須於漲潮/高潮位搶灘。"
+    },
+    {
+      "id": "type-073a",
+      "category_id": "lst",
+      "name": "073A型中型登陸艦",
+      "alias": "玉登級 (LSM/LST)",
+      "icon": "type-073a",
+      "draft_m": 2.2,
+      "draft_display": "2.2m",
+      "min_beaching_depth_m": 2.5,
+      "max_speed_knots": 17,
+      "capacity": "6輛主戰坦克或500噸物資",
+      "tide_sensitivity": "high",
+      "allowed_substrates": ["sand", "port_ramp"],
+      "caution_substrates": ["gravel"],
+      "blocked_substrates": ["mudflat", "shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 10.8, "yellow_max": 14.0 },
+        "wave_height_m": { "blue_max": 1.5, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 8.0, "yellow_max": 11.0 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 35.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "搶灘艦艇受側風橫推易發生艦身橫擺擱淺，高度依賴平緩沙岸與高潮位。"
+    },
+    {
+      "id": "type-072a",
+      "category_id": "lst",
+      "name": "072A型大型坦克登陸艦",
+      "alias": "玉亭II級 (LST)",
+      "icon": "type-072a",
+      "draft_m": 3.1,
+      "draft_display": "2.4m(艏) / 3.1m(艉)",
+      "min_beaching_depth_m": 3.2,
+      "max_speed_knots": 18,
+      "capacity": "10輛主戰坦克＋250名陸戰隊員",
+      "tide_sensitivity": "high",
+      "allowed_substrates": ["sand", "port_ramp"],
+      "blocked_substrates": ["mudflat", "gravel", "shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 11.5, "yellow_max": 15.0 },
+        "wave_height_m": { "blue_max": 1.5, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 8.5, "yellow_max": 11.5 },
+        "visibility_km": { "blue_min": 3.5, "yellow_min": 1.8 },
+        "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 35.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "吃水最深之直接搶灘艦，僅適合開闊無礁石沙岸且須配合滿潮前後2小時內作業。"
+    },
+    {
+      "id": "type-071",
+      "category_id": "lpd_lhd",
+      "name": "071型船塢登陸艦",
+      "alias": "玉昭級 (LPD)",
+      "icon": "type-071",
+      "draft_m": 7.0,
+      "draft_display": "7.0m (外海泛水)",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 25,
+      "capacity": "4艘726型氣墊艇＋約20輛兩棲戰車＋4架直升機",
+      "tide_sensitivity": "none",
+      "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
+      "blocked_substrates": [],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 13.8, "yellow_max": 17.2 },
+        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
+        "crosswind_ms": { "blue_max": 12.0, "yellow_max": 16.0 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 35.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "於外海執行塢艙泛水作業，浪高超過2.5m（海象4級以上）將嚴重影響艉門泛水與氣墊艇收放安全。"
+    },
+    {
+      "id": "type-075",
+      "category_id": "lpd_lhd",
+      "name": "075型兩棲攻擊艦",
+      "alias": "玉申級 (LHD)",
+      "icon": "type-075",
+      "draft_m": 8.5,
+      "draft_display": "8.5m (外海泛水/起降)",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 23,
+      "capacity": "約30架各型直升機＋2艘726型氣墊艇",
+      "tide_sensitivity": "none",
+      "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
+      "blocked_substrates": [],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 12.5, "yellow_max": 16.5 },
+        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
+        "crosswind_ms": { "blue_max": 10.0, "yellow_max": 14.0 },
+        "visibility_km": { "blue_min": 4.0, "yellow_min": 2.0 },
+        "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 25.0 },
+        "lightning_effect": "red"
+      },
+      "notes": "兼顧塢艙泛水與大規模艦載直升機垂直登陸；遇雷擊、低能見度或強陣風將直接中斷飛行甲板作業。"
+    }
+  ]
+}

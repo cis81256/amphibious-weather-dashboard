@@ -1,0 +1,157 @@
+{
+  "type": "FeatureCollection",
+  "name": "taoyuan_hsinchu_coastline_segments",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "zhuwei-shalun",
+        "order": 1,
+        "name": "竹圍漁港／沙崙海灘",
+        "short_name": "竹圍漁港",
+        "township": "桃園市大園區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.2425, 25.1175],
+          [121.2280, 25.1105],
+          [121.2140, 25.1045],
+          [121.2010, 25.0980]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "xucuogang",
+        "order": 2,
+        "name": "老街溪出海口／許厝港溼地",
+        "short_name": "老街溪口／許厝港",
+        "township": "桃園市大園區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.2010, 25.0980],
+          [121.1865, 25.0915],
+          [121.1730, 25.0856],
+          [121.1580, 25.0760]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "caota-dunes",
+        "order": 3,
+        "name": "草漯沙丘（潮音海至白玉段）",
+        "short_name": "草漯沙丘",
+        "township": "桃園市觀音區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.1580, 25.0760],
+          [121.1390, 25.0660],
+          [121.1260, 25.0590],
+          [121.1140, 25.0520]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "guanyin-beach",
+        "order": 4,
+        "name": "觀音海岸／觀音海水浴場",
+        "short_name": "觀音海岸",
+        "township": "桃園市觀音區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.1140, 25.0520],
+          [121.0970, 25.0460],
+          [121.0800, 25.0410],
+          [121.0660, 25.0365]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "datan-algal-reef",
+        "order": 5,
+        "name": "大潭／觀塘藻礁海岸",
+        "short_name": "大潭藻礁",
+        "township": "桃園市觀音區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.0660, 25.0365],
+          [121.0520, 25.0295],
+          [121.0410, 25.0200],
+          [121.0280, 25.0060]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yongan-golden-coast",
+        "order": 6,
+        "name": "永安漁港／黃金海岸（新屋沙灘）",
+        "short_name": "永安／黃金海岸",
+        "township": "桃園市新屋區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.0280, 25.0060],
+          [121.0195, 24.9945],
+          [121.0125, 24.9835],
+          [121.0040, 24.9710],
+          [120.9960, 24.9580]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kejian-fuxing",
+        "order": 7,
+        "name": "新屋蚵間／福興溪出海口",
+        "short_name": "蚵間／福興溪口",
+        "township": "桃園市新屋區"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [120.9960, 24.9580],
+          [120.9860, 24.9410],
+          [120.9780, 24.9290]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "xinfeng-hongmaogang",
+        "order": 8,
+        "name": "坡頭漁港／新豐紅毛港",
+        "short_name": "新豐紅毛港",
+        "township": "新竹縣新豐鄉"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [120.9780, 24.9290],
+          [120.9735, 24.9210],
+          [120.9660, 24.9100]
+        ]
+      }
+    }
+  ]
+}

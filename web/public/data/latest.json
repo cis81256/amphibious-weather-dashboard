@@ -1,0 +1,3483 @@
+{
+  "assessment_date": "2026-12-09",
+  "generated_at": "2026-12-09T12:39:42.306Z",
+  "generated_display": "2026/12/09 20:39 (UTC+8)",
+  "schedule_label": "每日 06:00 (UTC+8) 自動更新",
+  "data_source": "cwa_opendata",
+  "status": "success",
+  "note": "已成功連線中央氣象署 Open Data API 取得當日氣象、海象與潮汐資料。",
+  "overall_summary": "竹圍至新豐紅毛港共 8 段海岸：適合登陸 0 段、勉強可以 5 段、不適合登陸 3 段。",
+  "summary_counts": {
+    "blue": 0,
+    "yellow": 5,
+    "red": 3
+  },
+  "categories": [
+    {
+      "id": "lcac",
+      "name": "氣墊登陸艇",
+      "name_en": "LCAC",
+      "short_name": "氣墊艇",
+      "icon": "lcac",
+      "description": "高速越障兩棲氣墊載具，受潮高與吃水影響極低，但對風速、側風偏航與浪高敏感。"
+    },
+    {
+      "id": "aav",
+      "name": "兩棲裝甲車",
+      "name_en": "AAV",
+      "short_name": "兩棲裝甲",
+      "icon": "aav",
+      "description": "具備泛水滑行能力之兩棲突擊/步戰車，乾舷低，對近岸碎浪、湧浪與能見度極為敏感。"
+    },
+    {
+      "id": "lcu",
+      "name": "機械化/通用登陸艇",
+      "name_en": "LCM / LCU",
+      "short_name": "通用登陸艇",
+      "icon": "lcu",
+      "description": "中小型搶灘登陸艇與雙體登陸艦，需考量吃水線深度、潮位水深與海灘坡度。"
+    },
+    {
+      "id": "lst",
+      "name": "坦克登陸艦",
+      "name_en": "LST",
+      "short_name": "坦克登陸艦",
+      "icon": "lst",
+      "description": "大型直接搶灘登陸艦，吃水深，高度依賴高潮位、平緩沙岸與穩定海象。"
+    },
+    {
+      "id": "lpd_lhd",
+      "name": "兩棲母艦（外海泛水/航空）",
+      "name_en": "LPD / LHD",
+      "short_name": "兩棲母艦",
+      "icon": "lpd_lhd",
+      "description": "於外海執行塢艙泛水釋放載具及直升機垂直突擊，受外海浪高、陣風、能見度與雷擊影響。"
+    }
+  ],
+  "rules_summary": {
+    "blue": {
+      "label": "適合登陸",
+      "short_label": "適合",
+      "severity": 0,
+      "color_hex": "#38BDF8",
+      "description": "氣象、海象、潮位與海灘底質均在載具安全作業門檻內，敵軍登陸風險低。"
+    },
+    "yellow": {
+      "label": "勉強可以",
+      "short_label": "勉強",
+      "severity": 1,
+      "color_hex": "#FACC15",
+      "description": "部分天候或地形條件進入警戒區間（如中度側風、浪高逼近上限、局部降雨或僅特定高潮時段可行），作業風險與效能折損升高。"
+    },
+    "red": {
+      "label": "不適合登陸",
+      "short_label": "不適合",
+      "severity": 2,
+      "color_hex": "#F87171",
+      "description": "任一關鍵指標超出載具作業極限（如浪高超標、強陣風/劇烈側風、雷擊警報、低能見度、底質阻絕或水深不足），高機率導致翻覆、擱淺或任務中止。"
+    }
+  },
+  "beaches": [
+    {
+      "beach_id": "zhuwei-shalun",
+      "order": 1,
+      "beach_name": "竹圍漁港／沙崙海灘",
+      "short_name": "竹圍漁港",
+      "county": "桃園市",
+      "township": "大園區",
+      "substrate": "sand",
+      "substrate_label": "開闊沙灘／漁港突堤",
+      "center": {
+        "lat": 25.1078,
+        "lng": 121.2218
+      },
+      "weather_code": "rain",
+      "weather_label": "短暫陣雨",
+      "visibility_km": 5.5,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 5,
+      "gust_wind_speed_ms": 6.8,
+      "beaufort_scale": 3,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 4.78,
+      "crosswind_impact": "none",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:21 / 23:01・乾潮 04:52 / 17:31",
+      "tide_level_range_m": "-1.8m ~ +1.4m",
+      "current_tide_m": -0.59,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "04:52",
+          "height_m": -1.8
+        },
+        {
+          "type": "high",
+          "time": "11:21",
+          "height_m": 1.41
+        },
+        {
+          "type": "low",
+          "time": "17:31",
+          "height_m": -1
+        },
+        {
+          "type": "high",
+          "time": "23:01",
+          "height_m": 1.11
+        }
+      ],
+      "overall_status": "yellow",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "浪高警戒(1.6m)",
+                "水深不足(有效3.06m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.43,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.3,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 388.5
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.52,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.3,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 282.9
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.59,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.78,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 217.4
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.46,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.78,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 293.8
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.75,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.36,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 224.7
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.38,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.36,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 207.7
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -0.89,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.36,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 211.6
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.28,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.78,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 292.4
+        }
+      ]
+    },
+    {
+      "beach_id": "xucuogang",
+      "order": 2,
+      "beach_name": "老街溪出海口／許厝港溼地",
+      "short_name": "老街溪口／許厝港",
+      "county": "桃園市",
+      "township": "大園區",
+      "substrate": "mudflat",
+      "substrate_label": "河口泥沙溼地／寬廣潮間帶",
+      "center": {
+        "lat": 25.0856,
+        "lng": 121.173
+      },
+      "weather_code": "rain",
+      "weather_label": "短暫陣雨",
+      "visibility_km": 5.5,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 5,
+      "gust_wind_speed_ms": 6.8,
+      "beaufort_scale": 3,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 4.83,
+      "crosswind_impact": "none",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:21 / 23:01・乾潮 04:52 / 17:31",
+      "tide_level_range_m": "-1.8m ~ +1.4m",
+      "current_tide_m": -0.59,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "04:52",
+          "height_m": -1.8
+        },
+        {
+          "type": "high",
+          "time": "11:21",
+          "height_m": 1.41
+        },
+        {
+          "type": "low",
+          "time": "17:31",
+          "height_m": -1
+        },
+        {
+          "type": "high",
+          "time": "23:01",
+          "height_m": 1.11
+        }
+      ],
+      "overall_status": "red",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "不適合登陸。主要限制：中浪1.6m、河口泥灘易陷車。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質受限(河口泥沙溼地／寬廣潮間帶)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質受限(河口泥沙溼地／寬廣潮間帶)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "底質受限(河口泥沙溼地／寬廣潮間帶)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(河口泥沙溼地／寬廣潮間帶)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.36m < 需2.4m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(河口泥沙溼地／寬廣潮間帶)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.36m < 需2.5m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(河口泥沙溼地／寬廣潮間帶)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.36m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.43,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.35,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 3,
+          "score": 358.3
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.52,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.35,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 282.7
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.59,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 217.2
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.46,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 233.6
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.75,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 224.6
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.38,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 207.5
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -0.89,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 211.5
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.28,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 232.2
+        }
+      ]
+    },
+    {
+      "beach_id": "caota-dunes",
+      "order": 3,
+      "beach_name": "草漯沙丘（潮音海至白玉段）",
+      "short_name": "草漯沙丘",
+      "county": "桃園市",
+      "township": "觀音區",
+      "substrate": "sand",
+      "substrate_label": "平緩沙岸／高大沙丘",
+      "center": {
+        "lat": 25.0645,
+        "lng": 121.1365
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 7,
+      "gust_wind_speed_ms": 9.5,
+      "beaufort_scale": 4,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 6.82,
+      "crosswind_impact": "moderate",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:19 / 22:59・乾潮 04:59 / 17:33",
+      "tide_level_range_m": "-1.8m ~ +1.6m",
+      "current_tide_m": -0.6,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "04:59",
+          "height_m": -1.82
+        },
+        {
+          "type": "high",
+          "time": "11:19",
+          "height_m": 1.59
+        },
+        {
+          "type": "low",
+          "time": "17:33",
+          "height_m": -1.11
+        },
+        {
+          "type": "high",
+          "time": "22:59",
+          "height_m": 1.3
+        }
+      ],
+      "overall_status": "yellow",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m、側風6.82m/s。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)",
+                "側風影響(6.82m/s)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)",
+                "側風影響(6.82m/s)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)",
+                "側風影響(6.82m/s)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "浪高警戒(1.6m)",
+                "水深不足(有效3.09m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.43,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 6.14,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 383
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.63,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 6.14,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 276.5
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.6,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.82,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 211.2
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.56,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.82,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 288.5
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.77,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.6,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 218.2
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.48,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.6,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 200.2
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -0.92,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.6,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 204.6
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.38,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.82,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 287
+        }
+      ]
+    },
+    {
+      "beach_id": "guanyin-beach",
+      "order": 4,
+      "beach_name": "觀音海岸／觀音海水浴場",
+      "short_name": "觀音海岸",
+      "county": "桃園市",
+      "township": "觀音區",
+      "substrate": "sand",
+      "substrate_label": "開闊沙岸／局部護岸",
+      "center": {
+        "lat": 25.043,
+        "lng": 121.086
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 7,
+      "gust_wind_speed_ms": 9.5,
+      "beaufort_scale": 4,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 6.44,
+      "crosswind_impact": "moderate",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:19 / 22:59・乾潮 04:59 / 17:33",
+      "tide_level_range_m": "-1.8m ~ +1.6m",
+      "current_tide_m": -0.6,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "04:59",
+          "height_m": -1.82
+        },
+        {
+          "type": "high",
+          "time": "11:19",
+          "height_m": 1.59
+        },
+        {
+          "type": "low",
+          "time": "17:33",
+          "height_m": -1.11
+        },
+        {
+          "type": "high",
+          "time": "22:59",
+          "height_m": 1.3
+        }
+      ],
+      "overall_status": "yellow",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m、側風6.44m/s。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "浪高警戒(1.6m)",
+                "水深不足(有效3.19m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.43,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 5.8,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 384
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.63,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 5.8,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 277.5
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.6,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.44,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 212.3
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.56,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.44,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 289.6
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.77,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.18,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 219.4
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.48,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.18,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 201.4
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -0.92,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.18,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 205.9
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.38,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.44,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 288.2
+        }
+      ]
+    },
+    {
+      "beach_id": "datan-algal-reef",
+      "order": 5,
+      "beach_name": "大潭／觀塘藻礁海岸",
+      "short_name": "大潭藻礁",
+      "county": "桃園市",
+      "township": "觀音區",
+      "substrate": "shallow_reef",
+      "substrate_label": "礁岩藻礁／人工港堤",
+      "center": {
+        "lat": 25.022,
+        "lng": 121.0445
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 7,
+      "gust_wind_speed_ms": 9.5,
+      "beaufort_scale": 4,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 6.99,
+      "crosswind_impact": "moderate",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:19 / 22:59・乾潮 04:59 / 17:33",
+      "tide_level_range_m": "-1.8m ~ +1.6m",
+      "current_tide_m": -0.6,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "04:59",
+          "height_m": -1.82
+        },
+        {
+          "type": "high",
+          "time": "11:19",
+          "height_m": 1.59
+        },
+        {
+          "type": "low",
+          "time": "17:33",
+          "height_m": -1.11
+        },
+        {
+          "type": "high",
+          "time": "22:59",
+          "height_m": 1.3
+        }
+      ],
+      "overall_status": "red",
+      "best_landing_window": "全日不建議登陸",
+      "tactical_summary": "不適合登陸。主要限制：中浪1.6m、側風6.99m/s、藻礁底質阻絕。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高超標(1.6m)",
+                "側風影響(6.99m/s)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高超標(1.6m)",
+                "側風影響(6.99m/s)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高超標(1.6m)",
+                "側風影響(6.99m/s)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高警戒(1.6m)",
+                "水深緊繃(有效2.69m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高警戒(1.6m)",
+                "水深緊繃(有效2.69m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(礁岩藻礁／人工港堤)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.69m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.43,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 6.29,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 292.5
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.63,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 6.3,
+          "crosswind_ms": 6.29,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 276
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.6,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.99,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 210.7
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.56,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.99,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 228
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.77,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.79,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 217.6
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.48,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.79,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 199.6
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -0.92,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 7.8,
+          "crosswind_ms": 7.79,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 204.1
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.38,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 7,
+          "crosswind_ms": 6.99,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 226.5
+        }
+      ]
+    },
+    {
+      "beach_id": "yongan-golden-coast",
+      "order": 6,
+      "beach_name": "永安漁港／黃金海岸（新屋沙灘）",
+      "short_name": "永安／黃金海岸",
+      "county": "桃園市",
+      "township": "新屋區",
+      "substrate": "sand",
+      "substrate_label": "平緩沙岸／漁港突堤",
+      "center": {
+        "lat": 24.9835,
+        "lng": 121.0125
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 5,
+      "gust_wind_speed_ms": 6.8,
+      "beaufort_scale": 3,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 4.87,
+      "crosswind_impact": "none",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:24 / 23:04・乾潮 05:06 / 17:35",
+      "tide_level_range_m": "-1.8m ~ +1.7m",
+      "current_tide_m": -0.7,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "05:06",
+          "height_m": -1.84
+        },
+        {
+          "type": "high",
+          "time": "11:24",
+          "height_m": 1.74
+        },
+        {
+          "type": "low",
+          "time": "17:35",
+          "height_m": -1.21
+        },
+        {
+          "type": "high",
+          "time": "23:04",
+          "height_m": 1.46
+        }
+      ],
+      "overall_status": "yellow",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)",
+                "水深緊繃(有效3.44m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.52,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.38,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 389
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.68,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.38,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 281.4
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.7,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.87,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 216.2
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.61,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.87,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 5,
+          "score": 324.7
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.87,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.46,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 285.4
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.52,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.46,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 206.3
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -1.03,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.46,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 210.2
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.41,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.87,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 293.1
+        }
+      ]
+    },
+    {
+      "beach_id": "kejian-fuxing",
+      "order": 7,
+      "beach_name": "新屋蚵間／福興溪出海口",
+      "short_name": "蚵間／福興溪口",
+      "county": "桃園市",
+      "township": "新屋區",
+      "substrate": "gravel",
+      "substrate_label": "沙礫海岸／石滬與消波塊",
+      "center": {
+        "lat": 24.9435,
+        "lng": 120.987
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 5,
+      "gust_wind_speed_ms": 6.8,
+      "beaufort_scale": 3,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 4.83,
+      "crosswind_impact": "none",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:24 / 23:04・乾潮 05:06 / 17:35",
+      "tide_level_range_m": "-1.8m ~ +1.7m",
+      "current_tide_m": -0.7,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "05:06",
+          "height_m": -1.84
+        },
+        {
+          "type": "high",
+          "time": "11:24",
+          "height_m": 1.74
+        },
+        {
+          "type": "low",
+          "time": "17:35",
+          "height_m": -1.21
+        },
+        {
+          "type": "high",
+          "time": "23:04",
+          "height_m": 1.46
+        }
+      ],
+      "overall_status": "yellow",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "yellow",
+              "reasons": [
+                "底質受限(沙礫海岸／石滬與消波塊)",
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 1,
+            "red": 1
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "yellow",
+              "reasons": [
+                "底質受限(沙礫海岸／石滬與消波塊)",
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(沙礫海岸／石滬與消波塊)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.94m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.52,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.35,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 389.1
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.68,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 4.5,
+          "crosswind_ms": 4.35,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 281.5
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.7,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 216.4
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.61,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 294.8
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.87,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 225.5
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.52,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 206.4
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -1.03,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 5.6,
+          "crosswind_ms": 5.41,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 210.3
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.41,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 5,
+          "crosswind_ms": 4.83,
+          "overall_status": "yellow",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 4,
+          "score": 293.2
+        }
+      ]
+    },
+    {
+      "beach_id": "xinfeng-hongmaogang",
+      "order": 8,
+      "beach_name": "坡頭漁港／新豐紅毛港",
+      "short_name": "新豐紅毛港",
+      "county": "新竹縣",
+      "township": "新豐鄉",
+      "substrate": "mudflat",
+      "substrate_label": "紅樹林泥灘／小型漁港",
+      "center": {
+        "lat": 24.918,
+        "lng": 120.9715
+      },
+      "weather_code": "overcast",
+      "weather_label": "陰",
+      "visibility_km": 10,
+      "rainfall_mm_hr": 0,
+      "has_lightning": false,
+      "avg_wind_speed_ms": 6,
+      "gust_wind_speed_ms": 8.1,
+      "beaufort_scale": 4,
+      "wind_dir_deg": 45,
+      "wind_dir_label": "東北",
+      "crosswind_ms": 5.85,
+      "crosswind_impact": "moderate",
+      "wave_height_m": 1.6,
+      "sea_state_label": "中浪 (4級)",
+      "tide_summary": "滿潮 11:29 / 23:07・乾潮 05:13 / 17:37",
+      "tide_level_range_m": "-1.8m ~ +1.8m",
+      "current_tide_m": -0.78,
+      "tide_schedule": [
+        {
+          "type": "low",
+          "time": "05:13",
+          "height_m": -1.84
+        },
+        {
+          "type": "high",
+          "time": "11:29",
+          "height_m": 1.81
+        },
+        {
+          "type": "low",
+          "time": "17:37",
+          "height_m": -1.25
+        },
+        {
+          "type": "high",
+          "time": "23:07",
+          "height_m": 1.53
+        }
+      ],
+      "overall_status": "red",
+      "best_landing_window": "00:00–03:00 （受限）",
+      "tactical_summary": "不適合登陸。主要限制：中浪1.6m、側風5.85m/s、河口泥灘易陷車。",
+      "category_assessments": [
+        {
+          "category_id": "lcac",
+          "category_name": "氣墊登陸艇",
+          "short_name": "氣墊艇",
+          "name_en": "LCAC",
+          "icon": "lcac",
+          "status": "yellow",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 2,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-726",
+              "name": "726型氣墊登陸艇",
+              "alias": "野馬級",
+              "icon": "type-726",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            },
+            {
+              "vehicle_id": "type-728",
+              "name": "728型重型氣墊登陸艇",
+              "alias": "歐洲野牛級 (Zubr)",
+              "icon": "type-728",
+              "draft_m": 0,
+              "draft_display": "0.0m (氣墊墊升)",
+              "min_beaching_depth_m": 0,
+              "status": "yellow",
+              "reasons": [
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcac"
+            }
+          ]
+        },
+        {
+          "category_id": "aav",
+          "category_name": "兩棲裝甲車",
+          "short_name": "兩棲裝甲",
+          "name_en": "AAV",
+          "icon": "aav",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "ztd-05",
+              "name": "05式兩棲突擊車",
+              "alias": "ZTD-05",
+              "icon": "ztd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質受限(紅樹林泥灘／小型漁港)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            },
+            {
+              "vehicle_id": "zbd-05",
+              "name": "05式兩棲步兵戰車",
+              "alias": "ZBD-05",
+              "icon": "zbd-05",
+              "draft_m": 1.5,
+              "draft_display": "1.5m (泛水狀態)",
+              "min_beaching_depth_m": 0.8,
+              "status": "red",
+              "reasons": [
+                "底質受限(紅樹林泥灘／小型漁港)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "aav"
+            }
+          ]
+        },
+        {
+          "category_id": "lcu",
+          "category_name": "機械化/通用登陸艇",
+          "short_name": "通用登陸艇",
+          "name_en": "LCM / LCU",
+          "icon": "lcu",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-067",
+              "name": "067型通用登陸艇",
+              "alias": "雲南級 (LCU)",
+              "icon": "type-067",
+              "draft_m": 1.3,
+              "draft_display": "1.3m",
+              "min_beaching_depth_m": 1.5,
+              "status": "red",
+              "reasons": [
+                "底質受限(紅樹林泥灘／小型漁港)",
+                "浪高超標(1.6m)"
+              ],
+              "category_id": "lcu"
+            },
+            {
+              "vehicle_id": "type-074a",
+              "name": "074A型雙體登陸艦",
+              "alias": "玉北級 (LSM)",
+              "icon": "type-074a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.4,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(紅樹林泥灘／小型漁港)",
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lcu"
+            }
+          ]
+        },
+        {
+          "category_id": "lst",
+          "category_name": "坦克登陸艦",
+          "short_name": "坦克登陸艦",
+          "name_en": "LST",
+          "icon": "lst",
+          "status": "red",
+          "counts": {
+            "total": 2,
+            "blue": 0,
+            "yellow": 0,
+            "red": 2
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-073a",
+              "name": "073A型中型登陸艦",
+              "alias": "玉登級 (LSM/LST)",
+              "icon": "type-073a",
+              "draft_m": 2.2,
+              "draft_display": "2.2m",
+              "min_beaching_depth_m": 2.5,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(紅樹林泥灘／小型漁港)",
+                "浪高警戒(1.6m)"
+              ],
+              "category_id": "lst"
+            },
+            {
+              "vehicle_id": "type-072a",
+              "name": "072A型大型坦克登陸艦",
+              "alias": "玉亭II級 (LST)",
+              "icon": "type-072a",
+              "draft_m": 3.1,
+              "draft_display": "2.4m(艏) / 3.1m(艉)",
+              "min_beaching_depth_m": 3.2,
+              "status": "red",
+              "reasons": [
+                "底質阻絕(紅樹林泥灘／小型漁港)",
+                "浪高警戒(1.6m)",
+                "水深不足(有效2.81m < 需3.2m)"
+              ],
+              "category_id": "lst"
+            }
+          ]
+        },
+        {
+          "category_id": "lpd_lhd",
+          "category_name": "兩棲母艦（外海泛水/航空）",
+          "short_name": "兩棲母艦",
+          "name_en": "LPD / LHD",
+          "icon": "lpd_lhd",
+          "status": "blue",
+          "counts": {
+            "total": 2,
+            "blue": 2,
+            "yellow": 0,
+            "red": 0
+          },
+          "vehicles": [
+            {
+              "vehicle_id": "type-071",
+              "name": "071型船塢登陸艦",
+              "alias": "玉昭級 (LPD)",
+              "icon": "type-071",
+              "draft_m": 7,
+              "draft_display": "7.0m (外海泛水)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            },
+            {
+              "vehicle_id": "type-075",
+              "name": "075型兩棲攻擊艦",
+              "alias": "玉申級 (LHD)",
+              "icon": "type-075",
+              "draft_m": 8.5,
+              "draft_display": "8.5m (外海泛水/起降)",
+              "min_beaching_depth_m": 0,
+              "status": "blue",
+              "reasons": [
+                "各項天候與水深條件符合標準"
+              ],
+              "category_id": "lpd_lhd"
+            }
+          ]
+        }
+      ],
+      "hourly_slots": [
+        {
+          "time_label": "00:00–03:00",
+          "start_hour": 0,
+          "end_hour": 3,
+          "tide_height_m": 0.61,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 5.4,
+          "crosswind_ms": 5.26,
+          "overall_status": "yellow",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 4,
+          "score": 387.1
+        },
+        {
+          "time_label": "03:00–06:00",
+          "start_hour": 3,
+          "end_hour": 6,
+          "tide_height_m": -1.69,
+          "wave_height_m": 1.47,
+          "avg_wind_speed_ms": 5.4,
+          "crosswind_ms": 5.26,
+          "overall_status": "red",
+          "blue_vehicles": 3,
+          "yellow_vehicles": 1,
+          "score": 278.7
+        },
+        {
+          "time_label": "06:00–09:00",
+          "start_hour": 6,
+          "end_hour": 9,
+          "tide_height_m": -0.78,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 6,
+          "crosswind_ms": 5.85,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 212.7
+        },
+        {
+          "time_label": "09:00–12:00",
+          "start_hour": 9,
+          "end_hour": 12,
+          "tide_height_m": 1.6,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 6,
+          "crosswind_ms": 5.85,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 231.7
+        },
+        {
+          "time_label": "12:00–15:00",
+          "start_hour": 12,
+          "end_hour": 15,
+          "tide_height_m": 0.95,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 6.7,
+          "crosswind_ms": 6.53,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 222.8
+        },
+        {
+          "time_label": "15:00–18:00",
+          "start_hour": 15,
+          "end_hour": 18,
+          "tide_height_m": -1.5,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 6.7,
+          "crosswind_ms": 6.53,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 203.2
+        },
+        {
+          "time_label": "18:00–21:00",
+          "start_hour": 18,
+          "end_hour": 21,
+          "tide_height_m": -1.11,
+          "wave_height_m": 1.68,
+          "avg_wind_speed_ms": 6.7,
+          "crosswind_ms": 6.53,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 206.3
+        },
+        {
+          "time_label": "21:00–24:00",
+          "start_hour": 21,
+          "end_hour": 24,
+          "tide_height_m": 1.38,
+          "wave_height_m": 1.57,
+          "avg_wind_speed_ms": 6,
+          "crosswind_ms": 5.85,
+          "overall_status": "red",
+          "blue_vehicles": 2,
+          "yellow_vehicles": 2,
+          "score": 229.9
+        }
+      ]
+    }
+  ],
+  "geojson": {
+    "type": "FeatureCollection",
+    "name": "taoyuan_hsinchu_coastline_segments",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "zhuwei-shalun",
+          "order": 1,
+          "name": "竹圍漁港／沙崙海灘",
+          "short_name": "竹圍漁港",
+          "township": "桃園市大園區",
+          "overall_status": "yellow",
+          "avg_wind_speed_ms": 5,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.2425,
+              25.1175
+            ],
+            [
+              121.228,
+              25.1105
+            ],
+            [
+              121.214,
+              25.1045
+            ],
+            [
+              121.201,
+              25.098
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "xucuogang",
+          "order": 2,
+          "name": "老街溪出海口／許厝港溼地",
+          "short_name": "老街溪口／許厝港",
+          "township": "桃園市大園區",
+          "overall_status": "red",
+          "avg_wind_speed_ms": 5,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "不適合登陸。主要限制：中浪1.6m、河口泥灘易陷車。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.201,
+              25.098
+            ],
+            [
+              121.1865,
+              25.0915
+            ],
+            [
+              121.173,
+              25.0856
+            ],
+            [
+              121.158,
+              25.076
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "caota-dunes",
+          "order": 3,
+          "name": "草漯沙丘（潮音海至白玉段）",
+          "short_name": "草漯沙丘",
+          "township": "桃園市觀音區",
+          "overall_status": "yellow",
+          "avg_wind_speed_ms": 7,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m、側風6.82m/s。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.158,
+              25.076
+            ],
+            [
+              121.139,
+              25.066
+            ],
+            [
+              121.126,
+              25.059
+            ],
+            [
+              121.114,
+              25.052
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "guanyin-beach",
+          "order": 4,
+          "name": "觀音海岸／觀音海水浴場",
+          "short_name": "觀音海岸",
+          "township": "桃園市觀音區",
+          "overall_status": "yellow",
+          "avg_wind_speed_ms": 7,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m、側風6.44m/s。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.114,
+              25.052
+            ],
+            [
+              121.097,
+              25.046
+            ],
+            [
+              121.08,
+              25.041
+            ],
+            [
+              121.066,
+              25.0365
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "datan-algal-reef",
+          "order": 5,
+          "name": "大潭／觀塘藻礁海岸",
+          "short_name": "大潭藻礁",
+          "township": "桃園市觀音區",
+          "overall_status": "red",
+          "avg_wind_speed_ms": 7,
+          "wave_height_m": 1.6,
+          "best_landing_window": "全日不建議登陸",
+          "tactical_summary": "不適合登陸。主要限制：中浪1.6m、側風6.99m/s、藻礁底質阻絕。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.066,
+              25.0365
+            ],
+            [
+              121.052,
+              25.0295
+            ],
+            [
+              121.041,
+              25.02
+            ],
+            [
+              121.028,
+              25.006
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "yongan-golden-coast",
+          "order": 6,
+          "name": "永安漁港／黃金海岸（新屋沙灘）",
+          "short_name": "永安／黃金海岸",
+          "township": "桃園市新屋區",
+          "overall_status": "yellow",
+          "avg_wind_speed_ms": 5,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              121.028,
+              25.006
+            ],
+            [
+              121.0195,
+              24.9945
+            ],
+            [
+              121.0125,
+              24.9835
+            ],
+            [
+              121.004,
+              24.971
+            ],
+            [
+              120.996,
+              24.958
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "kejian-fuxing",
+          "order": 7,
+          "name": "新屋蚵間／福興溪出海口",
+          "short_name": "蚵間／福興溪口",
+          "township": "桃園市新屋區",
+          "overall_status": "yellow",
+          "avg_wind_speed_ms": 5,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "勉強可行（限兩棲母艦、氣墊艇、通用登陸艇高潮時段）。主要限制：中浪1.6m。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              120.996,
+              24.958
+            ],
+            [
+              120.986,
+              24.941
+            ],
+            [
+              120.978,
+              24.929
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "xinfeng-hongmaogang",
+          "order": 8,
+          "name": "坡頭漁港／新豐紅毛港",
+          "short_name": "新豐紅毛港",
+          "township": "新竹縣新豐鄉",
+          "overall_status": "red",
+          "avg_wind_speed_ms": 6,
+          "wave_height_m": 1.6,
+          "best_landing_window": "00:00–03:00 （受限）",
+          "tactical_summary": "不適合登陸。主要限制：中浪1.6m、側風5.85m/s、河口泥灘易陷車。"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              120.978,
+              24.929
+            ],
+            [
+              120.9735,
+              24.921
+            ],
+            [
+              120.966,
+              24.91
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}
