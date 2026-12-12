@@ -305,14 +305,14 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 西北側（海側）統一防重疊標籤
+        // 西北側（海側）統一防重疊大字標籤
         map.addLayer({
           id: 'coastline-labels',
           type: 'symbol',
           source: 'coastline-centers',
           layout: {
             'text-field': ['get', 'short_name'],
-            'text-size': ['interpolate', ['linear'], ['zoom'], 9.5, 12.5, 12.5, 14.5],
+            'text-size': ['interpolate', ['linear'], ['zoom'], 9.5, 15, 12.5, 18],
             'text-anchor': 'bottom-right',
             'text-justify': 'right',
             'text-offset': ['get', 'label_offset'],
@@ -408,38 +408,38 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }`}
         />
 
-        {/* 左上角：2D 圖例（翠綠 / 黃 / 紅） */}
-        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 pointer-events-none">
-          <div className="rounded-lg bg-[#060d1a]/90 backdrop-blur-md border border-slate-700/80 px-2.5 py-2 sm:px-3 sm:py-2 shadow-xl">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300">
-              <Compass className="w-3.5 h-3.5 shrink-0" />
+        {/* 左上角：2D 圖例（放大清晰，防窄螢幕溢出） */}
+        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 pointer-events-none max-w-[calc(100%-20px)]">
+          <div className="rounded-xl bg-[#060d1a]/92 backdrop-blur-md border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl">
+            <div className="flex items-center gap-1.5 text-sm sm:text-base font-bold text-sky-300">
+              <Compass className="w-4 h-4 shrink-0" />
               2D 海岸適宜度
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm sm:text-base font-semibold">
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
+                <span className="w-4 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
                 適合
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
+                <span className="w-4 h-2 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
                 勉強
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
+                <span className="w-4 h-2 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
                 不宜
               </span>
             </div>
           </div>
         </div>
 
-        {/* 滿版地圖引導提示（點擊任一海灘後自動消失） */}
+        {/* 滿版地圖引導提示（較寬螢幕顯示於右上角，避免窄手機遮擋圖例） */}
         {showClickHint && mapReady && (
           <div
-            className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 pointer-events-none"
+            className="hidden md:block absolute top-3 right-3 z-10 pointer-events-none"
             data-export-ignore="true"
           >
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-100 text-xs font-semibold backdrop-blur-md shadow-lg animate-pulse">
-              <MousePointerClick className="w-3.5 h-3.5 text-sky-300" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-100 text-sm sm:text-base font-semibold backdrop-blur-md shadow-lg animate-pulse">
+              <MousePointerClick className="w-4 h-4 text-sky-300 shrink-0" />
               點選任一海岸點位，展開右側逐字情報簡報
             </div>
           </div>
@@ -453,9 +453,9 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           <button
             type="button"
             onClick={() => fitFullCoastline(650)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer shadow-lg"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer shadow-lg"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-sky-400" />
+            <RotateCcw className="w-4 h-4 text-sky-400" />
             全區視角
           </button>
         </div>

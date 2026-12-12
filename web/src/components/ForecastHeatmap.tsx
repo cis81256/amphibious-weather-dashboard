@@ -13,22 +13,18 @@ interface ForecastHeatmapProps {
 const CELL_STYLE: Record<StatusLevel, { label: string; cls: string }> = {
   blue: {
     label: '適合',
-    cls: 'bg-emerald-500/22 hover:bg-emerald-500/35 border-emerald-400/50 text-emerald-200'
+    cls: 'bg-emerald-500/22 hover:bg-emerald-500/35 border-emerald-400/55 text-emerald-100'
   },
   yellow: {
     label: '勉強',
-    cls: 'bg-yellow-500/20 hover:bg-yellow-500/32 border-yellow-400/50 text-yellow-200'
+    cls: 'bg-yellow-500/20 hover:bg-yellow-500/32 border-yellow-400/55 text-yellow-100'
   },
   red: {
     label: '不宜',
-    cls: 'bg-red-500/20 hover:bg-red-500/32 border-red-400/50 text-red-200'
+    cls: 'bg-red-500/20 hover:bg-red-500/32 border-red-400/55 text-red-100'
   }
 };
 
-/**
- * 未來 3 日／7 日登陸窗口熱力色塊矩陣（8 段海岸 × 未來日期）
- * 點選任一格即可切換該日並展開該海灘打字機詳細簡報
- */
 export const ForecastHeatmap: React.FC<ForecastHeatmapProps> = ({
   days,
   selectedDayIndex,
@@ -38,49 +34,104 @@ export const ForecastHeatmap: React.FC<ForecastHeatmapProps> = ({
 }) => {
   if (days.length === 0) return null;
   const beachList = days[0].beaches;
+  const activeDay = days[selectedDayIndex] || days[0];
 
   return (
-    <section className="rounded-xl border border-sky-500/25 bg-[#08101e]/95 overflow-hidden shadow-xl">
+    <section className="rounded-xl border border-sky-500/25 bg-[#08101e]/95 overflow-hidden shadow-xl w-full max-w-full">
       <div className="px-4 py-3 border-b border-slate-800 bg-[#0b1526] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <CalendarDays className="w-4 h-4 text-sky-400" />
-          <h2 className="text-balance text-sm sm:text-base font-bold text-white">
-            未來 {days.length} 日登陸窗口趨勢矩陣（點擊任一格即時檢視該日情報）
+        <div className="flex items-center gap-2 min-w-0">
+          <CalendarDays className="w-5 h-5 text-sky-400 shrink-0" />
+          <h2 className="text-balance text-base sm:text-lg font-bold text-white">
+            未來 {days.length} 日登陸窗口趨勢（點選切換日期與海灘）
           </h2>
         </div>
-        <div className="flex items-center gap-3 text-xs text-slate-300">
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400" /> 適合
+        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-200">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-sm bg-emerald-400" /> 適合
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-yellow-400" /> 勉強
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-sm bg-yellow-400" /> 勉強
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-red-400" /> 不宜
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-sm bg-red-400" /> 不宜
           </span>
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-xs">
+      {/* 手機／窄版專用：日期膠囊＋2欄自適應大字卡片（零橫向溢出） */}
+      <div className="block lg:hidden p-3 space-y-3">
+        <div className="flex flex-wrap gap-1.5">
+          {days.map((d, idx) => {
+            const active = idx === selectedDayIndex;
+            return (
+              <button
+                key={d.date}
+                type="button"
+                onClick={() => onSelectDay(idx)}
+                className={`px-3 py-1.5 rounded-lg text-sm font-mono-num font-bold border transition cursor-pointer ${
+                  active
+                    ? 'bg-sky-500 text-slate-950 border-sky-400'
+                    : 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800'
+                }`}
+              >
+                {idx === 0 ? `今日 ${d.date.slice(5)}` : `${d.date.slice(5)} ${d.weekday}`}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {activeDay.beaches.map((cell) => {
+            const st = CELL_STYLE[cell.overall_status];
+            const firstHigh = cell.tide_schedule?.find((t) => t.type === 'high');
+            const isFocused = cell.beach_id === selectedBeachId;
+            return (
+              <button
+                key={cell.beach_id}
+                type="button"
+                onClick={() => onSelectCell(selectedDayIndex, cell.beach_id)}
+                className={`w-full text-left rounded-xl border p-3 transition cursor-pointer ${st.cls} ${
+                  isFocused ? 'ring-2 ring-sky-400' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-base font-bold text-white truncate">
+                    {String(cell.order).padStart(2, '0')} {cell.short_name}
+                  </span>
+                  <span className="text-sm font-black shrink-0">{st.label}</span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm font-mono-num opacity-95">
+                  <span>浪 {cell.wave_height_m.toFixed(1)}m</span>
+                  <span>風 {cell.avg_wind_speed_ms}m/s</span>
+                  {firstHigh && <span className="text-cyan-200">▲滿潮 {firstHigh.time}</span>}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 寬螢幕桌機專用：全寬自適應矩陣表格（無橫向捲軸） */}
+      <div className="hidden lg:block w-full">
+        <table className="w-full table-fixed border-collapse text-sm">
           <thead>
             <tr className="bg-[#0d192d] border-b border-slate-700/80">
-              <th className="py-2.5 px-3 text-left font-bold text-slate-300 w-[165px]">海岸區段</th>
+              <th className="py-3 px-3 text-left font-bold text-slate-200 w-[190px]">海岸區段</th>
               {days.map((d, idx) => {
                 const isActive = idx === selectedDayIndex;
                 return (
-                  <th key={d.date} className="py-2 px-1.5 text-center">
+                  <th key={d.date} className="py-2.5 px-1.5 text-center">
                     <button
                       type="button"
                       onClick={() => onSelectDay(idx)}
-                      className={`w-full rounded-lg px-2 py-1.5 font-mono-num transition cursor-pointer border ${
+                      className={`w-full rounded-lg px-2 py-2 font-mono-num transition cursor-pointer border ${
                         isActive
                           ? 'bg-sky-500/25 border-sky-400 text-white font-bold'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+                          : 'bg-slate-900/60 border-slate-800 text-slate-200 hover:bg-slate-800'
                       }`}
                     >
-                      <div className="text-xs">{d.date.slice(5)}</div>
-                      <div className="text-[11px] opacity-80">{idx === 0 ? '今日' : d.weekday}</div>
+                      <div className="text-sm font-bold">{d.date.slice(5)}</div>
+                      <div className="text-xs opacity-85">{idx === 0 ? '今日' : d.weekday}</div>
                     </button>
                   </th>
                 );
@@ -90,7 +141,7 @@ export const ForecastHeatmap: React.FC<ForecastHeatmapProps> = ({
           <tbody className="divide-y divide-slate-800/80">
             {beachList.map((bMeta) => (
               <tr key={bMeta.beach_id} className="hover:bg-slate-800/35">
-                <td className="py-2 px-3 font-bold text-slate-100 whitespace-nowrap">
+                <td className="py-2.5 px-3 text-base font-bold text-slate-100 truncate">
                   <span className="font-mono-num text-sky-400 mr-1.5">
                     {String(bMeta.order).padStart(2, '0')}
                   </span>
@@ -108,16 +159,16 @@ export const ForecastHeatmap: React.FC<ForecastHeatmapProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectCell(dayIdx, bMeta.beach_id)}
-                        className={`w-full rounded-lg border px-2 py-1.5 transition cursor-pointer ${st.cls} ${
+                        className={`w-full rounded-lg border px-1.5 py-2 transition cursor-pointer ${st.cls} ${
                           isFocused ? 'ring-2 ring-sky-400 ring-offset-1 ring-offset-[#08101e]' : ''
                         }`}
                       >
-                        <div className="font-bold text-xs">{st.label}</div>
-                        <div className="text-[10px] font-mono-num opacity-90 mt-0.5">
+                        <div className="font-bold text-sm">{st.label}</div>
+                        <div className="text-xs font-mono-num opacity-95 mt-0.5">
                           浪{cell.wave_height_m.toFixed(1)}m
                         </div>
                         {firstHigh && (
-                          <div className="text-[10px] font-mono-num text-cyan-200/90">
+                          <div className="text-xs font-mono-num text-cyan-200">
                             ▲{firstHigh.time}
                           </div>
                         )}

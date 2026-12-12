@@ -2,8 +2,21 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
     background-color: #060b14;
     background-image:
       radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.08), transparent 45%),

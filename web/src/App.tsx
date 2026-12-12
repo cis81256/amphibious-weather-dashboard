@@ -253,8 +253,8 @@ export default function App() {
   const isSplitInteractive = viewMode === 'interactive' && selectedBeach !== null;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div ref={dashboardRef} className="flex-1 bg-[#060b14]">
+    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip">
+      <div ref={dashboardRef} className="flex-1 bg-[#060b14] w-full max-w-full overflow-x-clip">
         <HeaderBar
           snapshot={snapshot}
           activeDateLabel={activeDay.label}
