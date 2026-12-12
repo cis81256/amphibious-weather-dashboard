@@ -6,7 +6,6 @@ import {
   Info,
   Map as MapIcon,
   Radar,
-  RefreshCw,
   Table2
 } from 'lucide-react';
 import type { DailySnapshot, TimeRangeMode, ViewMode } from '../types';
@@ -26,6 +25,9 @@ interface HeaderBarProps {
   onOpenRules: () => void;
 }
 
+/**
+ * 16:9 單排高密度戰情頂部列（大幅釋放垂直高度，避免下方地圖與情報面板被裁切）
+ */
 export const HeaderBar: React.FC<HeaderBarProps> = ({
   snapshot,
   activeDateLabel,
@@ -44,103 +46,41 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   return (
     <header className="border-b border-sky-500/25 bg-[#08101e]/95 backdrop-blur-md w-full max-w-full overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 space-y-3">
-        {/* 第一排：放大主標題 + 自動換行控制列（零溢出） */}
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-          <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-400 shrink-0">
-              <Radar className="w-6 h-6 sm:w-7 sm:h-7" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h1 className="text-balance text-xl sm:text-2xl lg:text-3xl font-black tracking-wide text-white leading-snug break-words">
-                桃園—新竹海岸・天氣對敵登陸影響評估
-              </h1>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm sm:text-base text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <RefreshCw className="w-4 h-4 text-sky-400 shrink-0" />
-                  <strong className="text-white font-mono-num">{activeDateLabel}</strong>
-                </span>
-                <span className="text-slate-400 text-sm">
-                  更新 <strong className="text-slate-200 font-mono-num">{snapshot.generated_display}</strong>
-                </span>
-                {isMock ? (
-                  <span className="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-sm font-bold">
-                    模擬推演
-                  </span>
-                ) : (
-                  <span className="px-2.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-sky-200 text-sm font-bold">
-                    ● 氣象署即時
-                  </span>
-                )}
-              </div>
-            </div>
+      <div className="max-w-[1680px] mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        {/* 左側：精簡大字標題＋日期 */}
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="p-1.5 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-400 shrink-0">
+            <Radar className="w-5 h-5" />
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* 三色統計膠囊（放大清晰） */}
-            <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-2 rounded-xl bg-[#0d1729] border border-slate-700/90 text-sm sm:text-base">
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
-                <span className="text-slate-200">適合</span>
-                <strong className="font-mono-num text-emerald-300 text-lg">{counts.blue}</strong>
-              </div>
-              <span className="text-slate-700">|</span>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
-                <span className="text-slate-200">勉強</span>
-                <strong className="font-mono-num text-yellow-300 text-lg">{counts.yellow}</strong>
-              </div>
-              <span className="text-slate-700">|</span>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
-                <span className="text-slate-200">不宜</span>
-                <strong className="font-mono-num text-red-300 text-lg">{counts.red}</strong>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2" data-export-ignore="true">
-              <button
-                type="button"
-                onClick={onCopyBrief}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/80 transition cursor-pointer"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-sky-400" />}
-                {copied ? '已複製' : '複製簡報'}
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenRules}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/80 transition cursor-pointer"
-              >
-                <Info className="w-4 h-4 text-sky-400" />
-                標準
-              </button>
-
-              <button
-                type="button"
-                disabled={isExporting}
-                onClick={onExportPng}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-sky-500 hover:bg-sky-400 disabled:opacity-60 text-slate-950 shadow-[0_0_14px_rgba(14,165,233,0.3)] transition cursor-pointer"
-              >
-                <Camera className="w-4 h-4" />
-                {isExporting ? '合成中...' : '存成圖片'}
-              </button>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <h1 className="text-balance text-base sm:text-lg lg:text-xl font-black tracking-wide text-white leading-tight">
+                桃園—新竹海岸・登陸天候評估
+              </h1>
+              <span className="text-xs sm:text-sm font-mono-num text-sky-300 font-bold">
+                {activeDateLabel}
+              </span>
+              {isMock ? (
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">
+                  模擬
+                </span>
+              ) : (
+                <span className="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-sky-200 text-xs font-bold">
+                  ●即時
+                </span>
+              )}
             </div>
           </div>
         </div>
 
-        {/* 第二排：時間維度切換（今日 / 未來 3 日 / 未來 7 日）＋ 視圖模式切換 */}
-        <div
-          className="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5"
-          data-export-ignore="true"
-        >
-          <div className="inline-flex flex-wrap items-center rounded-xl bg-[#0d1729] p-1 border border-slate-700/80 gap-1">
+        {/* 中央：今日 / 3日 / 7日 ＋ 互動 / 總表 單排切換 */}
+        <div className="flex flex-wrap items-center gap-1.5" data-export-ignore="true">
+          <div className="inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/80">
             {(
               [
-                { id: 'today', label: '今日即時' },
-                { id: '3d', label: '未來 3 日' },
-                { id: '7d', label: '未來 7 日' }
+                { id: 'today', label: '今日' },
+                { id: '3d', label: '未來3日' },
+                { id: '7d', label: '未來7日' }
               ] as const
             ).map((tab) => {
               const active = timeRange === tab.id;
@@ -149,8 +89,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => onChangeTimeRange(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm sm:text-base font-bold transition cursor-pointer ${
-                    active ? 'bg-sky-500 text-slate-950 shadow' : 'text-slate-200 hover:text-white'
+                  className={`px-2.5 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    active ? 'bg-sky-500 text-slate-950' : 'text-slate-200 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -159,26 +99,76 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             })}
           </div>
 
-          <div className="inline-flex flex-wrap items-center rounded-xl bg-[#0d1729] p-1 border border-slate-700/80 gap-1">
+          <div className="inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/80">
             <button
               type="button"
               onClick={() => onChangeViewMode('interactive')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm sm:text-base font-bold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
                 viewMode === 'interactive' ? 'bg-slate-700 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              <MapIcon className="w-4 h-4 text-sky-400" />
-              互動態勢
+              <MapIcon className="w-3.5 h-3.5 text-sky-400" />
+              互動
             </button>
             <button
               type="button"
               onClick={() => onChangeViewMode('table')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm sm:text-base font-bold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
                 viewMode === 'table' ? 'bg-slate-700 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Table2 className="w-4 h-4 text-sky-400" />
-              8 段總表
+              <Table2 className="w-3.5 h-3.5 text-sky-400" />
+              總表
+            </button>
+          </div>
+        </div>
+
+        {/* 右側：三色統計膠囊 + 操作按鈕 */}
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0d1729] border border-slate-700/90 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              <strong className="font-mono-num text-emerald-300 text-sm sm:text-base">{counts.blue}</strong>
+            </span>
+            <span className="text-slate-700">/</span>
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+              <strong className="font-mono-num text-yellow-300 text-sm sm:text-base">{counts.yellow}</strong>
+            </span>
+            <span className="text-slate-700">/</span>
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+              <strong className="font-mono-num text-red-300 text-sm sm:text-base">{counts.red}</strong>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5" data-export-ignore="true">
+            <button
+              type="button"
+              onClick={onCopyBrief}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/80 transition cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-sky-400" />}
+              {copied ? '已複製' : '複製'}
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenRules}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/80 transition cursor-pointer"
+            >
+              <Info className="w-3.5 h-3.5 text-sky-400" />
+              標準
+            </button>
+
+            <button
+              type="button"
+              disabled={isExporting}
+              onClick={onExportPng}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 hover:bg-sky-400 disabled:opacity-60 text-slate-950 transition cursor-pointer"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              {isExporting ? '合成中' : '存圖'}
             </button>
           </div>
         </div>

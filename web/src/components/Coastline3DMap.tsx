@@ -403,8 +403,8 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           data-map-canvas-container="true"
           className={`relative w-full transition-all duration-300 ${
             compact
-              ? 'h-[240px] sm:h-[300px] lg:h-[690px]'
-              : 'h-[360px] sm:h-[480px] lg:h-[600px]'
+              ? 'h-[260px] sm:h-[320px] lg:h-[calc(100dvh-136px)] lg:min-h-[430px] lg:max-h-[780px]'
+              : 'h-[360px] sm:h-[460px] lg:h-[calc(100dvh-136px)] lg:min-h-[430px] lg:max-h-[780px]'
           }`}
         />
 

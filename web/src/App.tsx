@@ -270,7 +270,7 @@ export default function App() {
           onOpenRules={() => setRulesOpen(true)}
         />
 
-        <main className="max-w-[1600px] mx-auto px-3 sm:px-5 py-3.5 sm:py-4 space-y-3.5">
+        <main className="max-w-[1680px] mx-auto px-3 sm:px-4 py-2.5 space-y-2.5">
           {autoRefreshMsg && (
             <div
               className="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-200"

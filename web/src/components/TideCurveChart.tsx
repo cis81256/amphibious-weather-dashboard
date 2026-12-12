@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { HourlySlot, TideEvent } from '../types';
 
 interface TideCurveChartProps {
@@ -20,11 +19,11 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
   activeSlotIndex
 }) => {
   const W = 560;
-  const H = 160;
-  const padL = 38;
-  const padR = 20;
-  const padT = 30;
-  const padB = 30;
+  const H = 122;
+  const padL = 36;
+  const padR = 18;
+  const padT = 22;
+  const padB = 22;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
 
@@ -54,20 +53,28 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
   const activeHour = activeSlotIndex !== null ? activeSlotIndex * 3 + 1.5 : null;
 
   return (
-    <div className="rounded-xl border border-slate-700/80 bg-[#07101f] p-3.5 w-full max-w-full overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div className="text-base font-bold text-sky-300 tracking-wide">
+    <div className="rounded-xl border border-slate-700/80 bg-[#07101f] p-2.5 w-full max-w-full overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <div className="text-sm font-bold text-sky-300 tracking-wide">
           24 小時潮位曲線與滿／乾潮極值
         </div>
-        <div className="flex items-center gap-3.5 text-sm font-semibold">
-          <span className="inline-flex items-center gap-1 text-cyan-300">
-            <ArrowUp className="w-4 h-4" />
-            滿潮
-          </span>
-          <span className="inline-flex items-center gap-1 text-amber-300">
-            <ArrowDown className="w-4 h-4" />
-            乾潮
-          </span>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono-num font-bold">
+          {tideSchedule.map((ev, idx) => {
+            const isHigh = ev.type === 'high';
+            return (
+              <span
+                key={`pill-top-${idx}`}
+                className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded border ${
+                  isHigh
+                    ? 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40'
+                    : 'bg-amber-500/15 text-amber-200 border-amber-400/40'
+                }`}
+              >
+                {isHigh ? '▲滿' : '▼乾'} {ev.time} ({ev.height_m >= 0 ? '+' : ''}
+                {ev.height_m.toFixed(1)}m)
+              </span>
+            );
+          })}
         </div>
       </div>
 
@@ -160,27 +167,6 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
           );
         })}
       </svg>
-
-      {tideSchedule.length > 0 && (
-        <div className="mt-2.5 pt-2.5 border-t border-slate-800/90 flex flex-wrap gap-2">
-          {tideSchedule.map((ev, idx) => {
-            const isHigh = ev.type === 'high';
-            return (
-              <span
-                key={`pill-${idx}`}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-sm font-mono-num font-bold border ${
-                  isHigh
-                    ? 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40'
-                    : 'bg-amber-500/15 text-amber-200 border-amber-400/40'
-                }`}
-              >
-                {isHigh ? '▲ 滿潮' : '▼ 乾潮'} {ev.time} ({ev.height_m >= 0 ? '+' : ''}
-                {ev.height_m.toFixed(1)}m)
-              </span>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 };
