@@ -90,8 +90,8 @@ export const VehicleSilhouetteIcon: React.FC<{ iconKey: string; className?: stri
     );
   }
 
-  // 兩棲母艦 (LPD / LHD: 071 / 075)
-  if (key.includes('lpd') || key.includes('lhd') || key.includes('071') || key.includes('075')) {
+  // 大型兩棲艦艇 (LPD / LHD: 071 / 075 / 076)
+  if (key.includes('lpd') || key.includes('lhd') || key.includes('071') || key.includes('075') || key.includes('076')) {
     return (
       <svg viewBox="0 0 48 24" fill="none" className={className} aria-hidden="true">
         <path
@@ -128,7 +128,27 @@ export const VehicleSilhouetteIcon: React.FC<{ iconKey: string; className?: stri
     );
   }
 
-  // 機械化/通用登陸艇 (LCM / LCU: 067 / 074A)
+  // 戰略後勤／人工棧橋 (水橋級自升式駁船＋民用滾裝船)
+  if (key.includes('barge') || key.includes('shuiqiao') || key.includes('roro') || key.includes('logistics')) {
+    return (
+      <svg viewBox="0 0 48 24" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M15 11H44L42 17H17L15 11Z"
+          fill="currentColor"
+          fillOpacity="0.28"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path d="M3 14L16 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="20" y1="6" x2="20" y2="22" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="30" y1="6" x2="30" y2="22" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="40" y1="6" x2="40" y2="22" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // 機械化/通用登陸艇 (LCM / LCU: 067 / 271III / 074A)
   return (
     <svg viewBox="0 0 48 24" fill="none" className={className} aria-hidden="true">
       <path

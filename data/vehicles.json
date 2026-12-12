@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.0.0",
-    "updated_at": "2026-12-09",
+    "version": "1.1.0",
+    "updated_at": "2026-12-12",
     "description": "共軍現有主要兩棲登陸載具能力與天候限制資料庫（依公開防務資料與兩棲作戰海象通則整理）",
     "units": {
       "draft_m": "公尺 (m)",
@@ -47,11 +47,19 @@
     },
     {
       "id": "lpd_lhd",
-      "name": "兩棲母艦（外海泛水/航空）",
+      "name": "大型兩棲艦艇（LPD / LHD）",
       "name_en": "LPD / LHD",
-      "short_name": "兩棲母艦",
+      "short_name": "大型兩棲艦",
       "icon": "lpd_lhd",
-      "description": "於外海執行塢艙泛水釋放載具及直升機垂直突擊，受外海浪高、陣風、能見度與雷擊影響。"
+      "description": "於外海執行塢艙泛水釋放載具及直升機／無人機垂直突擊，受外海浪高、陣風、能見度與雷擊影響。"
+    },
+    {
+      "id": "logistics_barge",
+      "name": "戰略後勤／人工棧橋",
+      "name_en": "LPU / Ro-Ro",
+      "short_name": "棧橋／滾裝",
+      "icon": "logistics_barge",
+      "description": "結合水橋級自升式樁腿駁船與民用徵用滾裝船（Ro-Ro），於奪控灘頭後架設人工深水棧橋以跨越緩坡與潮差，但架設期高度受浪高與底質限制。"
     }
   ],
   "vehicles": [
@@ -101,7 +109,7 @@
         "rainfall_mm_hr": { "blue_max": 12.0, "yellow_max": 30.0 },
         "lightning_effect": "yellow"
       },
-      "notes": "排水量與耐海性優於726型，可越過約1.6m障礙，但受寬闊沙灘需求與強側風操縱影響。"
+      "notes": "排水量與耐海性優於726型，可越過約1.6m障礙（停機排水吃水約1.6m、滿載爬坡上限約5°），但受寬闊沙灘需求與強側風操縱影響。"
     },
     {
       "id": "ztd-05",
@@ -159,9 +167,9 @@
       "name": "067型通用登陸艇",
       "alias": "雲南級 (LCU)",
       "icon": "type-067",
-      "draft_m": 1.3,
-      "draft_display": "1.3m",
-      "min_beaching_depth_m": 1.5,
+      "draft_m": 1.5,
+      "draft_display": "1.5m",
+      "min_beaching_depth_m": 1.6,
       "max_speed_knots": 12,
       "capacity": "1輛坦克或約46噸物資",
       "tide_sensitivity": "medium",
@@ -176,7 +184,32 @@
         "rainfall_mm_hr": { "blue_max": 12.0, "yellow_max": 25.0 },
         "lightning_effect": "yellow"
       },
-      "notes": "小型平底搶灘艇，需注意潮位水深以避免退潮擱淺，且耐浪性偏低。"
+      "notes": "小型平底搶灘艇（滿載吃水約1.5m），理想坡度1:15–1:30，需注意潮位水深以避免退潮擱淺，且耐浪性偏低。"
+    },
+    {
+      "id": "type-271iii",
+      "category_id": "lcu",
+      "name": "271III型通用登陸艇",
+      "alias": "玉盆級 (LCU)",
+      "icon": "type-271iii",
+      "draft_m": 2.28,
+      "draft_display": "2.28m",
+      "min_beaching_depth_m": 2.4,
+      "max_speed_knots": 13,
+      "capacity": "多輛中型坦克或重型卡車",
+      "tide_sensitivity": "high",
+      "allowed_substrates": ["sand", "port_ramp"],
+      "caution_substrates": ["gravel"],
+      "blocked_substrates": ["mudflat", "shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 9.5, "yellow_max": 12.5 },
+        "wave_height_m": { "blue_max": 1.2, "yellow_max": 1.8 },
+        "crosswind_ms": { "blue_max": 7.5, "yellow_max": 10.0 },
+        "visibility_km": { "blue_min": 2.5, "yellow_min": 1.2 },
+        "rainfall_mm_hr": { "blue_max": 12.0, "yellow_max": 28.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "V型艏與寬大跳板設計，配備艦艉尾錨絞盤輔助退灘；吃水逾2.2m，於緩坡海岸須嚴格配合漲潮搶灘。"
     },
     {
       "id": "type-074a",
@@ -184,9 +217,9 @@
       "name": "074A型雙體登陸艦",
       "alias": "玉北級 (LSM)",
       "icon": "type-074a",
-      "draft_m": 2.2,
-      "draft_display": "2.2m",
-      "min_beaching_depth_m": 2.4,
+      "draft_m": 2.7,
+      "draft_display": "2.7m",
+      "min_beaching_depth_m": 2.8,
       "max_speed_knots": 18,
       "capacity": "3輛主戰坦克或6輛裝甲車",
       "tide_sensitivity": "high",
@@ -201,7 +234,7 @@
         "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 30.0 },
         "lightning_effect": "yellow"
       },
-      "notes": "雙體構型穩定性較佳，但吃水2.2m，於桃園—新竹緩坡淺灘須於漲潮/高潮位搶灘。"
+      "notes": "雙體構型穩定性較佳，但滿載吃水達2.7m，於桃園—新竹緩坡淺灘須於漲潮中後期至高潮位搶灘。"
     },
     {
       "id": "type-073a",
@@ -282,8 +315,8 @@
       "name": "075型兩棲攻擊艦",
       "alias": "玉申級 (LHD)",
       "icon": "type-075",
-      "draft_m": 8.5,
-      "draft_display": "8.5m (外海泛水/起降)",
+      "draft_m": 8.1,
+      "draft_display": "8.1m (外海泛水/起降)",
       "min_beaching_depth_m": 0.0,
       "max_speed_knots": 23,
       "capacity": "約30架各型直升機＋2艘726型氣墊艇",
@@ -299,6 +332,55 @@
         "lightning_effect": "red"
       },
       "notes": "兼顧塢艙泛水與大規模艦載直升機垂直登陸；遇雷擊、低能見度或強陣風將直接中斷飛行甲板作業。"
+    },
+    {
+      "id": "type-076",
+      "category_id": "lpd_lhd",
+      "name": "076型兩棲攻擊艦",
+      "alias": "玉蘭級／四川艦 (LHA)",
+      "icon": "type-076",
+      "draft_m": 9.0,
+      "draft_display": "~9.0m (外海航空/泛水)",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 23,
+      "capacity": "電磁彈射無人機／艦載直升機＋塢艙氣墊艇",
+      "tide_sensitivity": "none",
+      "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
+      "blocked_substrates": [],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 12.5, "yellow_max": 16.5 },
+        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
+        "crosswind_ms": { "blue_max": 10.0, "yellow_max": 14.0 },
+        "visibility_km": { "blue_min": 4.0, "yellow_min": 2.0 },
+        "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 25.0 },
+        "lightning_effect": "red"
+      },
+      "notes": "配備電磁彈射器與寬大飛行甲板，可同時投送大型無人機、直升機與塢艙登陸艇；對甲板風、雷擊與低能見度極為敏感。"
+    },
+    {
+      "id": "shuiqiao-roro",
+      "category_id": "logistics_barge",
+      "name": "水橋級駁船＋民用滾裝船",
+      "alias": "Shuiqiao LPU + Ro-Ro",
+      "icon": "shuiqiao-roro",
+      "draft_m": 6.5,
+      "draft_display": "淺吃水駁船＋6.5m滾裝船",
+      "min_beaching_depth_m": 0.0,
+      "max_speed_knots": 14,
+      "capacity": "串接延伸約820m，供萬噸級滾裝船卸載重裝部隊",
+      "tide_sensitivity": "low",
+      "allowed_substrates": ["sand", "port_ramp"],
+      "caution_substrates": ["mudflat", "gravel"],
+      "blocked_substrates": ["shallow_reef", "tetrapod_wall"],
+      "thresholds": {
+        "wind_speed_ms": { "blue_max": 9.5, "yellow_max": 13.0 },
+        "wave_height_m": { "blue_max": 1.25, "yellow_max": 1.8 },
+        "crosswind_ms": { "blue_max": 7.5, "yellow_max": 10.5 },
+        "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
+        "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 30.0 },
+        "lightning_effect": "yellow"
+      },
+      "notes": "以液壓樁腿固定於海床並架設貝雷橋，可克服一般潮差與緩坡水深限制；但樁腿下放與滾裝船外海靠泊對浪高極為敏感，且須於奪控灘頭後部署。"
     }
   ]
 }

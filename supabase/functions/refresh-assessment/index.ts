@@ -119,6 +119,12 @@ function buildHourlySlots(base: any, tideRangeM: number, highTideHour: number) {
   return slots;
 }
 
+function parseSlopeDenominator(slopeRatio?: string): number | null {
+  if (!slopeRatio) return null;
+  const match = slopeRatio.match(/1\s*:\s*(\d+(?:\.\d+)?)/);
+  return match ? Number(match[1]) : null;
+}
+
 function evaluateVehicle(vehicle: any, beach: any, weather: any) {
   const reasons: string[] = [];
   const factors: string[] = [];
@@ -189,6 +195,22 @@ function evaluateVehicle(vehicle: any, beach: any, weather: any) {
       factors.push('yellow');
       reasons.push(`水深緊繃(有效${effDepth}m)`);
     }
+  }
+
+  if (vehicle.tide_sensitivity === 'high' && typeof weather.tide_delta_m === 'number' && weather.tide_delta_m < -0.5) {
+    factors.push('yellow');
+    reasons.push(`急退潮坐灘風險(3h降${Math.abs(weather.tide_delta_m).toFixed(1)}m)`);
+  }
+
+  const slopeDenom = parseSlopeDenominator(beach.slope_ratio);
+  if (vehicle.category_id === 'lst' && slopeDenom && slopeDenom > 60) {
+    factors.push('yellow');
+    reasons.push(`緩坡提前觸底風險(${beach.slope_ratio})`);
+  }
+
+  if (vehicle.category_id === 'aav' && beach.substrate === 'mudflat' && weather.tide_height_m < 0) {
+    factors.push('yellow');
+    reasons.push(`低潮泥灘裸露(潮位${weather.tide_height_m}m，陷車風險高)`);
   }
 
   return {
@@ -385,8 +407,14 @@ Deno.serve(async (req) => {
       const hourlySlots = buildHourlySlots(core, maxH - minH || Number(beach.tidal_range_m), firstHighH);
       const morningSlot = hourlySlots.find((s) => s.start_hour === 6) || hourlySlots[2];
 
-      const evaluatedSlots = hourlySlots.map((slot) => {
-        const vr = vehicles.map((v: any) => evaluateVehicle(v, beach, slot));
+      const evaluatedSlots = hourlySlots.map((slot, idx) => {
+        const tideDeltaM =
+          idx + 1 < hourlySlots.length
+            ? Number((hourlySlots[idx + 1].tide_height_m - slot.tide_height_m).toFixed(2))
+            : idx > 0
+              ? Number((slot.tide_height_m - hourlySlots[idx - 1].tide_height_m).toFixed(2))
+              : 0;
+        const vr = vehicles.map((v: any) => evaluateVehicle(v, beach, { ...slot, tide_delta_m: tideDeltaM }));
         const cr = rollupCategories(categories, vr);
         const st = determineOverallStatus(cr, slot.has_lightning);
         const blueV = vr.filter((x: any) => x.status === 'blue').length;
@@ -397,6 +425,7 @@ Deno.serve(async (req) => {
           start_hour: slot.start_hour,
           end_hour: slot.end_hour,
           tide_height_m: slot.tide_height_m,
+          tide_delta_m: tideDeltaM,
           wave_height_m: slot.wave_height_m,
           avg_wind_speed_ms: slot.avg_wind_speed_ms,
           crosswind_ms: cw,

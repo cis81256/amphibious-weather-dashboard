@@ -54,6 +54,12 @@ export function windToBeaufort(ms) {
   return 12;
 }
 
+export function parseSlopeDenominator(slopeRatio) {
+  if (typeof slopeRatio !== 'string') return null;
+  const match = slopeRatio.match(/1\s*:\s*(\d+(?:\.\d+)?)/);
+  return match ? Number(match[1]) : null;
+}
+
 /**
  * 評估單一載具在特定海灘與特定天候條件下的登陸適宜度
  */
@@ -139,6 +145,32 @@ export function evaluateVehicle(vehicle, beach, weather, rules) {
     }
   }
 
+  // 8b. 漲退潮相位檢核（高吃水搶灘艦艇遇急退潮有坐灘風險）
+  const ebbThreshold = rules?.formulas?.tide_phase_check?.ebb_drop_threshold_m ?? -0.5;
+  if (
+    vehicle.tide_sensitivity === 'high' &&
+    typeof weather.tide_delta_m === 'number' &&
+    weather.tide_delta_m < ebbThreshold
+  ) {
+    factorStatuses.push('yellow');
+    reasons.push(`急退潮坐灘風險(3h降${Math.abs(weather.tide_delta_m).toFixed(1)}m)`);
+  }
+
+  // 9. 海灘緩坡過早觸底檢核（大型坦克登陸艦 LST）
+  const maxSlopeDenom = rules?.formulas?.beach_slope_check?.lst_gentle_slope_max_denom ?? 60;
+  const slopeDenom = parseSlopeDenominator(beach.slope_ratio);
+  if (vehicle.category_id === 'lst' && slopeDenom && slopeDenom > maxSlopeDenom) {
+    factorStatuses.push('yellow');
+    reasons.push(`緩坡提前觸底風險(${beach.slope_ratio})`);
+  }
+
+  // 10. 兩棲裝甲車（AAV）低潮泥灘裸露檢核
+  const lowTideThreshold = rules?.formulas?.aav_low_tide_mudflat?.low_tide_threshold_m ?? 0.0;
+  if (vehicle.category_id === 'aav' && beach.substrate === 'mudflat' && weather.tide_height_m < lowTideThreshold) {
+    factorStatuses.push('yellow');
+    reasons.push(`低潮泥灘裸露(潮位${weather.tide_height_m}m，陷車風險高)`);
+  }
+
   const status = worstStatus(...factorStatuses);
   return {
     vehicle_id: vehicle.id,
@@ -206,9 +238,16 @@ export function determineBeachOverallStatus(categoryAssessments, hasLightning, r
  * 掃描當日 8 個 3 小時時段，找出最佳登陸時間窗
  */
 export function computeBestLandingWindow(beach, hourlySlots, vehiclesData, rules) {
-  const evaluatedSlots = hourlySlots.map((slot) => {
+  const evaluatedSlots = hourlySlots.map((slot, idx) => {
+    const tideDeltaM =
+      idx + 1 < hourlySlots.length
+        ? Number((hourlySlots[idx + 1].tide_height_m - slot.tide_height_m).toFixed(2))
+        : idx > 0
+          ? Number((slot.tide_height_m - hourlySlots[idx - 1].tide_height_m).toFixed(2))
+          : 0;
+    const slotWithPhase = { ...slot, tide_delta_m: tideDeltaM };
     const vResults = vehiclesData.vehicles.map((v) => ({
-      ...evaluateVehicle(v, beach, slot, rules),
+      ...evaluateVehicle(v, beach, slotWithPhase, rules),
       category_id: v.category_id
     }));
     const catRollups = rollupCategories(vehiclesData.categories, vResults);
@@ -231,6 +270,7 @@ export function computeBestLandingWindow(beach, hourlySlots, vehiclesData, rules
       start_hour: slot.start_hour,
       end_hour: slot.end_hour,
       tide_height_m: slot.tide_height_m,
+      tide_delta_m: tideDeltaM,
       wave_height_m: slot.wave_height_m,
       avg_wind_speed_ms: slot.avg_wind_speed_ms,
       crosswind_ms: crosswindMs,

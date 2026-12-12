@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.0.0",
-    "updated_at": "2026-12-09",
+    "version": "1.1.0",
+    "updated_at": "2026-12-12",
     "description": "天候對敵登陸影響判斷標準與綜合評估演算法規格"
   },
   "status_levels": {
@@ -48,6 +48,23 @@
         "blue_buffer": 0.3,
         "yellow_buffer": 0.0
       }
+    },
+    "tide_phase_check": {
+      "ebb_drop_threshold_m": -0.5,
+      "applies_to_sensitivity": ["high"],
+      "effect": "yellow",
+      "description": "若未來 3 小時處於急退潮階段（潮高驟降逾 0.5m），高吃水搶灘艦艇（LST/LCU）有卸載完畢無法退灘之坐灘風險，降級為黃燈警示。"
+    },
+    "beach_slope_check": {
+      "lst_gentle_slope_max_denom": 60,
+      "applies_to_categories": ["lst"],
+      "effect": "yellow",
+      "description": "海灘坡度緩於 1:60（如 1:65–1:100）時，大型搶灘艦易在離岸過遠處提前觸底，跳板無法搭接乾岸。"
+    },
+    "aav_low_tide_mudflat": {
+      "low_tide_threshold_m": 0.0,
+      "effect": "yellow",
+      "description": "泥灘地形於乾潮／低潮位（潮高 < 0m）時裸露寬度暴增，兩棲裝甲車陷車與暴露風險升高。"
     }
   },
   "vehicle_evaluation_rules": {

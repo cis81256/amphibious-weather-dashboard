@@ -1,6 +1,6 @@
 export type StatusLevel = 'blue' | 'yellow' | 'red';
 export type CrosswindImpact = 'none' | 'moderate' | 'severe';
-export type VehicleFilter = 'all' | 'lcac' | 'aav' | 'lcu' | 'lst' | 'lpd_lhd';
+export type VehicleFilter = 'all' | 'lcac' | 'aav' | 'lcu' | 'lst' | 'lpd_lhd' | 'logistics_barge';
 export type TimeRangeMode = 'today' | '3d' | '7d';
 export type ViewMode = 'interactive' | 'table';
 
@@ -46,6 +46,7 @@ export interface HourlySlot {
   start_hour: number;
   end_hour: number;
   tide_height_m: number;
+  tide_delta_m?: number;
   wave_height_m: number;
   avg_wind_speed_ms: number;
   crosswind_ms: number;
@@ -137,6 +138,7 @@ export interface BeachMeta {
   id: string;
   approach_heading_deg: number;
   mean_nearshore_depth_m: number;
+  slope_ratio?: string;
   substrate: string;
   substrate_label: string;
 }

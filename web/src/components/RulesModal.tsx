@@ -55,7 +55,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({ open, onClose }) => {
                 <strong>側風影響</strong>：依各段海岸方向與當日風向計算橫向側風，東北季風期常對桃園—新竹海岸造成顯著側風。
               </li>
               <li>
-                <strong>潮位與吃水</strong>：比對各載具吃水線高度與當日漲退潮水深；氣墊艇不受水深限制，但怕大浪與強側風。
+                <strong>潮位、吃水與漲退潮相位</strong>：比對各載具吃水線高度與當日有效水深，並額外檢核「急退潮坐灘風險」（LST/LCU 未來 3 小時潮降逾 0.5m）、海灘緩坡提前觸底風險（坡度緩於 1:60）及兩棲戰車低潮泥灘裸露陷車風險；氣墊艇與水橋級駁船不受一般水深限制，但高度受大浪與強側風影響。
               </li>
               <li>
                 <strong>每日自動更新</strong>：系統每天上午 <strong className="font-mono-num text-white">06:00</strong> 自動連線中央氣象署更新最新評估。

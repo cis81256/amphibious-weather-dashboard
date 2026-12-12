@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { calcCrosswind, evaluateBeachDay } from './engine.mjs';
+import { calcCrosswind, evaluateBeachDay, evaluateVehicle } from './engine.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -83,7 +83,7 @@ async function runTests() {
   const lstCat = reefRes.category_assessments.find((c) => c.category_id === 'lst');
   assert.equal(lstCat.status, 'red', '坦克登陸艦於藻礁海岸應為 red');
 
-  // 5. 情境四：雷擊警報 -> 不應判為 blue，且 075 型兩棲攻擊艦應判 red
+  // 5. 情境四：雷擊警報 -> 不應判為 blue，且 075/076 型兩棲攻擊艦應判 red
   const lightningRes = evaluateBeachDay(
     yongan,
     makeDayWeather({ has_lightning: true, wind_dir_deg: 122 }),
@@ -91,12 +91,89 @@ async function runTests() {
     rules
   );
   assert.notEqual(lightningRes.overall_status, 'blue', '有雷擊警報時不應判為 blue');
-  const lhd = lightningRes.category_assessments
-    .find((c) => c.category_id === 'lpd_lhd')
-    .vehicles.find((v) => v.vehicle_id === 'type-075');
+  const lpdVehicles = lightningRes.category_assessments.find((c) => c.category_id === 'lpd_lhd').vehicles;
+  const lhd = lpdVehicles.find((v) => v.vehicle_id === 'type-075');
+  const lha076 = lpdVehicles.find((v) => v.vehicle_id === 'type-076');
   assert.equal(lhd.status, 'red', '075型遇雷擊應判 red');
+  assert.equal(lha076.status, 'red', '076型遇雷擊應判 red');
 
-  console.log('✅ 所有評估引擎測試（5/5）全數通過！');
+  // 6. 情境五：急退潮坐灘風險（LST 即使當下水深夠，未來 3h 驟降 >0.5m 仍應降為 yellow）
+  const lst072a = vehiclesData.vehicles.find((v) => v.id === 'type-072a');
+  const ebbEval = evaluateVehicle(
+    lst072a,
+    yongan,
+    {
+      avg_wind_speed_ms: 4.5,
+      wind_dir_deg: 122,
+      wave_height_m: 0.6,
+      visibility_km: 15,
+      rainfall_mm_hr: 0,
+      has_lightning: false,
+      tide_height_m: 2.0,
+      tide_delta_m: -0.9
+    },
+    rules
+  );
+  assert.equal(ebbEval.status, 'yellow', 'LST 遇急退潮應判 yellow');
+  assert.ok(ebbEval.reasons.some((r) => r.includes('急退潮坐灘風險')), '應列出急退潮坐灘風險原因');
+
+  // 7. 情境六：緩坡提前觸底風險（坡度 1:80 沙岸模擬 -> LST 應判 yellow）
+  const gentleSandBeach = { ...yongan, slope_ratio: '1:80' };
+  const slopeEval = evaluateVehicle(
+    lst072a,
+    gentleSandBeach,
+    {
+      avg_wind_speed_ms: 4.5,
+      wind_dir_deg: 122,
+      wave_height_m: 0.6,
+      visibility_km: 15,
+      rainfall_mm_hr: 0,
+      has_lightning: false,
+      tide_height_m: 2.0,
+      tide_delta_m: 0.2
+    },
+    rules
+  );
+  assert.equal(slopeEval.status, 'yellow', 'LST 於 1:80 緩坡應判 yellow');
+  assert.ok(slopeEval.reasons.some((r) => r.includes('緩坡提前觸底風險')), '應列出緩坡提前觸底風險原因');
+
+  // 8. 情境七：05式兩棲戰車於低潮泥灘（許厝港）應標註低潮泥灘裸露；水橋級駁船於平靜沙岸應判 blue
+  const xucuogang = beachesData.beaches.find((b) => b.id === 'xucuogang');
+  const ztd05 = vehiclesData.vehicles.find((v) => v.id === 'ztd-05');
+  const mudLowEval = evaluateVehicle(
+    ztd05,
+    xucuogang,
+    {
+      avg_wind_speed_ms: 4.0,
+      wind_dir_deg: 150,
+      wave_height_m: 0.5,
+      visibility_km: 15,
+      rainfall_mm_hr: 0,
+      has_lightning: false,
+      tide_height_m: -1.2
+    },
+    rules
+  );
+  assert.ok(mudLowEval.reasons.some((r) => r.includes('低潮泥灘裸露')), '05式低潮泥灘應標註低潮泥灘裸露');
+
+  const shuiqiao = vehiclesData.vehicles.find((v) => v.id === 'shuiqiao-roro');
+  const shuiqiaoCalm = evaluateVehicle(
+    shuiqiao,
+    yongan,
+    {
+      avg_wind_speed_ms: 5.0,
+      wind_dir_deg: 122,
+      wave_height_m: 0.8,
+      visibility_km: 15,
+      rainfall_mm_hr: 0,
+      has_lightning: false,
+      tide_height_m: -1.5
+    },
+    rules
+  );
+  assert.equal(shuiqiaoCalm.status, 'blue', '水橋級＋滾裝船於平靜沙岸（即使低潮）應可作業 (blue)');
+
+  console.log('✅ 所有評估引擎測試（8/8）全數通過！');
 }
 
 runTests().catch((err) => {

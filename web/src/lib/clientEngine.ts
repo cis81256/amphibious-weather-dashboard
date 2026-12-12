@@ -46,6 +46,12 @@ function classifyCrosswind(cw: number): CrosswindImpact {
   return 'severe';
 }
 
+function parseSlopeDenominator(slopeRatio?: string): number | null {
+  if (!slopeRatio) return null;
+  const match = slopeRatio.match(/1\s*:\s*(\d+(?:\.\d+)?)/);
+  return match ? Number(match[1]) : null;
+}
+
 function evaluateVehicleClient(
   vehicle: VehicleSpec,
   beach: BeachMeta,
@@ -57,6 +63,7 @@ function evaluateVehicleClient(
     rainfall_mm_hr: number;
     has_lightning: boolean;
     tide_height_m: number;
+    tide_delta_m?: number;
   }
 ): VehicleAssessment {
   const reasons: string[] = [];
@@ -130,6 +137,22 @@ function evaluateVehicleClient(
     }
   }
 
+  if (vehicle.tide_sensitivity === 'high' && typeof w.tide_delta_m === 'number' && w.tide_delta_m < -0.5) {
+    factors.push('yellow');
+    reasons.push(`急退潮坐灘風險(3h降${Math.abs(w.tide_delta_m).toFixed(1)}m)`);
+  }
+
+  const slopeDenom = parseSlopeDenominator(beach.slope_ratio);
+  if (vehicle.category_id === 'lst' && slopeDenom && slopeDenom > 60) {
+    factors.push('yellow');
+    reasons.push(`緩坡提前觸底風險(${beach.slope_ratio})`);
+  }
+
+  if (vehicle.category_id === 'aav' && beach.substrate === 'mudflat' && w.tide_height_m < 0) {
+    factors.push('yellow');
+    reasons.push(`低潮泥灘裸露(潮位${w.tide_height_m}m，陷車風險高)`);
+  }
+
   return {
     vehicle_id: vehicle.id,
     category_id: vehicle.category_id,
@@ -196,6 +219,17 @@ export function computeInteractiveBeaches(
           ...(b.tide_schedule || []).map((t) => t.height_m)
         );
 
+    const tideDeltaM =
+      slot && activeSlotIndex !== null
+        ? typeof slot.tide_delta_m === 'number'
+          ? slot.tide_delta_m
+          : activeSlotIndex + 1 < (b.hourly_slots?.length || 0)
+            ? Number((b.hourly_slots[activeSlotIndex + 1].tide_height_m - slot.tide_height_m).toFixed(2))
+            : activeSlotIndex > 0
+              ? Number((slot.tide_height_m - b.hourly_slots[activeSlotIndex - 1].tide_height_m).toFixed(2))
+              : 0
+        : undefined;
+
     const needsReeval = (whatIf.enabled || slot !== null) && vehiclesCatalog && vehiclesCatalog.length > 0;
 
     let categoryAssessments = b.category_assessments;
@@ -214,7 +248,8 @@ export function computeInteractiveBeaches(
           visibility_km: b.visibility_km,
           rainfall_mm_hr: b.rainfall_mm_hr,
           has_lightning: hasLightning,
-          tide_height_m: tideM
+          tide_height_m: tideM,
+          tide_delta_m: tideDeltaM
         })
       );
       categoryAssessments = b.category_assessments.map((cat) => {

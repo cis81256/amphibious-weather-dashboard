@@ -30,7 +30,8 @@ const VEHICLE_FILTERS: Array<{ id: VehicleFilter; label: string }> = [
   { id: 'aav', label: '兩棲裝甲' },
   { id: 'lcu', label: '登陸艇' },
   { id: 'lst', label: '坦克艦' },
-  { id: 'lpd_lhd', label: '母艦' }
+  { id: 'lpd_lhd', label: '大型兩棲艦' },
+  { id: 'logistics_barge', label: '棧橋／滾裝' }
 ];
 
 const SLOT_LABELS = [
