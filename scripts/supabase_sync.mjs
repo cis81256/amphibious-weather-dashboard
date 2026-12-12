@@ -129,7 +129,11 @@ export async function syncToSupabase({
         data_source: snapshot.data_source,
         status: snapshot.status,
         overall_summary: snapshot.overall_summary,
-        raw_meta: { note: snapshot.note, counts: snapshot.summary_counts }
+        raw_meta: {
+          note: snapshot.note,
+          counts: snapshot.summary_counts,
+          forecast_days: snapshot.forecast_days || []
+        }
       }
     ],
     'assessment_date'

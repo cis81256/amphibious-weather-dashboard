@@ -29,7 +29,7 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
         const runs = await runRes.json();
         if (runs.length > 0) {
           const latestRun = runs[0];
-          const [assessmentsRes, beachesRes, categoriesRes] = await Promise.all([
+          const [assessmentsRes, beachesRes, categoriesRes, vehiclesRes] = await Promise.all([
             fetch(
               `${supabaseUrl.replace(/\/$/, '')}/rest/v1/daily_beach_assessments?select=*&run_id=eq.${latestRun.id}`,
               { headers }
@@ -37,14 +37,16 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
             fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/beaches?select=*&order=sort_order.asc`, { headers }),
             fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/vehicle_categories?select=*&order=sort_order.asc`, {
               headers
-            })
+            }),
+            fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/vehicles?select=*`, { headers })
           ]);
 
           if (assessmentsRes.ok && beachesRes.ok && categoriesRes.ok) {
-            const [assessments, beachesMeta, categories] = await Promise.all([
+            const [assessments, beachesMeta, categories, vehiclesCatalog] = await Promise.all([
               assessmentsRes.json(),
               beachesRes.json(),
-              categoriesRes.json()
+              categoriesRes.json(),
+              vehiclesRes.ok ? vehiclesRes.json() : Promise.resolve([])
             ]);
 
             const metaMap = new Map<string, any>(beachesMeta.map((b: any) => [b.id, b]));
@@ -92,6 +94,10 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
               red: mergedBeaches.filter((b: any) => b.overall_status === 'red').length
             };
 
+            const forecastDays = Array.isArray(latestRun.raw_meta?.forecast_days)
+              ? latestRun.raw_meta.forecast_days
+              : undefined;
+
             return {
               assessment_date: latestRun.assessment_date,
               generated_at: latestRun.generated_at,
@@ -103,7 +109,10 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
               overall_summary: latestRun.overall_summary,
               summary_counts: counts,
               categories,
+              vehicles_catalog: vehiclesCatalog,
+              beaches_meta: beachesMeta,
               beaches: mergedBeaches,
+              forecast_days: forecastDays,
               geojson
             };
           }

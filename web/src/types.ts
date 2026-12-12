@@ -1,5 +1,16 @@
 export type StatusLevel = 'blue' | 'yellow' | 'red';
 export type CrosswindImpact = 'none' | 'moderate' | 'severe';
+export type VehicleFilter = 'all' | 'lcac' | 'aav' | 'lcu' | 'lst' | 'lpd_lhd';
+export type TimeRangeMode = 'today' | '3d' | '7d';
+export type ViewMode = 'interactive' | 'table';
+
+export interface WhatIfConfig {
+  enabled: boolean;
+  windSpeedMs: number;
+  waveHeightM: number;
+  windDirDeg: number;
+  hasLightning: boolean;
+}
 
 export interface VehicleAssessment {
   vehicle_id: string;
@@ -85,6 +96,51 @@ export interface BeachAssessment {
   hourly_slots: HourlySlot[];
 }
 
+export interface ForecastDay {
+  date: string;
+  day_offset: number;
+  weekday: string;
+  label: string;
+  summary_counts: {
+    blue: number;
+    yellow: number;
+    red: number;
+  };
+  overall_summary: string;
+  beaches: BeachAssessment[];
+}
+
+export interface VehicleSpec {
+  id: string;
+  category_id: string;
+  name: string;
+  alias?: string;
+  icon: string;
+  draft_m: number;
+  draft_display: string;
+  min_beaching_depth_m: number;
+  tide_sensitivity: string;
+  allowed_substrates?: string[];
+  caution_substrates?: string[];
+  blocked_substrates?: string[];
+  thresholds: {
+    wind_speed_ms: { blue_max: number; yellow_max: number };
+    wave_height_m: { blue_max: number; yellow_max: number };
+    crosswind_ms: { blue_max: number; yellow_max: number };
+    visibility_km: { blue_min: number; yellow_min: number };
+    rainfall_mm_hr: { blue_max: number; yellow_max: number };
+    lightning_effect?: StatusLevel;
+  };
+}
+
+export interface BeachMeta {
+  id: string;
+  approach_heading_deg: number;
+  mean_nearshore_depth_m: number;
+  substrate: string;
+  substrate_label: string;
+}
+
 export interface DailySnapshot {
   assessment_date: string;
   generated_at: string;
@@ -107,6 +163,9 @@ export interface DailySnapshot {
     icon: string;
     description: string;
   }>;
+  vehicles_catalog?: VehicleSpec[];
+  beaches_meta?: BeachMeta[];
   beaches: BeachAssessment[];
+  forecast_days?: ForecastDay[];
   geojson: GeoJSON.FeatureCollection;
 }

@@ -10,7 +10,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchWeatherForBeaches } from './cwa_client.mjs';
+import { fetch7DayWeatherForBeaches } from './cwa_client.mjs';
 import { evaluateBeachDay } from './engine.mjs';
 import { syncToSupabase } from './supabase_sync.mjs';
 
@@ -80,24 +80,39 @@ async function main() {
   const supabaseUrl = process.env.SUPABASE_URL || '';
   const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
-  console.log(`[${assessmentDate}] 開始執行天氣對敵登陸影響評估...`);
+  console.log(`[${assessmentDate}] 開始執行天氣對敵登陸影響評估（今日＋未來 7 日）...`);
 
-  const weatherResult = await fetchWeatherForBeaches(beachesData.beaches, assessmentDate, cwaApiKey);
-  console.log(`資料來源: ${weatherResult.dataSource} (${weatherResult.status}) - ${weatherResult.note}`);
+  const weather7Day = await fetch7DayWeatherForBeaches(beachesData.beaches, assessmentDate, cwaApiKey);
+  console.log(`資料來源: ${weather7Day.dataSource} (${weather7Day.status}) - ${weather7Day.note}`);
 
-  const evaluatedBeaches = beachesData.beaches.map((beach) =>
-    evaluateBeachDay(beach, weatherResult.weatherByBeach[beach.id], vehiclesData, rules)
-  );
+  const forecastDays = weather7Day.days.map((day, idx) => {
+    const dayBeaches = beachesData.beaches.map((beach) =>
+      evaluateBeachDay(beach, day.weatherByBeach[beach.id], vehiclesData, rules)
+    );
+    const dayCounts = {
+      blue: dayBeaches.filter((b) => b.overall_status === 'blue').length,
+      yellow: dayBeaches.filter((b) => b.overall_status === 'yellow').length,
+      red: dayBeaches.filter((b) => b.overall_status === 'red').length
+    };
+    const wd = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', weekday: 'short' }).format(
+      new Date(`${day.date}T12:00:00+08:00`)
+    );
+    return {
+      date: day.date,
+      day_offset: idx,
+      weekday: wd,
+      label: idx === 0 ? `今日 (${day.date.slice(5)} ${wd})` : `${day.date.slice(5)} (${wd})`,
+      summary_counts: dayCounts,
+      overall_summary: `${day.date}（${wd}）共 ${dayBeaches.length} 段海岸：適合 ${dayCounts.blue} 段、勉強 ${dayCounts.yellow} 段、不宜 ${dayCounts.red} 段。`,
+      beaches: dayBeaches
+    };
+  });
 
-  const counts = {
-    blue: evaluatedBeaches.filter((b) => b.overall_status === 'blue').length,
-    yellow: evaluatedBeaches.filter((b) => b.overall_status === 'yellow').length,
-    red: evaluatedBeaches.filter((b) => b.overall_status === 'red').length
-  };
-
+  const evaluatedBeaches = forecastDays[0].beaches;
+  const counts = forecastDays[0].summary_counts;
   const overallSummary = `竹圍至新豐紅毛港共 ${evaluatedBeaches.length} 段海岸：適合登陸 ${counts.blue} 段、勉強可以 ${counts.yellow} 段、不適合登陸 ${counts.red} 段。`;
 
-  // 將評估狀態注入 GeoJSON properties，供 3D 地形圖直接著色
+  // 將評估狀態注入 GeoJSON properties，供 2D 地圖直接著色
   const statusMap = new Map(evaluatedBeaches.map((b) => [b.beach_id, b]));
   const enrichedGeojson = {
     ...beachesGeojson,
@@ -122,14 +137,17 @@ async function main() {
     generated_at: new Date().toISOString(),
     generated_display: getTaipeiTimestampDisplay(),
     schedule_label: '每日 06:00 (UTC+8) 自動更新',
-    data_source: weatherResult.dataSource,
-    status: weatherResult.status,
-    note: weatherResult.note,
+    data_source: weather7Day.dataSource,
+    status: weather7Day.status,
+    note: weather7Day.note,
     overall_summary: overallSummary,
     summary_counts: counts,
     categories: vehiclesData.categories,
+    vehicles_catalog: vehiclesData.vehicles,
+    beaches_meta: beachesData.beaches,
     rules_summary: rules.status_levels,
     beaches: evaluatedBeaches,
+    forecast_days: forecastDays,
     geojson: enrichedGeojson
   };
 

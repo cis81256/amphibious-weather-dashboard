@@ -1,6 +1,6 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import { Compass, RotateCcw } from 'lucide-react';
+import { Compass, MousePointerClick, RotateCcw } from 'lucide-react';
 import type { BeachAssessment } from '../types';
 
 export interface Coastline3DMapHandle {
@@ -13,17 +13,17 @@ interface Coastline3DMapProps {
   geojson: GeoJSON.FeatureCollection;
   beaches: BeachAssessment[];
   selectedBeachId: string | null;
+  compact?: boolean;
+  showClickHint?: boolean;
   onSelectBeach: (beachId: string) => void;
 }
 
-// 狀態色彩語意分離：適合 = 翠綠色 (#10b981)，勉強 = 琥珀黃 (#facc15)，不適合 = 警戒紅 (#f87171)
 const STATUS_HEX = {
   blue: '#10b981',
   yellow: '#facc15',
   red: '#f87171'
 } as const;
 
-// 依各段相鄰距離微調西北側（海側）標籤偏移量，避免「4. 觀音海岸」與「5. 大潭藻礁」重疊
 const LABEL_OFFSETS: Record<string, [number, number]> = {
   'zhuwei-shalun': [-1.0, -0.8],
   xucuogang: [-1.1, -0.7],
@@ -54,27 +54,70 @@ function computeCoastlineBounds(
 }
 
 function getResponsiveFitPadding(containerWidth: number): maplibregl.PaddingOptions {
-  if (containerWidth < 540) {
-    // 窄螢幕手機：左上避開精巧圖例、下方避開全區視角與縮放鈕、左側預留海側文字空間
-    return { top: 76, right: 26, bottom: 56, left: 78 };
+  if (containerWidth < 460) {
+    return { top: 72, right: 20, bottom: 54, left: 68 };
   }
-  if (containerWidth < 960) {
-    // 半版桌面／平板
-    return { top: 82, right: 42, bottom: 60, left: 108 };
+  if (containerWidth < 760) {
+    return { top: 78, right: 30, bottom: 56, left: 92 };
   }
-  // 寬螢幕桌面
-  return { top: 72, right: 64, bottom: 64, left: 130 };
+  if (containerWidth < 1050) {
+    return { top: 80, right: 42, bottom: 60, left: 112 };
+  }
+  return { top: 72, right: 64, bottom: 64, left: 132 };
+}
+
+function buildEnrichedLineGeojson(
+  baseGeojson: GeoJSON.FeatureCollection,
+  beaches: BeachAssessment[]
+): GeoJSON.FeatureCollection {
+  const statusMap = new Map(beaches.map((b) => [b.beach_id, b.overall_status]));
+  return {
+    ...baseGeojson,
+    features: baseGeojson.features.map((f) => ({
+      ...f,
+      properties: {
+        ...(f.properties || {}),
+        overall_status: statusMap.get(String(f.properties?.id)) || f.properties?.overall_status || 'yellow'
+      }
+    }))
+  };
+}
+
+function buildCenterPointsGeojson(
+  beaches: BeachAssessment[],
+  selectedBeachId: string | null
+): GeoJSON.FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: beaches.map((b) => ({
+      type: 'Feature',
+      properties: {
+        id: b.beach_id,
+        order: b.order,
+        short_name: `${b.order}. ${b.short_name}`,
+        overall_status: b.overall_status,
+        is_selected: b.beach_id === selectedBeachId ? 1 : 0,
+        label_offset: LABEL_OFFSETS[b.beach_id] || [-1.1, -0.6]
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [b.center.lng, b.center.lat]
+      }
+    }))
+  };
 }
 
 export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3DMapProps>(
-  ({ geojson, beaches, selectedBeachId, onSelectBeach }, ref) => {
+  ({ geojson, beaches, selectedBeachId, compact = false, showClickHint = false, onSelectBeach }, ref) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const mapRef = useRef<maplibregl.Map | null>(null);
-    const popupRef = useRef<maplibregl.Popup | null>(null);
     const boundsRef = useRef<maplibregl.LngLatBounds | null>(null);
+    const onSelectRef = useRef(onSelectBeach);
+    onSelectRef.current = onSelectBeach;
+
     const [mapReady, setMapReady] = useState(false);
 
-    const fitFullCoastline = (duration = 700) => {
+    const fitFullCoastline = (duration = 650) => {
       const map = mapRef.current;
       const bounds = boundsRef.current;
       if (!map || !bounds || bounds.isEmpty()) return;
@@ -102,17 +145,18 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
         if (!map) return;
         map.flyTo({
           center: [beach.center.lng, beach.center.lat],
-          zoom: 12.8,
+          zoom: compact ? 12.1 : 12.6,
           pitch: 0,
           bearing: 0,
-          duration: 700
+          duration: 650
         });
       },
       resetView: () => {
-        fitFullCoastline(700);
+        fitFullCoastline(650);
       }
     }));
 
+    // 1. 初始化地圖（只建一次，不因切換日期/濾鏡/推演而重建閃爍）
     useEffect(() => {
       if (!containerRef.current || mapRef.current) return;
 
@@ -168,36 +212,17 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
         }
       });
 
-      // 縮放控制項移至右下角，與左下角「全區視角」對齊，徹底避免遮擋竹圍漁港與草漯沙丘
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 
       map.on('load', () => {
         map.addSource('coastline-segments', {
           type: 'geojson',
-          data: geojson
+          data: buildEnrichedLineGeojson(geojson, beaches)
         });
-
-        const pointFeatures: GeoJSON.FeatureCollection = {
-          type: 'FeatureCollection',
-          features: beaches.map((b) => ({
-            type: 'Feature',
-            properties: {
-              id: b.beach_id,
-              order: b.order,
-              short_name: `${b.order}. ${b.short_name}`,
-              overall_status: b.overall_status,
-              label_offset: LABEL_OFFSETS[b.beach_id] || [-1.1, -0.6]
-            },
-            geometry: {
-              type: 'Point',
-              coordinates: [b.center.lng, b.center.lat]
-            }
-          }))
-        };
 
         map.addSource('coastline-centers', {
           type: 'geojson',
-          data: pointFeatures
+          data: buildCenterPointsGeojson(beaches, selectedBeachId)
         });
 
         const statusColorExpr: maplibregl.ExpressionSpecification = [
@@ -212,7 +237,7 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           '#94a3b8'
         ];
 
-        // 雙層渲染 - 底層：寬版半透明警戒光暈，保留底圖沙灘與防風林地形辨識度
+        // 雙層渲染 - 底層半透明光暈
         map.addLayer({
           id: 'coastline-glow',
           type: 'line',
@@ -221,12 +246,12 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           paint: {
             'line-color': statusColorExpr,
             'line-width': ['interpolate', ['linear'], ['zoom'], 9.5, 11, 13, 18],
-            'line-opacity': 0.26,
+            'line-opacity': 0.28,
             'line-blur': 4.5
           }
         });
 
-        // 細暗色底框：確保高亮水際線在淺色沙灘上依然銳利清晰
+        // 細暗色底框
         map.addLayer({
           id: 'coastline-casing',
           type: 'line',
@@ -239,7 +264,7 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 雙層渲染 - 上層：較細、清晰的實線貼齊真實海岸水際線輪廓
+        // 雙層渲染 - 上層清晰實線
         map.addLayer({
           id: 'coastline-core',
           type: 'line',
@@ -252,7 +277,22 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 區段中心圓點標記
+        // 選取中海灘外圈高亮環
+        map.addLayer({
+          id: 'coastline-selected-ring',
+          type: 'circle',
+          source: 'coastline-centers',
+          filter: ['==', ['get', 'is_selected'], 1],
+          paint: {
+            'circle-radius': 14,
+            'circle-color': '#38bdf8',
+            'circle-opacity': 0.25,
+            'circle-stroke-width': 2,
+            'circle-stroke-color': '#38bdf8'
+          }
+        });
+
+        // 區段中心圓點
         map.addLayer({
           id: 'coastline-nodes',
           type: 'circle',
@@ -265,7 +305,7 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 西北側（海側）統一排列之高對比標籤，含厚深色外發光與防重疊偏移
+        // 西北側（海側）統一防重疊標籤
         map.addLayer({
           id: 'coastline-labels',
           type: 'symbol',
@@ -288,10 +328,9 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 確保載入後完整貼合全區海岸線
         fitFullCoastline(0);
 
-        const interactiveLayers = ['coastline-core', 'coastline-glow', 'coastline-nodes'];
+        const interactiveLayers = ['coastline-core', 'coastline-glow', 'coastline-nodes', 'coastline-labels'];
         for (const layerId of interactiveLayers) {
           map.on('mouseenter', layerId, () => {
             map.getCanvas().style.cursor = 'pointer';
@@ -302,36 +341,7 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           map.on('click', layerId, (e) => {
             const feature = e.features?.[0];
             if (!feature?.properties?.id) return;
-            const id = String(feature.properties.id);
-            onSelectBeach(id);
-
-            const b = beaches.find((item) => item.beach_id === id);
-            if (!b) return;
-            const badgeColor = STATUS_HEX[b.overall_status];
-            const badgeText =
-              b.overall_status === 'blue'
-                ? '適合登陸'
-                : b.overall_status === 'yellow'
-                  ? '勉強可以'
-                  : '不適合';
-
-            popupRef.current?.remove();
-            popupRef.current = new maplibregl.Popup({ offset: 14, closeButton: true })
-              .setLngLat([b.center.lng, b.center.lat])
-              .setHTML(
-                `<div style="min-width:215px;font-family:'Noto Sans TC',sans-serif">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-                    <strong style="font-size:15px;color:#ffffff">${b.order}. ${b.short_name}</strong>
-                    <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:${badgeColor}26;color:${badgeColor};border:1px solid ${badgeColor}88">${badgeText}</span>
-                  </div>
-                  <div style="font-size:13px;color:#e2e8f0;line-height:1.55">
-                    <div>風速：<strong>${b.avg_wind_speed_ms} m/s</strong> (${b.wind_dir_label})</div>
-                    <div>浪高：<strong>${b.wave_height_m} m</strong>｜${b.weather_label}</div>
-                    <div>最佳時段：<strong style="color:#7dd3fc">${b.best_landing_window}</strong></div>
-                  </div>
-                </div>`
-              )
-              .addTo(map);
+            onSelectRef.current(String(feature.properties.id));
           });
         }
 
@@ -340,72 +350,118 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
 
       mapRef.current = map;
 
+      // 監聽容器寬高變化（滿版地圖 <-> 左側 1/3 分割轉換時自動平滑 resize）
+      const ro = new ResizeObserver(() => {
+        map.resize();
+      });
+      ro.observe(containerRef.current);
+
       return () => {
-        popupRef.current?.remove();
+        ro.disconnect();
         map.remove();
         mapRef.current = null;
       };
-    }, [geojson, beaches, onSelectBeach]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    const handleReset = () => {
-      fitFullCoastline(700);
-    };
+    // 2. 即時更新地圖海岸線顏色與選取高亮（載具濾鏡／時間軸／未來日期／What-If 瞬間變色）
+    useEffect(() => {
+      const map = mapRef.current;
+      if (!map || !mapReady) return;
+      const segSrc = map.getSource('coastline-segments') as maplibregl.GeoJSONSource | undefined;
+      const ptSrc = map.getSource('coastline-centers') as maplibregl.GeoJSONSource | undefined;
+      if (segSrc) segSrc.setData(buildEnrichedLineGeojson(geojson, beaches));
+      if (ptSrc) ptSrc.setData(buildCenterPointsGeojson(beaches, selectedBeachId));
+    }, [geojson, beaches, selectedBeachId, mapReady]);
+
+    // 3. 當切換滿版 <-> 左側 1/3 時，於 CSS 過渡結束後微調視角
+    useEffect(() => {
+      if (!mapReady) return;
+      const timer = window.setTimeout(() => {
+        mapRef.current?.resize();
+        if (!selectedBeachId) {
+          fitFullCoastline(500);
+        } else {
+          const target = beaches.find((b) => b.beach_id === selectedBeachId);
+          if (target) {
+            mapRef.current?.flyTo({
+              center: [target.center.lng, target.center.lat],
+              zoom: compact ? 11.8 : 12.4,
+              duration: 500
+            });
+          }
+        }
+      }, 320);
+      return () => window.clearTimeout(timer);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [compact, selectedBeachId, mapReady]);
 
     return (
-      <section className="relative rounded-xl overflow-hidden border border-sky-500/30 bg-[#07101f] shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
-        {/* 2D 平面地圖畫布 */}
+      <section className="relative rounded-xl overflow-hidden border border-sky-500/30 bg-[#07101f] shadow-[0_12px_40px_rgba(0,0,0,0.55)] h-full">
         <div
           ref={containerRef}
           data-map-canvas-container="true"
-          className="relative w-full h-[270px] sm:h-[380px] lg:h-[445px]"
+          className={`relative w-full transition-all duration-300 ${
+            compact
+              ? 'h-[240px] sm:h-[300px] lg:h-[690px]'
+              : 'h-[360px] sm:h-[480px] lg:h-[600px]'
+          }`}
         />
 
         {/* 左上角：2D 圖例（翠綠 / 黃 / 紅） */}
         <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 pointer-events-none">
-          <div className="rounded-lg sm:rounded-xl bg-[#060d1a]/90 backdrop-blur-md border border-slate-700/80 px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-xl">
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300">
-              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <div className="rounded-lg bg-[#060d1a]/90 backdrop-blur-md border border-slate-700/80 px-2.5 py-2 sm:px-3 sm:py-2 shadow-xl">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300">
+              <Compass className="w-3.5 h-3.5 shrink-0" />
               2D 海岸適宜度
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 sm:gap-x-3.5 gap-y-1 text-xs sm:text-sm font-semibold">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 sm:w-4 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
+                <span className="w-3.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
                 適合
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 sm:w-4 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
+                <span className="w-3.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
                 勉強
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-3.5 sm:w-4 h-1.5 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
+                <span className="w-3.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
                 不宜
               </span>
             </div>
           </div>
         </div>
 
-        {/* 左下角：全區視角按鈕與選取狀態（與右下角縮放控制項水平對齊） */}
+        {/* 滿版地圖引導提示（點擊任一海灘後自動消失） */}
+        {showClickHint && mapReady && (
+          <div
+            className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 pointer-events-none"
+            data-export-ignore="true"
+          >
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-100 text-xs font-semibold backdrop-blur-md shadow-lg animate-pulse">
+              <MousePointerClick className="w-3.5 h-3.5 text-sky-300" />
+              點選任一海岸點位，展開右側逐字情報簡報
+            </div>
+          </div>
+        )}
+
+        {/* 左下角：全區視角按鈕 */}
         <div
           className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 flex items-center gap-2"
           data-export-ignore="true"
         >
           <button
             type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer shadow-lg"
+            onClick={() => fitFullCoastline(650)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#081224]/92 hover:bg-slate-800 text-slate-100 border border-slate-500/80 backdrop-blur-md transition cursor-pointer shadow-lg"
           >
-            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400" />
+            <RotateCcw className="w-3.5 h-3.5 text-sky-400" />
             全區視角
           </button>
-          {selectedBeachId && (
-            <span className="hidden sm:inline-flex items-center px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium bg-sky-500/20 border border-sky-400/50 text-sky-100 backdrop-blur-md">
-              已選取：{beaches.find((b) => b.beach_id === selectedBeachId)?.short_name}
-            </span>
-          )}
         </div>
 
         {!mapReady && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#060b14]/80 text-sm sm:text-base font-medium text-sky-300 z-20 pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#060b14]/80 text-sm font-medium text-sky-300 z-20 pointer-events-none">
             正在載入海岸平面地圖...
           </div>
         )}
