@@ -19,11 +19,11 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
   activeSlotIndex
 }) => {
   const W = 560;
-  const H = 122;
+  const H = 138;
   const padL = 36;
   const padR = 18;
   const padT = 22;
-  const padB = 22;
+  const padB = 38;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
 
@@ -104,10 +104,10 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
             <line x1={xOf(hr)} y1={padT} x2={xOf(hr)} y2={H - padB} stroke="#1e293b" strokeWidth="1" />
             <text
               x={xOf(hr)}
-              y={H - 8}
+              y={H - 5}
               textAnchor="middle"
-              fontSize="12"
-              fill="#cbd5e1"
+              fontSize="11.5"
+              fill="#94a3b8"
               className="font-mono-num"
             >
               {String(hr).padStart(2, '0')}:00
@@ -144,9 +144,9 @@ export const TideCurveChart: React.FC<TideCurveChartProps> = ({
           const cy = yOf(ev.height_m);
           const isHigh = ev.type === 'high';
           const color = isHigh ? '#22d3ee' : '#fbbf24';
-          // 限制文字 X 座標不超出左右安全邊界
+          // 限制文字 X/Y 座標：高潮在曲線上緣，乾潮嚴格留出與底部時間軸 16px 以上間距避免重疊
           const labelX = Math.max(padL + 44, Math.min(W - padR - 44, cx));
-          const labelY = isHigh ? Math.max(16, cy - 12) : Math.min(H - padB + 16, cy + 18);
+          const labelY = isHigh ? Math.max(14, cy - 10) : Math.min(H - 22, cy + 15);
 
           return (
             <g key={`${ev.type}-${ev.time}-${idx}`}>

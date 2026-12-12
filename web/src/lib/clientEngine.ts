@@ -322,7 +322,7 @@ export function buildCopyableIntelBrief(
       `▶ 重點區段：${String(selectedBeach.order).padStart(2, '0')} ${selectedBeach.beach_name}（${statusZh(selectedBeach.overall_status)}）`,
       `• 天氣／海象：${selectedBeach.weather_label}｜風速 ${selectedBeach.avg_wind_speed_ms}m/s (${selectedBeach.wind_dir_label}，側風 ${selectedBeach.crosswind_ms}m/s)｜浪高 ${selectedBeach.wave_height_m}m`,
       `• 潮汐時刻：${selectedBeach.tide_summary}（潮位 ${selectedBeach.tide_level_range_m}）`,
-      `• 最佳登陸時窗：${selectedBeach.best_landing_window}`,
+      `• 有利登陸時段：${selectedBeach.best_landing_window}`,
       `• 載具研判：${selectedBeach.category_assessments.map((c) => `${c.short_name}${statusZh(c.status)}`).join(' / ')}`,
       `• 綜評：${selectedBeach.tactical_summary}`
     );

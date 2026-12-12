@@ -1,7 +1,7 @@
 {
   "assessment_date": "2026-12-12",
-  "generated_at": "2026-12-12T13:04:49.751Z",
-  "generated_display": "2026/12/12 21:04 (UTC+8)",
+  "generated_at": "2026-12-12T15:51:55.582Z",
+  "generated_display": "2026/12/12 23:51 (UTC+8)",
   "schedule_label": "每日 06:00 (UTC+8) 自動更新",
   "data_source": "cwa_opendata",
   "status": "success",
@@ -950,16 +950,16 @@
         "lng": 121.21668
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 5,
-      "gust_wind_speed_ms": 6.8,
-      "beaufort_scale": 3,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 4.41,
+      "avg_wind_speed_ms": 2,
+      "gust_wind_speed_ms": 2.7,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 0.94,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -1279,12 +1279,12 @@
           "tide_height_m": 1.19,
           "tide_delta_m": -2.13,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 4.5,
-          "crosswind_ms": 3.97,
+          "avg_wind_speed_ms": 1.8,
+          "crosswind_ms": 0.85,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 5,
-          "score": 729.6
+          "score": 739
         },
         {
           "time_label": "03:00–06:00",
@@ -1293,12 +1293,12 @@
           "tide_height_m": -0.94,
           "tide_delta_m": -0.35,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 4.5,
-          "crosswind_ms": 3.97,
+          "avg_wind_speed_ms": 1.8,
+          "crosswind_ms": 0.85,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 0,
-          "score": 562.6
+          "score": 571.9
         },
         {
           "time_label": "06:00–09:00",
@@ -1307,12 +1307,12 @@
           "tide_height_m": -1.29,
           "tide_delta_m": 2.09,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.41,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 0.94,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 417.4
+          "score": 427.8
         },
         {
           "time_label": "09:00–12:00",
@@ -1321,12 +1321,12 @@
           "tide_height_m": 0.8,
           "tide_delta_m": 0.58,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.41,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 0.94,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 6,
-          "score": 554.1
+          "score": 564.5
         },
         {
           "time_label": "12:00–15:00",
@@ -1335,12 +1335,12 @@
           "tide_height_m": 1.38,
           "tide_delta_m": -2.04,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.94,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.03,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 8,
-          "score": 615.7
+          "score": 627.4
         },
         {
           "time_label": "15:00–18:00",
@@ -1349,12 +1349,12 @@
           "tide_height_m": -0.66,
           "tide_delta_m": -0.79,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.94,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.03,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 4,
-          "score": 479.4
+          "score": 491.1
         },
         {
           "time_label": "18:00–21:00",
@@ -1363,12 +1363,12 @@
           "tide_height_m": -1.45,
           "tide_delta_m": 1.95,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.94,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.03,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 413
+          "score": 424.8
         },
         {
           "time_label": "21:00–24:00",
@@ -1377,12 +1377,12 @@
           "tide_height_m": 0.5,
           "tide_delta_m": 1.95,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.41,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 0.94,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 521.7
+          "score": 532.1
         }
       ]
     },
@@ -1400,16 +1400,16 @@
         "lng": 121.17474
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 5,
-      "gust_wind_speed_ms": 6.8,
-      "beaufort_scale": 3,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 4.33,
+      "avg_wind_speed_ms": 2,
+      "gust_wind_speed_ms": 2.7,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 1,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -1740,12 +1740,12 @@
           "tide_height_m": 1.19,
           "tide_delta_m": -2.13,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 4.5,
-          "crosswind_ms": 3.9,
+          "avg_wind_speed_ms": 1.8,
+          "crosswind_ms": 0.9,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 4,
-          "score": 599.8
+          "score": 608.8
         },
         {
           "time_label": "03:00–06:00",
@@ -1754,12 +1754,12 @@
           "tide_height_m": -0.94,
           "tide_delta_m": -0.35,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 4.5,
-          "crosswind_ms": 3.9,
+          "avg_wind_speed_ms": 1.8,
+          "crosswind_ms": 0.9,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 1,
-          "score": 492.8
+          "score": 501.8
         },
         {
           "time_label": "06:00–09:00",
@@ -1768,12 +1768,12 @@
           "tide_height_m": -1.29,
           "tide_delta_m": 2.09,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.33,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 1,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 417.6
+          "score": 427.6
         },
         {
           "time_label": "09:00–12:00",
@@ -1782,12 +1782,12 @@
           "tide_height_m": 0.8,
           "tide_delta_m": 0.58,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.33,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 1,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 524.4
+          "score": 534.4
         },
         {
           "time_label": "12:00–15:00",
@@ -1796,12 +1796,12 @@
           "tide_height_m": 1.38,
           "tide_delta_m": -2.04,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.85,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.1,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 525.9
+          "score": 537.2
         },
         {
           "time_label": "15:00–18:00",
@@ -1810,12 +1810,12 @@
           "tide_height_m": -0.66,
           "tide_delta_m": -0.79,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.85,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.1,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 419.6
+          "score": 430.9
         },
         {
           "time_label": "18:00–21:00",
@@ -1824,12 +1824,12 @@
           "tide_height_m": -1.45,
           "tide_delta_m": 1.95,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 5.6,
-          "crosswind_ms": 4.85,
+          "avg_wind_speed_ms": 2.2,
+          "crosswind_ms": 1.1,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 413.3
+          "score": 424.5
         },
         {
           "time_label": "21:00–24:00",
@@ -1838,12 +1838,12 @@
           "tide_height_m": 0.5,
           "tide_delta_m": 1.95,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 5,
-          "crosswind_ms": 4.33,
+          "avg_wind_speed_ms": 2,
+          "crosswind_ms": 1,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 4,
-          "score": 492
+          "score": 501.9
         }
       ]
     },
@@ -1861,17 +1861,17 @@
         "lng": 121.13258
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 5.94,
-      "crosswind_impact": "moderate",
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 1.59,
+      "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
       "tide_summary": "滿潮 00:05 / 12:54・乾潮 06:35 / 19:07",
@@ -1901,7 +1901,7 @@
       ],
       "overall_status": "yellow",
       "best_landing_window": "00:00–03:00 （受限）",
-      "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風5.94m/s。",
+      "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。",
       "category_assessments": [
         {
           "category_id": "lcac",
@@ -2190,12 +2190,12 @@
           "tide_height_m": 1.24,
           "tide_delta_m": -2.25,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 5.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 1.43,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 5,
-          "score": 725.9
+          "score": 737.6
         },
         {
           "time_label": "03:00–06:00",
@@ -2204,12 +2204,12 @@
           "tide_height_m": -1.01,
           "tide_delta_m": -0.33,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 5.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 1.43,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 0,
-          "score": 557.9
+          "score": 569.6
         },
         {
           "time_label": "06:00–09:00",
@@ -2218,12 +2218,12 @@
           "tide_height_m": -1.34,
           "tide_delta_m": 2.21,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 5.94,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.59,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 412.4
+          "score": 425.5
         },
         {
           "time_label": "09:00–12:00",
@@ -2232,12 +2232,12 @@
           "tide_height_m": 0.87,
           "tide_delta_m": 0.57,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 5.94,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.59,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 520.1
+          "score": 533.1
         },
         {
           "time_label": "12:00–15:00",
@@ -2246,12 +2246,12 @@
           "tide_height_m": 1.44,
           "tide_delta_m": -2.15,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 6.61,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.8,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 8,
-          "score": 611.1
+          "score": 625.6
         },
         {
           "time_label": "15:00–18:00",
@@ -2260,12 +2260,12 @@
           "tide_height_m": -0.71,
           "tide_delta_m": -0.8,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 6.61,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.8,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 413.9
+          "score": 428.4
         },
         {
           "time_label": "18:00–21:00",
@@ -2274,12 +2274,12 @@
           "tide_height_m": -1.51,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 6.61,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.8,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 407.5
+          "score": 422
         },
         {
           "time_label": "21:00–24:00",
@@ -2288,12 +2288,12 @@
           "tide_height_m": 0.55,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 5.94,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.59,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 517.5
+          "score": 530.6
         }
       ]
     },
@@ -2311,17 +2311,17 @@
         "lng": 121.08663
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 6.49,
-      "crosswind_impact": "moderate",
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 1.12,
+      "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
       "tide_summary": "滿潮 00:05 / 12:54・乾潮 06:35 / 19:07",
@@ -2351,7 +2351,7 @@
       ],
       "overall_status": "yellow",
       "best_landing_window": "00:00–03:00 （受限）",
-      "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風6.49m/s。",
+      "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。",
       "category_assessments": [
         {
           "category_id": "lcac",
@@ -2640,12 +2640,12 @@
           "tide_height_m": 1.24,
           "tide_delta_m": -2.25,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 5.84,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 1.01,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 6,
-          "score": 754.4
+          "score": 768.9
         },
         {
           "time_label": "03:00–06:00",
@@ -2654,12 +2654,12 @@
           "tide_height_m": -1.01,
           "tide_delta_m": -0.33,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 5.84,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 1.01,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 0,
-          "score": 556.4
+          "score": 570.9
         },
         {
           "time_label": "06:00–09:00",
@@ -2668,12 +2668,12 @@
           "tide_height_m": -1.34,
           "tide_delta_m": 2.21,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 6.49,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.12,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 410.8
+          "score": 426.9
         },
         {
           "time_label": "09:00–12:00",
@@ -2682,12 +2682,12 @@
           "tide_height_m": 0.87,
           "tide_delta_m": 0.57,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 6.49,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.12,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 6,
-          "score": 548.4
+          "score": 564.6
         },
         {
           "time_label": "12:00–15:00",
@@ -2696,12 +2696,12 @@
           "tide_height_m": 1.44,
           "tide_delta_m": -2.15,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 7.23,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.27,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 8,
-          "score": 609.3
+          "score": 627.2
         },
         {
           "time_label": "15:00–18:00",
@@ -2710,12 +2710,12 @@
           "tide_height_m": -0.71,
           "tide_delta_m": -0.8,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 7.23,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.27,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 4,
-          "score": 472.1
+          "score": 490
         },
         {
           "time_label": "18:00–21:00",
@@ -2724,12 +2724,12 @@
           "tide_height_m": -1.51,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 7.23,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 1.27,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 405.7
+          "score": 423.6
         },
         {
           "time_label": "21:00–24:00",
@@ -2738,12 +2738,12 @@
           "tide_height_m": 0.55,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 6.49,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 1.12,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 515.9
+          "score": 532
         }
       ]
     },
@@ -2761,16 +2761,16 @@
         "lng": 121.0409
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 4.68,
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 2.23,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -3101,12 +3101,12 @@
           "tide_height_m": 1.24,
           "tide_delta_m": -2.25,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 4.22,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.01,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 0,
-          "score": 479.3
+          "score": 485.9
         },
         {
           "time_label": "03:00–06:00",
@@ -3115,12 +3115,12 @@
           "tide_height_m": -1.01,
           "tide_delta_m": -0.33,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 4.22,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.01,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 0,
-          "score": 461.3
+          "score": 467.9
         },
         {
           "time_label": "06:00–09:00",
@@ -3129,12 +3129,12 @@
           "tide_height_m": -1.34,
           "tide_delta_m": 2.21,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 4.68,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.23,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 386.2
+          "score": 393.5
         },
         {
           "time_label": "09:00–12:00",
@@ -3143,12 +3143,12 @@
           "tide_height_m": 0.87,
           "tide_delta_m": 0.57,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 4.68,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.23,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 403.9
+          "score": 411.2
         },
         {
           "time_label": "12:00–15:00",
@@ -3157,12 +3157,12 @@
           "tide_height_m": 1.44,
           "tide_delta_m": -2.15,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 5.22,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.53,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 405.3
+          "score": 413.4
         },
         {
           "time_label": "15:00–18:00",
@@ -3171,12 +3171,12 @@
           "tide_height_m": -0.71,
           "tide_delta_m": -0.8,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 5.22,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.53,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 388.1
+          "score": 396.2
         },
         {
           "time_label": "18:00–21:00",
@@ -3185,12 +3185,12 @@
           "tide_height_m": -1.51,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 5.22,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.53,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 381.7
+          "score": 389.8
         },
         {
           "time_label": "21:00–24:00",
@@ -3199,12 +3199,12 @@
           "tide_height_m": 0.55,
           "tide_delta_m": 2.06,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 4.68,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.23,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 1,
-          "score": 401.3
+          "score": 408.7
         }
       ]
     },
@@ -3222,16 +3222,16 @@
         "lng": 121.01224
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 3.71,
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 2.54,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -3551,12 +3551,12 @@
           "tide_height_m": 1.34,
           "tide_delta_m": -2.34,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.29,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 6,
-          "score": 762.7
+          "score": 765.9
         },
         {
           "time_label": "03:00–06:00",
@@ -3565,12 +3565,12 @@
           "tide_height_m": -1,
           "tide_delta_m": -0.44,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.29,
           "overall_status": "yellow",
           "blue_vehicles": 6,
           "yellow_vehicles": 0,
-          "score": 564
+          "score": 567.1
         },
         {
           "time_label": "06:00–09:00",
@@ -3579,12 +3579,12 @@
           "tide_height_m": -1.44,
           "tide_delta_m": 2.28,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.54,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 418.3
+          "score": 421.8
         },
         {
           "time_label": "09:00–12:00",
@@ -3593,12 +3593,12 @@
           "tide_height_m": 0.84,
           "tide_delta_m": 0.69,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.54,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 7,
-          "score": 586.5
+          "score": 590.1
         },
         {
           "time_label": "12:00–15:00",
@@ -3607,12 +3607,12 @@
           "tide_height_m": 1.53,
           "tide_delta_m": -2.21,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.88,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 9,
-          "score": 649.3
+          "score": 653.1
         },
         {
           "time_label": "15:00–18:00",
@@ -3621,12 +3621,12 @@
           "tide_height_m": -0.68,
           "tide_delta_m": -0.92,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.88,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 4,
-          "score": 481.6
+          "score": 485.4
         },
         {
           "time_label": "18:00–21:00",
@@ -3635,12 +3635,12 @@
           "tide_height_m": -1.6,
           "tide_delta_m": 2.11,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.88,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 414.3
+          "score": 418
         },
         {
           "time_label": "21:00–24:00",
@@ -3649,12 +3649,12 @@
           "tide_height_m": 0.51,
           "tide_delta_m": 2.11,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.54,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 523.9
+          "score": 527.4
         }
       ]
     },
@@ -3672,16 +3672,16 @@
         "lng": 120.98474
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 3.5,
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 180,
+      "wind_dir_label": "南",
+      "crosswind_ms": 2.6,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -4005,12 +4005,12 @@
           "tide_height_m": 1.34,
           "tide_delta_m": -2.34,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.15,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.34,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 6,
-          "score": 663.3
+          "score": 665.7
         },
         {
           "time_label": "03:00–06:00",
@@ -4019,12 +4019,12 @@
           "tide_height_m": -1,
           "tide_delta_m": -0.44,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.15,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 2.34,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 1,
-          "score": 494.6
+          "score": 497
         },
         {
           "time_label": "06:00–09:00",
@@ -4033,12 +4033,12 @@
           "tide_height_m": -1.44,
           "tide_delta_m": 2.28,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.5,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.6,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 418.9
+          "score": 421.6
         },
         {
           "time_label": "09:00–12:00",
@@ -4047,12 +4047,12 @@
           "tide_height_m": 0.84,
           "tide_delta_m": 0.69,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.5,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.6,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 527.2
+          "score": 529.9
         },
         {
           "time_label": "12:00–15:00",
@@ -4061,12 +4061,12 @@
           "tide_height_m": 1.53,
           "tide_delta_m": -2.21,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 3.9,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.94,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 7,
-          "score": 590
+          "score": 592.9
         },
         {
           "time_label": "15:00–18:00",
@@ -4075,12 +4075,12 @@
           "tide_height_m": -0.68,
           "tide_delta_m": -0.92,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 3.9,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.94,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 422.3
+          "score": 425.2
         },
         {
           "time_label": "18:00–21:00",
@@ -4089,12 +4089,12 @@
           "tide_height_m": -1.6,
           "tide_delta_m": 2.11,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 3.9,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 2.94,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 414.9
+          "score": 417.8
         },
         {
           "time_label": "21:00–24:00",
@@ -4103,12 +4103,12 @@
           "tide_height_m": 0.51,
           "tide_delta_m": 2.11,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.5,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 2.6,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 524.5
+          "score": 527.2
         }
       ]
     },
@@ -4126,16 +4126,16 @@
         "lng": 120.96625
       },
       "weather_code": "cloudy",
-      "weather_label": "晴時多雲",
+      "weather_label": "多雲時晴",
       "visibility_km": 10,
       "rainfall_mm_hr": 0,
       "has_lightning": false,
-      "avg_wind_speed_ms": 7,
-      "gust_wind_speed_ms": 9.5,
-      "beaufort_scale": 4,
-      "wind_dir_deg": 90,
-      "wind_dir_label": "東",
-      "crosswind_ms": 3.71,
+      "avg_wind_speed_ms": 3,
+      "gust_wind_speed_ms": 4.1,
+      "beaufort_scale": 2,
+      "wind_dir_deg": 135,
+      "wind_dir_label": "東南",
+      "crosswind_ms": 0.67,
       "crosswind_impact": "none",
       "wave_height_m": 1.3,
       "sea_state_label": "中浪 (4級)",
@@ -4465,12 +4465,12 @@
           "tide_height_m": 1.39,
           "tide_delta_m": -2.37,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 0.61,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 4,
-          "score": 603.1
+          "score": 611.3
         },
         {
           "time_label": "03:00–06:00",
@@ -4479,12 +4479,12 @@
           "tide_height_m": -0.98,
           "tide_delta_m": -0.51,
           "wave_height_m": 1.2,
-          "avg_wind_speed_ms": 6.3,
-          "crosswind_ms": 3.34,
+          "avg_wind_speed_ms": 2.7,
+          "crosswind_ms": 0.61,
           "overall_status": "yellow",
           "blue_vehicles": 5,
           "yellow_vehicles": 1,
-          "score": 494.1
+          "score": 502.3
         },
         {
           "time_label": "06:00–09:00",
@@ -4493,12 +4493,12 @@
           "tide_height_m": -1.49,
           "tide_delta_m": 2.31,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 0.67,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 417.9
+          "score": 427
         },
         {
           "time_label": "09:00–12:00",
@@ -4507,12 +4507,12 @@
           "tide_height_m": 0.82,
           "tide_delta_m": 0.76,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 0.67,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 526.4
+          "score": 535.5
         },
         {
           "time_label": "12:00–15:00",
@@ -4521,12 +4521,12 @@
           "tide_height_m": 1.58,
           "tide_delta_m": -2.23,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 0.76,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 5,
-          "score": 529.7
+          "score": 539.8
         },
         {
           "time_label": "15:00–18:00",
@@ -4535,12 +4535,12 @@
           "tide_height_m": -0.65,
           "tide_delta_m": -1,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 0.76,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 421.9
+          "score": 432
         },
         {
           "time_label": "18:00–21:00",
@@ -4549,12 +4549,12 @@
           "tide_height_m": -1.65,
           "tide_delta_m": 2.13,
           "wave_height_m": 1.37,
-          "avg_wind_speed_ms": 7.8,
-          "crosswind_ms": 4.13,
+          "avg_wind_speed_ms": 3.4,
+          "crosswind_ms": 0.76,
           "overall_status": "red",
           "blue_vehicles": 4,
           "yellow_vehicles": 2,
-          "score": 413.9
+          "score": 424
         },
         {
           "time_label": "21:00–24:00",
@@ -4563,12 +4563,12 @@
           "tide_height_m": 0.48,
           "tide_delta_m": 2.13,
           "wave_height_m": 1.27,
-          "avg_wind_speed_ms": 7,
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "crosswind_ms": 0.67,
           "overall_status": "yellow",
           "blue_vehicles": 4,
           "yellow_vehicles": 4,
-          "score": 493.7
+          "score": 502.8
         }
       ]
     }
@@ -4600,16 +4600,16 @@
             "lng": 121.21668
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 5,
-          "gust_wind_speed_ms": 6.8,
-          "beaufort_scale": 3,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 4.41,
+          "avg_wind_speed_ms": 2,
+          "gust_wind_speed_ms": 2.7,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 0.94,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -4929,12 +4929,12 @@
               "tide_height_m": 1.19,
               "tide_delta_m": -2.13,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 4.5,
-              "crosswind_ms": 3.97,
+              "avg_wind_speed_ms": 1.8,
+              "crosswind_ms": 0.85,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 5,
-              "score": 729.6
+              "score": 739
             },
             {
               "time_label": "03:00–06:00",
@@ -4943,12 +4943,12 @@
               "tide_height_m": -0.94,
               "tide_delta_m": -0.35,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 4.5,
-              "crosswind_ms": 3.97,
+              "avg_wind_speed_ms": 1.8,
+              "crosswind_ms": 0.85,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 0,
-              "score": 562.6
+              "score": 571.9
             },
             {
               "time_label": "06:00–09:00",
@@ -4957,12 +4957,12 @@
               "tide_height_m": -1.29,
               "tide_delta_m": 2.09,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.41,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 0.94,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 417.4
+              "score": 427.8
             },
             {
               "time_label": "09:00–12:00",
@@ -4971,12 +4971,12 @@
               "tide_height_m": 0.8,
               "tide_delta_m": 0.58,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.41,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 0.94,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 6,
-              "score": 554.1
+              "score": 564.5
             },
             {
               "time_label": "12:00–15:00",
@@ -4985,12 +4985,12 @@
               "tide_height_m": 1.38,
               "tide_delta_m": -2.04,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.94,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.03,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 8,
-              "score": 615.7
+              "score": 627.4
             },
             {
               "time_label": "15:00–18:00",
@@ -4999,12 +4999,12 @@
               "tide_height_m": -0.66,
               "tide_delta_m": -0.79,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.94,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.03,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 4,
-              "score": 479.4
+              "score": 491.1
             },
             {
               "time_label": "18:00–21:00",
@@ -5013,12 +5013,12 @@
               "tide_height_m": -1.45,
               "tide_delta_m": 1.95,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.94,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.03,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 413
+              "score": 424.8
             },
             {
               "time_label": "21:00–24:00",
@@ -5027,12 +5027,12 @@
               "tide_height_m": 0.5,
               "tide_delta_m": 1.95,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.41,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 0.94,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 521.7
+              "score": 532.1
             }
           ]
         },
@@ -5050,16 +5050,16 @@
             "lng": 121.17474
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 5,
-          "gust_wind_speed_ms": 6.8,
-          "beaufort_scale": 3,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 4.33,
+          "avg_wind_speed_ms": 2,
+          "gust_wind_speed_ms": 2.7,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 1,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -5390,12 +5390,12 @@
               "tide_height_m": 1.19,
               "tide_delta_m": -2.13,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 4.5,
-              "crosswind_ms": 3.9,
+              "avg_wind_speed_ms": 1.8,
+              "crosswind_ms": 0.9,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 4,
-              "score": 599.8
+              "score": 608.8
             },
             {
               "time_label": "03:00–06:00",
@@ -5404,12 +5404,12 @@
               "tide_height_m": -0.94,
               "tide_delta_m": -0.35,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 4.5,
-              "crosswind_ms": 3.9,
+              "avg_wind_speed_ms": 1.8,
+              "crosswind_ms": 0.9,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 1,
-              "score": 492.8
+              "score": 501.8
             },
             {
               "time_label": "06:00–09:00",
@@ -5418,12 +5418,12 @@
               "tide_height_m": -1.29,
               "tide_delta_m": 2.09,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.33,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 1,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 417.6
+              "score": 427.6
             },
             {
               "time_label": "09:00–12:00",
@@ -5432,12 +5432,12 @@
               "tide_height_m": 0.8,
               "tide_delta_m": 0.58,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.33,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 1,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 524.4
+              "score": 534.4
             },
             {
               "time_label": "12:00–15:00",
@@ -5446,12 +5446,12 @@
               "tide_height_m": 1.38,
               "tide_delta_m": -2.04,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.85,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.1,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 525.9
+              "score": 537.2
             },
             {
               "time_label": "15:00–18:00",
@@ -5460,12 +5460,12 @@
               "tide_height_m": -0.66,
               "tide_delta_m": -0.79,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.85,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.1,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 419.6
+              "score": 430.9
             },
             {
               "time_label": "18:00–21:00",
@@ -5474,12 +5474,12 @@
               "tide_height_m": -1.45,
               "tide_delta_m": 1.95,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 5.6,
-              "crosswind_ms": 4.85,
+              "avg_wind_speed_ms": 2.2,
+              "crosswind_ms": 1.1,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 413.3
+              "score": 424.5
             },
             {
               "time_label": "21:00–24:00",
@@ -5488,12 +5488,12 @@
               "tide_height_m": 0.5,
               "tide_delta_m": 1.95,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 5,
-              "crosswind_ms": 4.33,
+              "avg_wind_speed_ms": 2,
+              "crosswind_ms": 1,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 4,
-              "score": 492
+              "score": 501.9
             }
           ]
         },
@@ -5511,17 +5511,17 @@
             "lng": 121.13258
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 5.94,
-          "crosswind_impact": "moderate",
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 1.59,
+          "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
           "tide_summary": "滿潮 00:05 / 12:54・乾潮 06:35 / 19:07",
@@ -5551,7 +5551,7 @@
           ],
           "overall_status": "yellow",
           "best_landing_window": "00:00–03:00 （受限）",
-          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風5.94m/s。",
+          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。",
           "category_assessments": [
             {
               "category_id": "lcac",
@@ -5840,12 +5840,12 @@
               "tide_height_m": 1.24,
               "tide_delta_m": -2.25,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 5.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 1.43,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 5,
-              "score": 725.9
+              "score": 737.6
             },
             {
               "time_label": "03:00–06:00",
@@ -5854,12 +5854,12 @@
               "tide_height_m": -1.01,
               "tide_delta_m": -0.33,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 5.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 1.43,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 0,
-              "score": 557.9
+              "score": 569.6
             },
             {
               "time_label": "06:00–09:00",
@@ -5868,12 +5868,12 @@
               "tide_height_m": -1.34,
               "tide_delta_m": 2.21,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 5.94,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.59,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 412.4
+              "score": 425.5
             },
             {
               "time_label": "09:00–12:00",
@@ -5882,12 +5882,12 @@
               "tide_height_m": 0.87,
               "tide_delta_m": 0.57,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 5.94,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.59,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 520.1
+              "score": 533.1
             },
             {
               "time_label": "12:00–15:00",
@@ -5896,12 +5896,12 @@
               "tide_height_m": 1.44,
               "tide_delta_m": -2.15,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 6.61,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.8,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 8,
-              "score": 611.1
+              "score": 625.6
             },
             {
               "time_label": "15:00–18:00",
@@ -5910,12 +5910,12 @@
               "tide_height_m": -0.71,
               "tide_delta_m": -0.8,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 6.61,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.8,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 413.9
+              "score": 428.4
             },
             {
               "time_label": "18:00–21:00",
@@ -5924,12 +5924,12 @@
               "tide_height_m": -1.51,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 6.61,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.8,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 407.5
+              "score": 422
             },
             {
               "time_label": "21:00–24:00",
@@ -5938,12 +5938,12 @@
               "tide_height_m": 0.55,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 5.94,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.59,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 517.5
+              "score": 530.6
             }
           ]
         },
@@ -5961,17 +5961,17 @@
             "lng": 121.08663
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 6.49,
-          "crosswind_impact": "moderate",
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 1.12,
+          "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
           "tide_summary": "滿潮 00:05 / 12:54・乾潮 06:35 / 19:07",
@@ -6001,7 +6001,7 @@
           ],
           "overall_status": "yellow",
           "best_landing_window": "00:00–03:00 （受限）",
-          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風6.49m/s。",
+          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。",
           "category_assessments": [
             {
               "category_id": "lcac",
@@ -6290,12 +6290,12 @@
               "tide_height_m": 1.24,
               "tide_delta_m": -2.25,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 5.84,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 1.01,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 6,
-              "score": 754.4
+              "score": 768.9
             },
             {
               "time_label": "03:00–06:00",
@@ -6304,12 +6304,12 @@
               "tide_height_m": -1.01,
               "tide_delta_m": -0.33,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 5.84,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 1.01,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 0,
-              "score": 556.4
+              "score": 570.9
             },
             {
               "time_label": "06:00–09:00",
@@ -6318,12 +6318,12 @@
               "tide_height_m": -1.34,
               "tide_delta_m": 2.21,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 6.49,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.12,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 410.8
+              "score": 426.9
             },
             {
               "time_label": "09:00–12:00",
@@ -6332,12 +6332,12 @@
               "tide_height_m": 0.87,
               "tide_delta_m": 0.57,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 6.49,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.12,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 6,
-              "score": 548.4
+              "score": 564.6
             },
             {
               "time_label": "12:00–15:00",
@@ -6346,12 +6346,12 @@
               "tide_height_m": 1.44,
               "tide_delta_m": -2.15,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 7.23,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.27,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 8,
-              "score": 609.3
+              "score": 627.2
             },
             {
               "time_label": "15:00–18:00",
@@ -6360,12 +6360,12 @@
               "tide_height_m": -0.71,
               "tide_delta_m": -0.8,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 7.23,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.27,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 4,
-              "score": 472.1
+              "score": 490
             },
             {
               "time_label": "18:00–21:00",
@@ -6374,12 +6374,12 @@
               "tide_height_m": -1.51,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 7.23,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 1.27,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 405.7
+              "score": 423.6
             },
             {
               "time_label": "21:00–24:00",
@@ -6388,12 +6388,12 @@
               "tide_height_m": 0.55,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 6.49,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 1.12,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 515.9
+              "score": 532
             }
           ]
         },
@@ -6411,16 +6411,16 @@
             "lng": 121.0409
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 4.68,
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 2.23,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -6751,12 +6751,12 @@
               "tide_height_m": 1.24,
               "tide_delta_m": -2.25,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 4.22,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.01,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 0,
-              "score": 479.3
+              "score": 485.9
             },
             {
               "time_label": "03:00–06:00",
@@ -6765,12 +6765,12 @@
               "tide_height_m": -1.01,
               "tide_delta_m": -0.33,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 4.22,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.01,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 0,
-              "score": 461.3
+              "score": 467.9
             },
             {
               "time_label": "06:00–09:00",
@@ -6779,12 +6779,12 @@
               "tide_height_m": -1.34,
               "tide_delta_m": 2.21,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 4.68,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.23,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 386.2
+              "score": 393.5
             },
             {
               "time_label": "09:00–12:00",
@@ -6793,12 +6793,12 @@
               "tide_height_m": 0.87,
               "tide_delta_m": 0.57,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 4.68,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.23,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 403.9
+              "score": 411.2
             },
             {
               "time_label": "12:00–15:00",
@@ -6807,12 +6807,12 @@
               "tide_height_m": 1.44,
               "tide_delta_m": -2.15,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 5.22,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.53,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 405.3
+              "score": 413.4
             },
             {
               "time_label": "15:00–18:00",
@@ -6821,12 +6821,12 @@
               "tide_height_m": -0.71,
               "tide_delta_m": -0.8,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 5.22,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.53,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 388.1
+              "score": 396.2
             },
             {
               "time_label": "18:00–21:00",
@@ -6835,12 +6835,12 @@
               "tide_height_m": -1.51,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 5.22,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.53,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 381.7
+              "score": 389.8
             },
             {
               "time_label": "21:00–24:00",
@@ -6849,12 +6849,12 @@
               "tide_height_m": 0.55,
               "tide_delta_m": 2.06,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 4.68,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.23,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 1,
-              "score": 401.3
+              "score": 408.7
             }
           ]
         },
@@ -6872,16 +6872,16 @@
             "lng": 121.01224
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 2.54,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -7201,12 +7201,12 @@
               "tide_height_m": 1.34,
               "tide_delta_m": -2.34,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.29,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 6,
-              "score": 762.7
+              "score": 765.9
             },
             {
               "time_label": "03:00–06:00",
@@ -7215,12 +7215,12 @@
               "tide_height_m": -1,
               "tide_delta_m": -0.44,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.29,
               "overall_status": "yellow",
               "blue_vehicles": 6,
               "yellow_vehicles": 0,
-              "score": 564
+              "score": 567.1
             },
             {
               "time_label": "06:00–09:00",
@@ -7229,12 +7229,12 @@
               "tide_height_m": -1.44,
               "tide_delta_m": 2.28,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.54,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 418.3
+              "score": 421.8
             },
             {
               "time_label": "09:00–12:00",
@@ -7243,12 +7243,12 @@
               "tide_height_m": 0.84,
               "tide_delta_m": 0.69,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.54,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 7,
-              "score": 586.5
+              "score": 590.1
             },
             {
               "time_label": "12:00–15:00",
@@ -7257,12 +7257,12 @@
               "tide_height_m": 1.53,
               "tide_delta_m": -2.21,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.88,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 9,
-              "score": 649.3
+              "score": 653.1
             },
             {
               "time_label": "15:00–18:00",
@@ -7271,12 +7271,12 @@
               "tide_height_m": -0.68,
               "tide_delta_m": -0.92,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.88,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 4,
-              "score": 481.6
+              "score": 485.4
             },
             {
               "time_label": "18:00–21:00",
@@ -7285,12 +7285,12 @@
               "tide_height_m": -1.6,
               "tide_delta_m": 2.11,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.88,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 414.3
+              "score": 418
             },
             {
               "time_label": "21:00–24:00",
@@ -7299,12 +7299,12 @@
               "tide_height_m": 0.51,
               "tide_delta_m": 2.11,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.54,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 523.9
+              "score": 527.4
             }
           ]
         },
@@ -7322,16 +7322,16 @@
             "lng": 120.98474
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 3.5,
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 180,
+          "wind_dir_label": "南",
+          "crosswind_ms": 2.6,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -7655,12 +7655,12 @@
               "tide_height_m": 1.34,
               "tide_delta_m": -2.34,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.15,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.34,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 6,
-              "score": 663.3
+              "score": 665.7
             },
             {
               "time_label": "03:00–06:00",
@@ -7669,12 +7669,12 @@
               "tide_height_m": -1,
               "tide_delta_m": -0.44,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.15,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 2.34,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 1,
-              "score": 494.6
+              "score": 497
             },
             {
               "time_label": "06:00–09:00",
@@ -7683,12 +7683,12 @@
               "tide_height_m": -1.44,
               "tide_delta_m": 2.28,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.5,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.6,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 418.9
+              "score": 421.6
             },
             {
               "time_label": "09:00–12:00",
@@ -7697,12 +7697,12 @@
               "tide_height_m": 0.84,
               "tide_delta_m": 0.69,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.5,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.6,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 527.2
+              "score": 529.9
             },
             {
               "time_label": "12:00–15:00",
@@ -7711,12 +7711,12 @@
               "tide_height_m": 1.53,
               "tide_delta_m": -2.21,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 3.9,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.94,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 7,
-              "score": 590
+              "score": 592.9
             },
             {
               "time_label": "15:00–18:00",
@@ -7725,12 +7725,12 @@
               "tide_height_m": -0.68,
               "tide_delta_m": -0.92,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 3.9,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.94,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 422.3
+              "score": 425.2
             },
             {
               "time_label": "18:00–21:00",
@@ -7739,12 +7739,12 @@
               "tide_height_m": -1.6,
               "tide_delta_m": 2.11,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 3.9,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 2.94,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 414.9
+              "score": 417.8
             },
             {
               "time_label": "21:00–24:00",
@@ -7753,12 +7753,12 @@
               "tide_height_m": 0.51,
               "tide_delta_m": 2.11,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.5,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 2.6,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 524.5
+              "score": 527.2
             }
           ]
         },
@@ -7776,16 +7776,16 @@
             "lng": 120.96625
           },
           "weather_code": "cloudy",
-          "weather_label": "晴時多雲",
+          "weather_label": "多雲時晴",
           "visibility_km": 10,
           "rainfall_mm_hr": 0,
           "has_lightning": false,
-          "avg_wind_speed_ms": 7,
-          "gust_wind_speed_ms": 9.5,
-          "beaufort_scale": 4,
-          "wind_dir_deg": 90,
-          "wind_dir_label": "東",
-          "crosswind_ms": 3.71,
+          "avg_wind_speed_ms": 3,
+          "gust_wind_speed_ms": 4.1,
+          "beaufort_scale": 2,
+          "wind_dir_deg": 135,
+          "wind_dir_label": "東南",
+          "crosswind_ms": 0.67,
           "crosswind_impact": "none",
           "wave_height_m": 1.3,
           "sea_state_label": "中浪 (4級)",
@@ -8115,12 +8115,12 @@
               "tide_height_m": 1.39,
               "tide_delta_m": -2.37,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 0.61,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 4,
-              "score": 603.1
+              "score": 611.3
             },
             {
               "time_label": "03:00–06:00",
@@ -8129,12 +8129,12 @@
               "tide_height_m": -0.98,
               "tide_delta_m": -0.51,
               "wave_height_m": 1.2,
-              "avg_wind_speed_ms": 6.3,
-              "crosswind_ms": 3.34,
+              "avg_wind_speed_ms": 2.7,
+              "crosswind_ms": 0.61,
               "overall_status": "yellow",
               "blue_vehicles": 5,
               "yellow_vehicles": 1,
-              "score": 494.1
+              "score": 502.3
             },
             {
               "time_label": "06:00–09:00",
@@ -8143,12 +8143,12 @@
               "tide_height_m": -1.49,
               "tide_delta_m": 2.31,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 0.67,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 417.9
+              "score": 427
             },
             {
               "time_label": "09:00–12:00",
@@ -8157,12 +8157,12 @@
               "tide_height_m": 0.82,
               "tide_delta_m": 0.76,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 0.67,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 526.4
+              "score": 535.5
             },
             {
               "time_label": "12:00–15:00",
@@ -8171,12 +8171,12 @@
               "tide_height_m": 1.58,
               "tide_delta_m": -2.23,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 0.76,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 5,
-              "score": 529.7
+              "score": 539.8
             },
             {
               "time_label": "15:00–18:00",
@@ -8185,12 +8185,12 @@
               "tide_height_m": -0.65,
               "tide_delta_m": -1,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 0.76,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 421.9
+              "score": 432
             },
             {
               "time_label": "18:00–21:00",
@@ -8199,12 +8199,12 @@
               "tide_height_m": -1.65,
               "tide_delta_m": 2.13,
               "wave_height_m": 1.37,
-              "avg_wind_speed_ms": 7.8,
-              "crosswind_ms": 4.13,
+              "avg_wind_speed_ms": 3.4,
+              "crosswind_ms": 0.76,
               "overall_status": "red",
               "blue_vehicles": 4,
               "yellow_vehicles": 2,
-              "score": 413.9
+              "score": 424
             },
             {
               "time_label": "21:00–24:00",
@@ -8213,12 +8213,12 @@
               "tide_height_m": 0.48,
               "tide_delta_m": 2.13,
               "wave_height_m": 1.27,
-              "avg_wind_speed_ms": 7,
-              "crosswind_ms": 3.71,
+              "avg_wind_speed_ms": 3,
+              "crosswind_ms": 0.67,
               "overall_status": "yellow",
               "blue_vehicles": 4,
               "yellow_vehicles": 4,
-              "score": 493.7
+              "score": 502.8
             }
           ]
         }
@@ -15074,7 +15074,7 @@
           "weather_code": "rain",
           "weather_label": "陰短暫雨",
           "visibility_km": 5.5,
-          "rainfall_mm_hr": 0,
+          "rainfall_mm_hr": 2.5,
           "has_lightning": false,
           "avg_wind_speed_ms": 10,
           "gust_wind_speed_ms": 13.5,
@@ -30410,7 +30410,7 @@
           "short_name": "竹圍漁港",
           "township": "桃園市大園區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 5,
+          "avg_wind_speed_ms": 2,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
           "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。"
@@ -30530,7 +30530,7 @@
           "short_name": "老街溪口／許厝港",
           "township": "桃園市大園區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 5,
+          "avg_wind_speed_ms": 2,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
           "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、河口泥灘易陷車。"
@@ -30618,10 +30618,10 @@
           "short_name": "草漯沙丘",
           "township": "桃園市觀音區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
-          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風5.94m/s。"
+          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。"
         },
         "geometry": {
           "type": "LineString",
@@ -30682,10 +30682,10 @@
           "short_name": "觀音海岸",
           "township": "桃園市觀音區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
-          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、側風6.49m/s。"
+          "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。"
         },
         "geometry": {
           "type": "LineString",
@@ -30762,7 +30762,7 @@
           "short_name": "大潭藻礁",
           "township": "桃園市觀音區",
           "overall_status": "red",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–06:00 （受限）",
           "tactical_summary": "不適合登陸。主要限制：中浪1.3m、藻礁底質阻絕。"
@@ -30838,7 +30838,7 @@
           "short_name": "永安／黃金海岸",
           "township": "桃園市新屋區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
           "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。"
@@ -30942,7 +30942,7 @@
           "short_name": "蚵間／福興溪口",
           "township": "桃園市新屋區",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
           "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m。"
@@ -31002,7 +31002,7 @@
           "short_name": "新豐紅毛港",
           "township": "新竹縣新豐鄉",
           "overall_status": "yellow",
-          "avg_wind_speed_ms": 7,
+          "avg_wind_speed_ms": 3,
           "wave_height_m": 1.3,
           "best_landing_window": "00:00–03:00 （受限）",
           "tactical_summary": "勉強可行（限大型兩棲艦、氣墊艇、兩棲裝甲高潮時段）。主要限制：中浪1.3m、河口泥灘易陷車。"

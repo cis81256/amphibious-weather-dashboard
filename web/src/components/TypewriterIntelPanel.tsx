@@ -73,7 +73,7 @@ export const TypewriterIntelPanel: React.FC<TypewriterIntelPanelProps> = ({
       `[目標] ${String(beach.order).padStart(2, '0')} ${beach.beach_name}（${beach.substrate_label}）`,
       `[氣象] ${beach.weather_label}｜風速 ${beach.avg_wind_speed_ms}m/s (${beach.wind_dir_label})｜側風 ${beach.crosswind_ms}m/s（${cwZh}）`,
       `[海象] 浪高 ${beach.wave_height_m.toFixed(2)}m（${beach.sea_state_label}）｜能見度 ${beach.visibility_km}km｜雷擊：${beach.has_lightning ? '⚠有' : '無'}`,
-      `[研判] ${st.label}｜最佳時窗 ${beach.best_landing_window} — ${beach.tactical_summary}`
+      `[研判] ${st.label}｜有利登陸時段 ${beach.best_landing_window} — ${beach.tactical_summary}`
     ];
   }, [beach, st.label]);
 
@@ -275,7 +275,7 @@ export const TypewriterIntelPanel: React.FC<TypewriterIntelPanelProps> = ({
               </div>
 
               <div className="rounded-lg border border-slate-800 bg-[#0b1528] px-3 py-2 min-w-0">
-                <div className="text-xs text-slate-400">最佳登陸時窗</div>
+                <div className="text-xs text-slate-400">有利登陸時段</div>
                 <div className="mt-0.5 flex items-center gap-1 text-sm sm:text-base font-bold text-sky-200 font-mono-num truncate">
                   <Clock className="w-4 h-4 text-sky-400 shrink-0" />
                   <span className="truncate">{beach.best_landing_window}</span>

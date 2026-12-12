@@ -63,12 +63,20 @@
 }
 
 .maplibregl-ctrl-bottom-right {
-  bottom: 8px !important;
+  bottom: 6px !important;
   right: 8px !important;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 6px;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  padding: 1px 6px !important;
+  border-radius: 4px;
+  opacity: 0.8;
 }
 
 /* MapLibre 深色戰情室 Popup 樣式 */
