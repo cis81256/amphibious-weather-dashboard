@@ -112,7 +112,6 @@ export default function App() {
   }, [snapshot]);
 
   const visibleForecastDays = useMemo(() => {
-    if (timeRange === '3d') return forecastDays.slice(0, 3);
     if (timeRange === '7d') return forecastDays.slice(0, 7);
     return forecastDays.slice(0, 1);
   }, [forecastDays, timeRange]);
@@ -152,14 +151,18 @@ export default function App() {
     return refBeach?.tide_schedule || [];
   }, [selectedBeach, interactiveBeaches]);
 
-  const handleChangeTimeRange = useCallback((mode: TimeRangeMode) => {
-    setTimeRange(mode);
-    if (mode === 'today') {
-      setSelectedDayIndex(0);
-    } else if (mode === '3d') {
-      setSelectedDayIndex((prev) => (prev > 2 ? 0 : prev));
-    }
-  }, []);
+  const handleChangeTimeRange = useCallback(
+    (mode: TimeRangeMode) => {
+      setTimeRange(mode);
+      if (mode === 'today') {
+        setSelectedDayIndex(0);
+      } else if (mode === '7d' && !selectedBeachId && interactiveBeaches.length > 0) {
+        // 進入未來 7 日時預設帶出第 1 段海灘，右側立即呈現互動情報面板
+        setSelectedBeachId(interactiveBeaches[0].beach_id);
+      }
+    },
+    [selectedBeachId, interactiveBeaches]
+  );
 
   const handleSelectBeachFromMap = useCallback((beachId: string) => {
     setSelectedBeachId(beachId);
@@ -298,26 +301,53 @@ export default function App() {
             onChangeWhatIf={setWhatIf}
           />
 
-          {/* 未來 3 日 / 7 日登陸窗口熱力矩陣 */}
-          {timeRange !== 'today' && (
-            <ForecastHeatmap
-              days={visibleForecastDays}
-              selectedDayIndex={selectedDayIndex}
-              selectedBeachId={selectedBeachId}
-              onSelectDay={(idx) => setSelectedDayIndex(idx)}
-              onSelectCell={(dayIdx, beachId) => {
-                setSelectedDayIndex(dayIdx);
-                setSelectedBeachId(beachId);
-                setViewMode('interactive');
-              }}
-            />
-          )}
-
           {/* 主態勢區域：
-              - 互動模式未選取海灘：滿版 2D 海岸線地圖
-              - 互動模式點選海灘後：左側 1/3 地圖 ＋ 右側 2/3 打字機情報終端
-              - 總表模式：上方 2D 地圖 ＋ 下方完整 8 段總表（支援傳統長圖匯出） */}
-          {viewMode === 'interactive' ? (
+              - 未來 7 日＋互動模式：16:9 左右聯動（左 5/12 緊湊 7 日矩陣 ＋ 右 7/12 即時打字機情報／2D 地圖）
+              - 今日＋互動模式未選海灘：滿版 2D 海岸線地圖
+              - 今日＋互動模式選海灘後：左 1/3 地圖 ＋ 右 2/3 打字機情報終端
+              - 總表模式：2D 地圖 ＋ 完整 8 段總表 */}
+          {viewMode === 'interactive' && timeRange === '7d' ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+              <div className="lg:col-span-5">
+                <ForecastHeatmap
+                  days={visibleForecastDays}
+                  selectedDayIndex={selectedDayIndex}
+                  selectedBeachId={selectedBeachId}
+                  compact
+                  onSelectDay={(idx) => setSelectedDayIndex(idx)}
+                  onSelectCell={(dayIdx, beachId) => {
+                    setSelectedDayIndex(dayIdx);
+                    setSelectedBeachId(beachId);
+                  }}
+                />
+              </div>
+
+              <div className="lg:col-span-7">
+                {selectedBeach ? (
+                  <TypewriterIntelPanel
+                    beach={selectedBeach}
+                    dayLabel={activeDay.label}
+                    activeSlotIndex={activeSlotIndex}
+                    totalBeaches={interactiveBeaches.length}
+                    onClose={() => setSelectedBeachId(null)}
+                    onStepBeach={handleStepBeach}
+                    onCopyBrief={handleCopyBrief}
+                    copied={copied}
+                  />
+                ) : (
+                  <Coastline3DMap
+                    ref={mapHandleRef}
+                    geojson={snapshot.geojson}
+                    beaches={interactiveBeaches}
+                    selectedBeachId={selectedBeachId}
+                    compact
+                    showClickHint
+                    onSelectBeach={handleSelectBeachFromMap}
+                  />
+                )}
+              </div>
+            </div>
+          ) : viewMode === 'interactive' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
               <div
                 className={`transition-all duration-300 ${
@@ -352,6 +382,18 @@ export default function App() {
             </div>
           ) : (
             <div className="space-y-4">
+              {timeRange === '7d' && (
+                <ForecastHeatmap
+                  days={visibleForecastDays}
+                  selectedDayIndex={selectedDayIndex}
+                  selectedBeachId={selectedBeachId}
+                  onSelectDay={(idx) => setSelectedDayIndex(idx)}
+                  onSelectCell={(dayIdx, beachId) => {
+                    setSelectedDayIndex(dayIdx);
+                    setSelectedBeachId(beachId);
+                  }}
+                />
+              )}
               <Coastline3DMap
                 ref={mapHandleRef}
                 geojson={snapshot.geojson}

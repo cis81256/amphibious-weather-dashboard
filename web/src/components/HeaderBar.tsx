@@ -79,7 +79,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             {(
               [
                 { id: 'today', label: '今日' },
-                { id: '3d', label: '未來3日' },
                 { id: '7d', label: '未來7日' }
               ] as const
             ).map((tab) => {

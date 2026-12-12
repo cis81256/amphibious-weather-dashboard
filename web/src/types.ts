@@ -1,7 +1,7 @@
 export type StatusLevel = 'blue' | 'yellow' | 'red';
 export type CrosswindImpact = 'none' | 'moderate' | 'severe';
 export type VehicleFilter = 'all' | 'lcac' | 'aav' | 'lcu' | 'lst' | 'lpd_lhd' | 'logistics_barge';
-export type TimeRangeMode = 'today' | '3d' | '7d';
+export type TimeRangeMode = 'today' | '7d';
 export type ViewMode = 'interactive' | 'table';
 
 export interface WhatIfConfig {
