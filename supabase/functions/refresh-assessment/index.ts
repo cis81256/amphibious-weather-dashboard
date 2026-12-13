@@ -85,6 +85,29 @@ function parseWindDirDeg(dirText = '') {
   return map[dirText.trim()] ?? 45;
 }
 
+function addDaysToDateStr(dateStr: string, offsetDays: number): string {
+  const d = new Date(`${dateStr}T00:00:00+08:00`);
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(d);
+}
+
+function estimateWaveFromWind(windSpeedMs: number): number {
+  return Number(Math.max(0.45, Math.min(3.5, 0.35 + windSpeedMs * 0.145)).toFixed(2));
+}
+
+function windToBeaufort(ms: number): number {
+  const limits = [0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
+  for (let i = 0; i < limits.length; i++) {
+    if (ms < limits[i]) return i;
+  }
+  return 12;
+}
+
 function mapWeatherTextToCode(wxText = '') {
   if (wxText.includes('雷')) return 'thunderstorm';
   if (wxText.includes('大雨') || wxText.includes('豪雨')) return 'heavy_rain';
@@ -312,39 +335,55 @@ Deno.serve(async (req) => {
       );
     }
 
-    // 2. 讀取知識庫與連線中央氣象署 Open Data API
+    // 2. 讀取知識庫與連線中央氣象署 Open Data API（今日實測＋未來 7 日預報與潮汐）
     const { dateStr: assessmentDate } = getTaipeiNowParts();
+    const dates = Array.from({ length: 7 }, (_, i) => addDaysToDateStr(assessmentDate, i));
+
     const [beaches, vehicles, categories, taoyuanRes, hsinchuRes, buoyRes, tideRes] = await Promise.all([
       sbFetch(supabaseUrl, serviceKey, 'beaches?select=*&order=sort_order.asc'),
       sbFetch(supabaseUrl, serviceKey, 'vehicles?select=*'),
       sbFetch(supabaseUrl, serviceKey, 'vehicle_categories?select=*&order=sort_order.asc'),
-      fetchCwa('F-D0047-005', cwaApiKey, { locationName: '大園區,觀音區,新屋區' }).catch(() => null),
-      fetchCwa('F-D0047-009', cwaApiKey, { locationName: '新豐鄉' }).catch(() => null),
+      fetchCwa('F-D0047-007', cwaApiKey).catch(() => null),
+      fetchCwa('F-D0047-011', cwaApiKey).catch(() => null),
       fetchCwa('O-B0075-001', cwaApiKey).catch(() => null),
       fetchCwa('F-A0021-001', cwaApiKey, { LocationName: '桃園市大園區,桃園市觀音區,桃園市新屋區,新竹縣新豐鄉' }).catch(() => null)
     ]);
 
-    const townshipForecasts: Record<string, any> = {};
+    const targetTownships = new Set(['大園區', '觀音區', '新屋區', '新豐鄉']);
+    const weeklyForecast: Record<string, Record<string, any>> = {};
     for (const raw of [taoyuanRes, hsinchuRes]) {
-      const locs = raw?.records?.Locations?.[0]?.Location || raw?.records?.locations?.[0]?.location || [];
+      const locs = raw?.records?.Locations?.[0]?.Location || [];
       for (const loc of locs) {
-        const name = loc.LocationName || loc.locationName;
-        const els = loc.WeatherElement || loc.weatherElement || [];
-        const getVal = (elName: string) => {
-          const el = els.find((e: any) => (e.ElementName || e.elementName) === elName);
-          const ev = (el?.Time?.[0] || el?.time?.[0])?.ElementValue?.[0] || (el?.Time?.[0] || el?.time?.[0])?.elementValue?.[0];
-          return ev ? String(Object.values(ev)[0]) : null;
-        };
-        townshipForecasts[name] = {
-          wx: getVal('天氣現象') || '多雲',
-          windSpeed: parseFloat(getVal('風速') || '7') || 7,
-          windDir: getVal('風向') || '東北風',
-          pop: parseFloat(getVal('3小時降雨機率') || '10') || 10
-        };
+        const name = loc.LocationName;
+        if (!targetTownships.has(name)) continue;
+        weeklyForecast[name] = {};
+        const els = loc.WeatherElement || [];
+        const findEl = (elName: string) => els.find((e: any) => e.ElementName === elName)?.Time || [];
+        const wxTimes = findEl('天氣現象');
+        const wsTimes = findEl('風速');
+        const wdTimes = findEl('風向');
+        const popTimes = findEl('12小時降雨機率');
+
+        for (const dStr of dates) {
+          const pick = (arr: any[]) => {
+            const matches = arr.filter((t) => (t.StartTime || '').startsWith(dStr));
+            return matches.find((t) => (t.StartTime || '').includes('T06:00')) || matches[0] || arr[0];
+          };
+          const valOf = (t: any) => {
+            const ev = t?.ElementValue?.[0];
+            return ev ? String(Object.values(ev)[0]) : null;
+          };
+          weeklyForecast[name][dStr] = {
+            wx: valOf(pick(wxTimes)) || '多雲',
+            windSpeed: parseFloat(valOf(pick(wsTimes)) || '6.5') || 6.5,
+            windDir: valOf(pick(wdTimes)) || '東北風',
+            pop: parseFloat(valOf(pick(popTimes)) || '10') || 10
+          };
+        }
       }
     }
 
-    let buoyWaveM = 1.2;
+    let buoyWaveM: number | null = null;
     const seaStations = buoyRes?.Records?.SeaSurfaceObs?.Location || [];
     for (const sid of ['46757B', 'C6AH2', '46694A']) {
       const st = seaStations.find((s: any) => s.Station?.StationID === sid);
@@ -356,159 +395,195 @@ Deno.serve(async (req) => {
           break;
         }
       }
-      if (buoyWaveM !== 1.2) break;
+      if (buoyWaveM !== null) break;
     }
 
-    const tideByStation: Record<string, any[]> = {};
+    const tideByStationDate: Record<string, Record<string, any[]>> = {};
     for (const tf of tideRes?.records?.TideForecasts || []) {
       const locName = tf.Location?.LocationName;
-      const dayTide = tf.Location?.TimePeriods?.Daily?.find((d: any) => d.Date === assessmentDate) || tf.Location?.TimePeriods?.Daily?.[0];
-      if (locName && dayTide?.Time) {
-        tideByStation[locName] = dayTide.Time.map((t: any) => ({
+      if (!locName) continue;
+      tideByStationDate[locName] = {};
+      for (const d of tf.Location?.TimePeriods?.Daily || []) {
+        if (!d.Date || !d.Time) continue;
+        tideByStationDate[locName][d.Date] = d.Time.map((t: any) => ({
           type: t.Tide === '滿潮' ? 'high' : 'low',
           time: (t.DateTime || '').slice(11, 16),
           height_m: Number(((parseFloat(t.TideHeights?.AboveTWVD) || 0) / 100).toFixed(2))
-        }));
+        })).sort((a: any, b: any) => a.time.localeCompare(b.time));
       }
     }
 
-    // 3. 逐海灘運算評估結果
-    const assessedRows = beaches.map((beach: any) => {
-      const tw = townshipForecasts[beach.cwa_mapping?.forecast_township] || { wx: '多雲', windSpeed: 7, windDir: '東北風', pop: 10 };
-      const wxCode = mapWeatherTextToCode(tw.wx);
-      const windDirDeg = parseWindDirDeg(tw.windDir);
-      const hasLightning = tw.wx.includes('雷');
-      const rainfallMm = tw.pop >= 70 ? 8.0 : tw.pop >= 40 ? 2.5 : 0.0;
-      const visibilityKm = wxCode === 'fog' ? 1.2 : wxCode === 'heavy_rain' ? 2.5 : wxCode === 'rain' ? 5.5 : 10.0;
+    // 3. 計算今日＋未來 6 日（共 7 天）× 8 段海灘完整評估
+    const forecastDays = dates.map((dStr, dayIdx) => {
+      const dayBeaches = beaches.map((beach: any) => {
+        const tw = weeklyForecast[beach.cwa_mapping?.forecast_township]?.[dStr] || {
+          wx: '多雲',
+          windSpeed: 6.5,
+          windDir: '東北風',
+          pop: 10
+        };
+        const wxCode = mapWeatherTextToCode(tw.wx);
+        const windDirDeg = parseWindDirDeg(tw.windDir);
+        const hasLightning = tw.wx.includes('雷');
+        const rainfallMm = tw.pop >= 70 ? 8.0 : tw.pop >= 40 ? 2.5 : 0.0;
+        const visibilityKm = wxCode === 'fog' ? 1.2 : wxCode === 'heavy_rain' ? 2.5 : wxCode === 'rain' ? 5.5 : 10.0;
+        const waveM = dayIdx === 0 && buoyWaveM !== null ? buoyWaveM : estimateWaveFromWind(tw.windSpeed);
 
-      const schedule = tideByStation[beach.cwa_mapping?.tide_station] || [];
-      const highs = schedule.filter((s) => s.type === 'high');
-      const lows = schedule.filter((s) => s.type === 'low');
-      const tideSummary = highs.length && lows.length
-        ? `滿潮 ${highs.map((h) => h.time).join(' / ')}・乾潮 ${lows.map((l) => l.time).join(' / ')}`
-        : '滿潮 10:00 / 22:20・乾潮 03:50 / 16:10';
-      const heights = schedule.map((s) => s.height_m);
-      const minH = heights.length ? Math.min(...heights) : -(Number(beach.tidal_range_m) / 2);
-      const maxH = heights.length ? Math.max(...heights) : Number(beach.tidal_range_m) / 2;
-      const firstHighH = highs[0]?.time ? parseInt(highs[0].time.slice(0, 2), 10) + parseInt(highs[0].time.slice(3, 5), 10) / 60 : 10.0;
+        const schedule = tideByStationDate[beach.cwa_mapping?.tide_station]?.[dStr] || [];
+        const highs = schedule.filter((s) => s.type === 'high');
+        const lows = schedule.filter((s) => s.type === 'low');
+        const tideSummary = highs.length && lows.length
+          ? `滿潮 ${highs.map((h) => h.time).join(' / ')}・乾潮 ${lows.map((l) => l.time).join(' / ')}`
+          : '滿潮 10:00 / 22:20・乾潮 03:50 / 16:10';
+        const heights = schedule.map((s) => s.height_m);
+        const minH = heights.length ? Math.min(...heights) : -(Number(beach.tidal_range_m) / 2);
+        const maxH = heights.length ? Math.max(...heights) : Number(beach.tidal_range_m) / 2;
+        const firstHighH = highs[0]?.time
+          ? parseInt(highs[0].time.slice(0, 2), 10) + parseInt(highs[0].time.slice(3, 5), 10) / 60
+          : 10.0;
 
-      const core = {
-        weather_code: wxCode,
-        weather_label: tw.wx,
-        visibility_km: visibilityKm,
-        rainfall_mm_hr: rainfallMm,
-        has_lightning: hasLightning,
-        avg_wind_speed_ms: Number(tw.windSpeed.toFixed(1)),
-        gust_wind_speed_ms: Number((tw.windSpeed * 1.35).toFixed(1)),
-        wind_dir_deg: windDirDeg,
-        wave_height_m: buoyWaveM
-      };
+        const core = {
+          weather_code: wxCode,
+          weather_label: tw.wx,
+          visibility_km: visibilityKm,
+          rainfall_mm_hr: rainfallMm,
+          has_lightning: hasLightning,
+          avg_wind_speed_ms: Number(tw.windSpeed.toFixed(1)),
+          gust_wind_speed_ms: Number((tw.windSpeed * 1.35).toFixed(1)),
+          wind_dir_deg: windDirDeg,
+          wave_height_m: waveM
+        };
 
-      const hourlySlots = buildHourlySlots(core, maxH - minH || Number(beach.tidal_range_m), firstHighH);
-      const morningSlot = hourlySlots.find((s) => s.start_hour === 6) || hourlySlots[2];
+        const hourlySlots = buildHourlySlots(core, maxH - minH || Number(beach.tidal_range_m), firstHighH);
+        const morningSlot = hourlySlots.find((s) => s.start_hour === 6) || hourlySlots[2];
 
-      const evaluatedSlots = hourlySlots.map((slot, idx) => {
-        const tideDeltaM =
-          idx + 1 < hourlySlots.length
-            ? Number((hourlySlots[idx + 1].tide_height_m - slot.tide_height_m).toFixed(2))
-            : idx > 0
-              ? Number((slot.tide_height_m - hourlySlots[idx - 1].tide_height_m).toFixed(2))
-              : 0;
-        const vr = vehicles.map((v: any) => evaluateVehicle(v, beach, { ...slot, tide_delta_m: tideDeltaM }));
-        const cr = rollupCategories(categories, vr);
-        const st = determineOverallStatus(cr, slot.has_lightning);
-        const blueV = vr.filter((x: any) => x.status === 'blue').length;
-        const yellowV = vr.filter((x: any) => x.status === 'yellow').length;
-        const cw = calcCrosswind(slot.avg_wind_speed_ms, slot.wind_dir_deg, beach.approach_heading_deg);
+        const evaluatedSlots = hourlySlots.map((slot, idx) => {
+          const tideDeltaM =
+            idx + 1 < hourlySlots.length
+              ? Number((hourlySlots[idx + 1].tide_height_m - slot.tide_height_m).toFixed(2))
+              : idx > 0
+                ? Number((slot.tide_height_m - hourlySlots[idx - 1].tide_height_m).toFixed(2))
+                : 0;
+          const vr = vehicles.map((v: any) => evaluateVehicle(v, beach, { ...slot, tide_delta_m: tideDeltaM }));
+          const cr = rollupCategories(categories, vr);
+          const st = determineOverallStatus(cr, slot.has_lightning);
+          const blueV = vr.filter((x: any) => x.status === 'blue').length;
+          const yellowV = vr.filter((x: any) => x.status === 'yellow').length;
+          const cw = calcCrosswind(slot.avg_wind_speed_ms, slot.wind_dir_deg, beach.approach_heading_deg);
+          return {
+            time_label: slot.time_label,
+            start_hour: slot.start_hour,
+            end_hour: slot.end_hour,
+            tide_height_m: slot.tide_height_m,
+            tide_delta_m: tideDeltaM,
+            wave_height_m: slot.wave_height_m,
+            avg_wind_speed_ms: slot.avg_wind_speed_ms,
+            crosswind_ms: cw,
+            overall_status: st,
+            blue_vehicles: blueV,
+            yellow_vehicles: yellowV,
+            score: Number((blueV * 100 + yellowV * 30 - slot.wave_height_m * 15 - cw * 3 + slot.tide_height_m * 8 - (slot.has_lightning ? 120 : 0)).toFixed(1))
+          };
+        });
+
+        const viable = evaluatedSlots.filter((s) => s.overall_status !== 'red');
+        let bestWindow = '全日不建議登陸';
+        if (viable.length > 0) {
+          const top = [...viable].sort((a, b) => b.score - a.score)[0];
+          const nextS = viable.find((s) => s.start_hour === top.end_hour && s.score >= top.score - 45);
+          const startH = top.start_hour;
+          const endH = nextS ? nextS.end_hour : top.end_hour;
+          const fmt = (h: number) => `${String(h).padStart(2, '0')}:00`;
+          bestWindow = `${fmt(startH)}–${fmt(endH)} ${top.overall_status === 'blue' ? '（有利）' : '（受限）'}`;
+        }
+
+        const maxDailyTideM = Math.max(morningSlot.tide_height_m, ...hourlySlots.map((s) => s.tide_height_m), ...heights);
+        const cwMs = calcCrosswind(core.avg_wind_speed_ms, core.wind_dir_deg, beach.approach_heading_deg);
+        const cwImpact = cwMs <= 5.5 ? 'none' : cwMs <= 9.5 ? 'moderate' : 'severe';
+        const vResults = vehicles.map((v: any) => evaluateVehicle(v, beach, { ...core, tide_height_m: maxDailyTideM }));
+        const catRollups = rollupCategories(categories, vResults);
+        const overallStatus = determineOverallStatus(catRollups, core.has_lightning);
+
+        const constraints: string[] = [];
+        if (core.has_lightning) constraints.push('雷擊威脅');
+        if (core.wave_height_m >= 2.0) constraints.push(`浪高${core.wave_height_m}m`);
+        else if (core.wave_height_m >= 1.3) constraints.push(`中浪${core.wave_height_m}m`);
+        if (cwImpact === 'severe') constraints.push(`強側風${cwMs}m/s`);
+        else if (cwImpact === 'moderate') constraints.push(`側風${cwMs}m/s`);
+        if (beach.substrate === 'shallow_reef') constraints.push('藻礁底質阻絕');
+        if (beach.substrate === 'mudflat') constraints.push('河口泥灘易陷車');
+
+        const cText = constraints.length ? `主要限制：${constraints.join('、')}。` : '海氣象條件整體平穩。';
+        const blueNames = catRollups.filter((c) => c.status === 'blue').map((c) => c.short_name);
+        const yellowNames = catRollups.filter((c) => c.status === 'yellow').map((c) => c.short_name);
+        const tacticalSummary =
+          overallStatus === 'blue'
+            ? `適合登陸。${blueNames.join('、')}均可作業；${cText}`
+            : overallStatus === 'yellow'
+              ? `勉強可行（限${[...blueNames, ...yellowNames].slice(0, 3).join('、') || '部分載具'}高潮時段）。${cText}`
+              : `不適合登陸。${cText}`;
+
         return {
-          time_label: slot.time_label,
-          start_hour: slot.start_hour,
-          end_hour: slot.end_hour,
-          tide_height_m: slot.tide_height_m,
-          tide_delta_m: tideDeltaM,
-          wave_height_m: slot.wave_height_m,
-          avg_wind_speed_ms: slot.avg_wind_speed_ms,
-          crosswind_ms: cw,
-          overall_status: st,
-          blue_vehicles: blueV,
-          yellow_vehicles: yellowV,
-          score: Number((blueV * 100 + yellowV * 30 - slot.wave_height_m * 15 - cw * 3 + slot.tide_height_m * 8 - (slot.has_lightning ? 120 : 0)).toFixed(1))
+          beach_id: beach.id,
+          order: beach.sort_order,
+          beach_name: beach.name,
+          short_name: beach.short_name,
+          county: beach.county,
+          township: beach.township,
+          substrate: beach.substrate,
+          substrate_label: beach.substrate_label,
+          center: { lat: beach.center_lat, lng: beach.center_lng },
+          weather_code: core.weather_code,
+          weather_label: core.weather_label,
+          visibility_km: core.visibility_km,
+          rainfall_mm_hr: core.rainfall_mm_hr,
+          has_lightning: core.has_lightning,
+          avg_wind_speed_ms: core.avg_wind_speed_ms,
+          gust_wind_speed_ms: core.gust_wind_speed_ms,
+          beaufort_scale: windToBeaufort(core.avg_wind_speed_ms),
+          wind_dir_deg: core.wind_dir_deg,
+          wind_dir_label: windDirToLabel(core.wind_dir_deg),
+          crosswind_ms: cwMs,
+          crosswind_impact: cwImpact,
+          wave_height_m: core.wave_height_m,
+          sea_state_label: waveToSeaStateLabel(core.wave_height_m),
+          tide_summary: tideSummary,
+          tide_level_range_m: `${minH >= 0 ? '+' : ''}${minH.toFixed(1)}m ~ +${maxH.toFixed(1)}m`,
+          current_tide_m: morningSlot.tide_height_m,
+          tide_schedule: schedule,
+          overall_status: overallStatus,
+          best_landing_window: bestWindow,
+          tactical_summary: tacticalSummary,
+          category_assessments: catRollups,
+          hourly_slots: evaluatedSlots
         };
       });
 
-      const viable = evaluatedSlots.filter((s) => s.overall_status !== 'red');
-      let bestWindow = '全日不建議登陸';
-      if (viable.length > 0) {
-        const top = [...viable].sort((a, b) => b.score - a.score)[0];
-        const nextS = viable.find((s) => s.start_hour === top.end_hour && s.score >= top.score - 45);
-        const startH = top.start_hour;
-        const endH = nextS ? nextS.end_hour : top.end_hour;
-        const fmt = (h: number) => `${String(h).padStart(2, '0')}:00`;
-        bestWindow = `${fmt(startH)}–${fmt(endH)} ${top.overall_status === 'blue' ? '（有利）' : '（受限）'}`;
-      }
-
-      const maxDailyTideM = Math.max(morningSlot.tide_height_m, ...hourlySlots.map((s) => s.tide_height_m), ...heights);
-      const cwMs = calcCrosswind(core.avg_wind_speed_ms, core.wind_dir_deg, beach.approach_heading_deg);
-      const cwImpact = cwMs <= 5.5 ? 'none' : cwMs <= 9.5 ? 'moderate' : 'severe';
-      const vResults = vehicles.map((v: any) => evaluateVehicle(v, beach, { ...core, tide_height_m: maxDailyTideM }));
-      const catRollups = rollupCategories(categories, vResults);
-      const overallStatus = determineOverallStatus(catRollups, core.has_lightning);
-
-      const constraints: string[] = [];
-      if (core.has_lightning) constraints.push('雷擊威脅');
-      if (core.wave_height_m >= 2.0) constraints.push(`浪高${core.wave_height_m}m`);
-      else if (core.wave_height_m >= 1.3) constraints.push(`中浪${core.wave_height_m}m`);
-      if (cwImpact === 'severe') constraints.push(`強側風${cwMs}m/s`);
-      else if (cwImpact === 'moderate') constraints.push(`側風${cwMs}m/s`);
-      if (beach.substrate === 'shallow_reef') constraints.push('藻礁底質阻絕');
-      if (beach.substrate === 'mudflat') constraints.push('河口泥灘易陷車');
-
-      const cText = constraints.length ? `主要限制：${constraints.join('、')}。` : '海氣象條件整體平穩。';
-      const blueNames = catRollups.filter((c) => c.status === 'blue').map((c) => c.short_name);
-      const yellowNames = catRollups.filter((c) => c.status === 'yellow').map((c) => c.short_name);
-      const tacticalSummary =
-        overallStatus === 'blue'
-          ? `適合登陸。${blueNames.join('、')}均可作業；${cText}`
-          : overallStatus === 'yellow'
-            ? `勉強可行（限${[...blueNames, ...yellowNames].slice(0, 3).join('、') || '部分載具'}高潮時段）。${cText}`
-            : `不適合登陸。${cText}`;
-
+      const dayCounts = {
+        blue: dayBeaches.filter((r: any) => r.overall_status === 'blue').length,
+        yellow: dayBeaches.filter((r: any) => r.overall_status === 'yellow').length,
+        red: dayBeaches.filter((r: any) => r.overall_status === 'red').length
+      };
+      const wd = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', weekday: 'short' }).format(
+        new Date(`${dStr}T12:00:00+08:00`)
+      );
       return {
-        beach_id: beach.id,
-        weather_code: core.weather_code,
-        weather_label: core.weather_label,
-        visibility_km: core.visibility_km,
-        rainfall_mm_hr: core.rainfall_mm_hr,
-        has_lightning: core.has_lightning,
-        avg_wind_speed_ms: core.avg_wind_speed_ms,
-        gust_wind_speed_ms: core.gust_wind_speed_ms,
-        wind_dir_deg: core.wind_dir_deg,
-        wind_dir_label: windDirToLabel(core.wind_dir_deg),
-        crosswind_ms: cwMs,
-        crosswind_impact: cwImpact,
-        wave_height_m: core.wave_height_m,
-        sea_state_label: waveToSeaStateLabel(core.wave_height_m),
-        tide_summary: tideSummary,
-        tide_level_range_m: `${minH >= 0 ? '+' : ''}${minH.toFixed(1)}m ~ +${maxH.toFixed(1)}m`,
-        current_tide_m: morningSlot.tide_height_m,
-        tide_schedule: schedule,
-        overall_status: overallStatus,
-        best_landing_window: bestWindow,
-        tactical_summary: tacticalSummary,
-        category_assessments: catRollups,
-        hourly_slots: evaluatedSlots
+        date: dStr,
+        day_offset: dayIdx,
+        weekday: wd,
+        label: dayIdx === 0 ? `今日 (${dStr.slice(5)} ${wd})` : `${dStr.slice(5)} (${wd})`,
+        summary_counts: dayCounts,
+        overall_summary: `${dStr}（${wd}）共 ${dayBeaches.length} 段海岸：適合 ${dayCounts.blue} 段、勉強 ${dayCounts.yellow} 段、不宜 ${dayCounts.red} 段。`,
+        beaches: dayBeaches
       };
     });
 
-    const counts = {
-      blue: assessedRows.filter((r: any) => r.overall_status === 'blue').length,
-      yellow: assessedRows.filter((r: any) => r.overall_status === 'yellow').length,
-      red: assessedRows.filter((r: any) => r.overall_status === 'red').length
-    };
+    const assessedRows = forecastDays[0].beaches;
+    const counts = forecastDays[0].summary_counts;
     const overallSummary = `竹圍至新豐紅毛港共 ${assessedRows.length} 段海岸：適合登陸 ${counts.blue} 段、勉強可以 ${counts.yellow} 段、不適合登陸 ${counts.red} 段。`;
     const generatedAt = new Date().toISOString();
 
-    // 4. 寫入 Supabase daily_runs & daily_beach_assessments
+    // 4. 寫入 Supabase daily_runs（含 7 日 forecast_days）& daily_beach_assessments
     const [runRow] = await sbFetch(supabaseUrl, serviceKey, 'daily_runs?on_conflict=assessment_date', {
       method: 'POST',
       headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
@@ -519,7 +594,11 @@ Deno.serve(async (req) => {
           data_source: 'cwa_opendata',
           status: 'success',
           overall_summary: overallSummary,
-          raw_meta: { note: '由前台 06:00 偵測觸發即時連線中央氣象署更新', counts }
+          raw_meta: {
+            note: '由前台 06:00 偵測觸發即時連線中央氣象署更新（含未來 7 日預報）',
+            counts,
+            forecast_days: forecastDays
+          }
         }
       ])
     });
@@ -529,9 +608,31 @@ Deno.serve(async (req) => {
       headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
       body: JSON.stringify(
         assessedRows.map((row: any) => ({
-          ...row,
           run_id: runRow.id,
-          assessment_date: assessmentDate
+          assessment_date: assessmentDate,
+          beach_id: row.beach_id,
+          weather_code: row.weather_code,
+          weather_label: row.weather_label,
+          visibility_km: row.visibility_km,
+          rainfall_mm_hr: row.rainfall_mm_hr,
+          has_lightning: row.has_lightning,
+          avg_wind_speed_ms: row.avg_wind_speed_ms,
+          gust_wind_speed_ms: row.gust_wind_speed_ms,
+          wind_dir_deg: row.wind_dir_deg,
+          wind_dir_label: row.wind_dir_label,
+          crosswind_ms: row.crosswind_ms,
+          crosswind_impact: row.crosswind_impact,
+          wave_height_m: row.wave_height_m,
+          sea_state_label: row.sea_state_label,
+          tide_summary: row.tide_summary,
+          tide_level_range_m: row.tide_level_range_m,
+          current_tide_m: row.current_tide_m,
+          tide_schedule: row.tide_schedule,
+          overall_status: row.overall_status,
+          best_landing_window: row.best_landing_window,
+          tactical_summary: row.tactical_summary,
+          category_assessments: row.category_assessments,
+          hourly_slots: row.hourly_slots
         }))
       )
     });

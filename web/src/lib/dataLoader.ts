@@ -94,9 +94,42 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
               red: mergedBeaches.filter((b: any) => b.overall_status === 'red').length
             };
 
-            const forecastDays = Array.isArray(latestRun.raw_meta?.forecast_days)
+            let forecastDays = Array.isArray(latestRun.raw_meta?.forecast_days)
               ? latestRun.raw_meta.forecast_days
               : undefined;
+
+            // 容錯保底：若 Supabase 最新一筆暫無 7 日預報（例如舊版 Edge Function 寫入），自動由靜態快照補齊未來日期
+            if (!forecastDays || forecastDays.length < 2) {
+              try {
+                const fallbackRes = await fetch(staticUrl, { cache: 'no-cache' });
+                if (fallbackRes.ok) {
+                  const fallbackData = await fallbackRes.json();
+                  if (Array.isArray(fallbackData.forecast_days) && fallbackData.forecast_days.length > 1) {
+                    const futureFromStatic = fallbackData.forecast_days.filter(
+                      (d: any) => d.date > latestRun.assessment_date
+                    );
+                    const wd = new Intl.DateTimeFormat('zh-TW', {
+                      timeZone: 'Asia/Taipei',
+                      weekday: 'short'
+                    }).format(new Date(`${latestRun.assessment_date}T12:00:00+08:00`));
+                    forecastDays = [
+                      {
+                        date: latestRun.assessment_date,
+                        day_offset: 0,
+                        weekday: wd,
+                        label: `今日 (${latestRun.assessment_date.slice(5)} ${wd})`,
+                        summary_counts: counts,
+                        overall_summary: latestRun.overall_summary,
+                        beaches: mergedBeaches
+                      },
+                      ...futureFromStatic
+                    ].slice(0, 7);
+                  }
+                }
+              } catch {
+                // 略過補齊錯誤
+              }
+            }
 
             return {
               assessment_date: latestRun.assessment_date,
