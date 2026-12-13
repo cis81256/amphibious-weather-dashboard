@@ -172,6 +172,11 @@ export function evaluateVehicle(vehicle, beach, weather, rules) {
   }
 
   const status = worstStatus(...factorStatuses);
+  const defaultOkReason =
+    vehicle.category_id === 'lpd_lhd'
+      ? '外海泛水／起降可行（母艦不直接搶灘）'
+      : '各項天候與水深條件符合標準';
+
   return {
     vehicle_id: vehicle.id,
     name: vehicle.name,
@@ -181,16 +186,34 @@ export function evaluateVehicle(vehicle, beach, weather, rules) {
     draft_display: vehicle.draft_display,
     min_beaching_depth_m: vehicle.min_beaching_depth_m,
     status,
-    reasons: reasons.length > 0 ? reasons : ['各項天候與水深條件符合標準']
+    reasons: reasons.length > 0 ? reasons : [defaultOkReason]
   };
 }
 
 /**
- * 依類別彙整載具評估結果（供表格收合/展開顯示）
+ * 依類別彙整載具評估結果（含大型兩棲艦之平面突擊子載具連動規則）
  */
 export function rollupCategories(categories, vehicleResults) {
+  const surfaceBlocked =
+    vehicleResults.filter((v) => v.category_id === 'lcac' || v.category_id === 'aav').length > 0 &&
+    vehicleResults
+      .filter((v) => v.category_id === 'lcac' || v.category_id === 'aav')
+      .every((v) => v.status === 'red');
+
   return categories.map((cat) => {
-    const items = vehicleResults.filter((v) => v.category_id === cat.id);
+    const items = vehicleResults
+      .filter((v) => v.category_id === cat.id)
+      .map((item) => {
+        // 子載具連動規則：若氣墊艇與兩棲裝甲在該段全數受阻，外海母艦最高只判勉強（僅限垂直機降）
+        if (cat.id === 'lpd_lhd' && surfaceBlocked && item.status === 'blue') {
+          return {
+            ...item,
+            status: 'yellow',
+            reasons: ['平面突擊子載具（氣墊艇／兩棲裝甲）全數受阻，僅限外海垂直機降（母艦不直接搶灘）']
+          };
+        }
+        return item;
+      });
     const blueCount = items.filter((i) => i.status === 'blue').length;
     const yellowCount = items.filter((i) => i.status === 'yellow').length;
     const redCount = items.filter((i) => i.status === 'red').length;

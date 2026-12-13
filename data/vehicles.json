@@ -47,11 +47,11 @@
     },
     {
       "id": "lpd_lhd",
-      "name": "大型兩棲艦艇（LPD / LHD）",
+      "name": "大型兩棲艦（外海泛水／起降・不直接搶灘）",
       "name_en": "LPD / LHD",
       "short_name": "大型兩棲艦",
       "icon": "lpd_lhd",
-      "description": "於外海執行塢艙泛水釋放載具及直升機／無人機垂直突擊，受外海浪高、陣風、能見度與雷擊影響。"
+      "description": "於外海錨泊執行塢艙泛水釋放氣墊艇／兩棲戰車及艦載機垂直突擊（不直接進灘搶灘）；浪高逾1.25m（4級海象）即進入警戒，且若平面突擊子載具全數受阻將連動降級。"
     },
     {
       "id": "logistics_barge",
@@ -292,7 +292,7 @@
       "alias": "玉昭級 (LPD)",
       "icon": "type-071",
       "draft_m": 7.0,
-      "draft_display": "7.0m (外海泛水)",
+      "draft_display": "7.0m (外海泛水・不直接搶灘)",
       "min_beaching_depth_m": 0.0,
       "max_speed_knots": 25,
       "capacity": "4艘726型氣墊艇＋約20輛兩棲戰車＋4架直升機",
@@ -300,14 +300,14 @@
       "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
       "blocked_substrates": [],
       "thresholds": {
-        "wind_speed_ms": { "blue_max": 13.8, "yellow_max": 17.2 },
-        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
-        "crosswind_ms": { "blue_max": 12.0, "yellow_max": 16.0 },
+        "wind_speed_ms": { "blue_max": 10.8, "yellow_max": 15.5 },
+        "wave_height_m": { "blue_max": 1.25, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 9.5, "yellow_max": 14.0 },
         "visibility_km": { "blue_min": 3.0, "yellow_min": 1.5 },
         "rainfall_mm_hr": { "blue_max": 15.0, "yellow_max": 35.0 },
         "lightning_effect": "yellow"
       },
-      "notes": "於外海執行塢艙泛水作業，浪高超過2.5m（海象4級以上）將嚴重影響艉門泛水與氣墊艇收放安全。"
+      "notes": "於外海執行塢艙泛水作業（不直接搶灘）；浪高逾1.25m（4級海象）艉門收放氣墊艇即進入警戒，逾2.2m作業風險極高。"
     },
     {
       "id": "type-075",
@@ -316,7 +316,7 @@
       "alias": "玉申級 (LHD)",
       "icon": "type-075",
       "draft_m": 8.1,
-      "draft_display": "8.1m (外海泛水/起降)",
+      "draft_display": "8.1m (外海泛水/起降・不直接搶灘)",
       "min_beaching_depth_m": 0.0,
       "max_speed_knots": 23,
       "capacity": "約30架各型直升機＋2艘726型氣墊艇",
@@ -324,14 +324,14 @@
       "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
       "blocked_substrates": [],
       "thresholds": {
-        "wind_speed_ms": { "blue_max": 12.5, "yellow_max": 16.5 },
-        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
-        "crosswind_ms": { "blue_max": 10.0, "yellow_max": 14.0 },
+        "wind_speed_ms": { "blue_max": 10.5, "yellow_max": 14.5 },
+        "wave_height_m": { "blue_max": 1.25, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 9.0, "yellow_max": 13.0 },
         "visibility_km": { "blue_min": 4.0, "yellow_min": 2.0 },
         "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 25.0 },
         "lightning_effect": "red"
       },
-      "notes": "兼顧塢艙泛水與大規模艦載直升機垂直登陸；遇雷擊、低能見度或強陣風將直接中斷飛行甲板作業。"
+      "notes": "於外海執行塢艙泛水與艦載直升機垂直登陸（不直接搶灘）；浪高逾1.25m即進入警戒，遇雷擊、低能見度或強陣風將直接中斷飛行甲板作業。"
     },
     {
       "id": "type-076",
@@ -340,7 +340,7 @@
       "alias": "玉蘭級／四川艦 (LHA)",
       "icon": "type-076",
       "draft_m": 9.0,
-      "draft_display": "~9.0m (外海航空/泛水)",
+      "draft_display": "~9.0m (外海航空/泛水・不直接搶灘)",
       "min_beaching_depth_m": 0.0,
       "max_speed_knots": 23,
       "capacity": "電磁彈射無人機／艦載直升機＋塢艙氣墊艇",
@@ -348,14 +348,14 @@
       "allowed_substrates": ["sand", "mudflat", "gravel", "shallow_reef", "port_ramp", "tetrapod_wall"],
       "blocked_substrates": [],
       "thresholds": {
-        "wind_speed_ms": { "blue_max": 12.5, "yellow_max": 16.5 },
-        "wave_height_m": { "blue_max": 2.0, "yellow_max": 2.8 },
-        "crosswind_ms": { "blue_max": 10.0, "yellow_max": 14.0 },
+        "wind_speed_ms": { "blue_max": 10.5, "yellow_max": 14.5 },
+        "wave_height_m": { "blue_max": 1.25, "yellow_max": 2.2 },
+        "crosswind_ms": { "blue_max": 9.0, "yellow_max": 13.0 },
         "visibility_km": { "blue_min": 4.0, "yellow_min": 2.0 },
         "rainfall_mm_hr": { "blue_max": 10.0, "yellow_max": 25.0 },
         "lightning_effect": "red"
       },
-      "notes": "配備電磁彈射器與寬大飛行甲板，可同時投送大型無人機、直升機與塢艙登陸艇；對甲板風、雷擊與低能見度極為敏感。"
+      "notes": "配備電磁彈射器與寬大飛行甲板，於外海投送大型無人機、直升機與塢艙登陸艇（不直接搶灘）；浪高逾1.25m即進入警戒，對甲板風、雷擊與低能見度極為敏感。"
     },
     {
       "id": "shuiqiao-roro",

@@ -236,6 +236,11 @@ function evaluateVehicle(vehicle: any, beach: any, weather: any) {
     reasons.push(`低潮泥灘裸露(潮位${weather.tide_height_m}m，陷車風險高)`);
   }
 
+  const defaultOk =
+    vehicle.category_id === 'lpd_lhd'
+      ? '外海泛水／起降可行（母艦不直接搶灘）'
+      : '各項天候與水深條件符合標準';
+
   return {
     vehicle_id: vehicle.id,
     category_id: vehicle.category_id,
@@ -246,13 +251,27 @@ function evaluateVehicle(vehicle: any, beach: any, weather: any) {
     draft_display: vehicle.draft_display,
     min_beaching_depth_m: Number(vehicle.min_beaching_depth_m),
     status: worstStatus(...factors),
-    reasons: reasons.length ? reasons : ['各項天候與水深條件符合標準']
+    reasons: reasons.length ? reasons : [defaultOk]
   };
 }
 
 function rollupCategories(categories: any[], vResults: any[]) {
+  const surface = vResults.filter((v) => v.category_id === 'lcac' || v.category_id === 'aav');
+  const surfaceBlocked = surface.length > 0 && surface.every((v) => v.status === 'red');
+
   return categories.map((cat) => {
-    const items = vResults.filter((v) => v.category_id === cat.id);
+    const items = vResults
+      .filter((v) => v.category_id === cat.id)
+      .map((item) => {
+        if (cat.id === 'lpd_lhd' && surfaceBlocked && item.status === 'blue') {
+          return {
+            ...item,
+            status: 'yellow',
+            reasons: ['平面突擊子載具（氣墊艇／兩棲裝甲）全數受阻，僅限外海垂直機降（母艦不直接搶灘）']
+          };
+        }
+        return item;
+      });
     const blue = items.filter((i) => i.status === 'blue').length;
     const yellow = items.filter((i) => i.status === 'yellow').length;
     const red = items.filter((i) => i.status === 'red').length;
