@@ -20,24 +20,29 @@ const ENV_COLS: Array<{ level: EnvAxisLevel; label: string; sub: string }> = [
 ];
 
 function getCellTone(row: IWAxisLevel, col: EnvAxisLevel): string {
+  // 軍用紅藍威脅配色：有利開窗（右欄）偏紅警示；不宜登陸（左欄）偏藍防衛有利
   if (row === 'high') {
     return col === 'favorable'
-      ? 'bg-red-500/25 border-red-400/70 text-red-100'
-      : 'bg-red-500/15 border-red-500/40 text-red-200';
+      ? 'bg-red-600/35 border-red-400/80 text-red-100'
+      : 'bg-red-500/20 border-red-400/50 text-red-200';
   }
   if (row === 'elevated') {
     return col === 'favorable'
-      ? 'bg-orange-500/25 border-orange-400/60 text-orange-100'
-      : 'bg-amber-500/15 border-amber-500/40 text-amber-200';
+      ? 'bg-red-500/25 border-red-400/60 text-red-100'
+      : 'bg-yellow-500/18 border-yellow-400/45 text-yellow-100';
   }
   if (row === 'watch') {
     return col === 'favorable'
-      ? 'bg-amber-500/20 border-amber-400/50 text-amber-100'
-      : 'bg-slate-800/80 border-slate-700 text-slate-300';
+      ? 'bg-red-500/20 border-red-400/50 text-red-100'
+      : col === 'marginal'
+        ? 'bg-yellow-500/15 border-yellow-400/40 text-yellow-100'
+        : 'bg-blue-500/18 border-blue-400/45 text-blue-100';
   }
   return col === 'favorable'
-    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
-    : 'bg-slate-900/70 border-slate-800 text-slate-400';
+    ? 'bg-red-500/15 border-red-400/40 text-red-200'
+    : col === 'marginal'
+      ? 'bg-yellow-500/12 border-yellow-400/35 text-yellow-200'
+      : 'bg-blue-500/15 border-blue-400/40 text-blue-200';
 }
 
 export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) => {

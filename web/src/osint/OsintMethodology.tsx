@@ -28,8 +28,8 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
               <thead>
                 <tr className="border-b border-slate-700 text-slate-400">
                   <th className="py-1.5 pr-2">任務類型</th>
-                  <th className="py-1.5 px-2">硬門檻否決（紅燈 ≤ 25）</th>
-                  <th className="py-1.5 pl-2">警戒封頂（黃燈 ≤ 58）</th>
+                  <th className="py-1.5 px-2 text-blue-300">硬門檻否決（藍燈 ≤ 25・不宜登陸）</th>
+                  <th className="py-1.5 pl-2 text-yellow-300">警戒封頂（黃燈 ≤ 58・勉可登陸；無受限則紅燈適宜）</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-300">

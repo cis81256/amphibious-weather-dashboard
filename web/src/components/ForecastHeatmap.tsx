@@ -13,16 +13,16 @@ interface ForecastHeatmapProps {
 
 const CELL_STYLE: Record<StatusLevel, { label: string; cls: string }> = {
   blue: {
-    label: '適合',
-    cls: 'bg-emerald-500/22 hover:bg-emerald-500/38 border-emerald-400/55 text-emerald-100'
+    label: '適宜',
+    cls: 'bg-red-500/22 hover:bg-red-500/38 border-red-400/55 text-red-100'
   },
   yellow: {
-    label: '勉強',
+    label: '勉可',
     cls: 'bg-yellow-500/20 hover:bg-yellow-500/35 border-yellow-400/55 text-yellow-100'
   },
   red: {
     label: '不宜',
-    cls: 'bg-red-500/20 hover:bg-red-500/35 border-red-400/55 text-red-100'
+    cls: 'bg-blue-500/20 hover:bg-blue-500/35 border-blue-400/55 text-blue-100'
   }
 };
 
@@ -58,13 +58,13 @@ export const ForecastHeatmap: React.FC<ForecastHeatmapProps> = ({
         </div>
         <div className="flex items-center gap-2.5 text-xs text-slate-200 shrink-0">
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400" /> 適合
+            <span className="w-2.5 h-2.5 rounded-sm bg-red-500" /> 適宜
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-yellow-400" /> 勉強
+            <span className="w-2.5 h-2.5 rounded-sm bg-yellow-400" /> 勉可
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-red-400" /> 不宜
+            <span className="w-2.5 h-2.5 rounded-sm bg-blue-500" /> 不宜
           </span>
         </div>
       </div>

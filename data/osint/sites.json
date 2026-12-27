@@ -12,8 +12,8 @@
     "marine_lon": 121.23,
     "icao": "RCTP",
     "cwa_town": "蘆竹區",
-    "linked_beach_id": "zhuwei-shalun",
-    "linked_beach_label": "竹圍漁港／沙崙海灘（桃竹 3D 精算）",
+    "linked_beach_id": "haihu-linkou",
+    "linked_beach_label": "海湖海灘／林口下福海岸（21 段 3D 精算）",
     "terrain_score": 68,
     "terrain_note": "桃園蘆竹沿海沙岸，緊鄰竹圍漁港、桃園機場與林口台地；退潮灘面拉長且東北季風期湧浪明顯。",
     "gates": {
@@ -38,8 +38,8 @@
     "marine_lon": 121.38,
     "icao": "RCTP",
     "cwa_town": "八里區",
-    "linked_beach_id": null,
-    "linked_beach_label": null,
+    "linked_beach_id": "bali-taipei-port",
+    "linked_beach_label": "臺北港／八里淡水河口（21 段 3D 精算）",
     "terrain_score": 62,
     "terrain_note": "緊鄰淡水河口與臺北港，已補齊與北部同口徑氣象海象資料；河口流向複雜且冬季風浪偏大。",
     "gates": {
@@ -90,8 +90,8 @@
     "marine_lon": null,
     "icao": "RCTP",
     "cwa_town": "林口區",
-    "linked_beach_id": null,
-    "linked_beach_label": null,
+    "linked_beach_id": "haihu-linkou",
+    "linked_beach_label": "海湖海灘／林口下福海岸（21 段 3D 精算）",
     "terrain_score": 66,
     "terrain_note": "海拔約 250 公尺台地，冬季東北季風與鋒面過境時極易出現低雲與輻射／平流霧，夜間降落風險高。",
     "gates": {

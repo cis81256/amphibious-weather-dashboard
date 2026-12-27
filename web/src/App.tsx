@@ -1,7 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Globe2, Radar } from 'lucide-react';
+import {
+  AlertTriangle,
+  CalendarClock,
+  Globe2,
+  MapPin,
+  Monitor,
+  Radar,
+  Smartphone
+} from 'lucide-react';
 import type {
   BeachAssessment,
+  CoastZoneFilter,
   DailySnapshot,
   ForecastDay,
   TimeRangeMode,
@@ -23,6 +32,24 @@ import { OsintDashboardView } from './osint/OsintDashboardView';
 
 type PrimaryPerspective = 'osint' | 'amphibious';
 
+const COAST_ZONES: Array<{ id: CoastZoneFilter; label: string }> = [
+  { id: 'all', label: '全區 (21)' },
+  { id: 'hsinchu', label: '新竹鹽港溪 (3)' },
+  { id: 'taoyuan', label: '桃園海岸 (7)' },
+  { id: 'north_coast', label: '林口／北海岸 (5)' },
+  { id: 'keelung_ne', label: '基隆／東北角 (2)' },
+  { id: 'yilan', label: '宜蘭／東澳南溪 (4)' }
+];
+
+function inferBeachZone(beach: BeachAssessment): Exclude<CoastZoneFilter, 'all'> {
+  if (beach.zone) return beach.zone;
+  if (beach.county.includes('新竹')) return 'hsinchu';
+  if (beach.county.includes('宜蘭')) return 'yilan';
+  if (beach.county.includes('基隆') || beach.beach_id.includes('gongliao')) return 'keelung_ne';
+  if (beach.county.includes('新北') || beach.beach_id.includes('haihu')) return 'north_coast';
+  return 'taoyuan';
+}
+
 function readInitialPerspective(): PrimaryPerspective {
   if (typeof window !== 'undefined' && window.location.hash === '#amphibious') {
     return 'amphibious';
@@ -32,6 +59,10 @@ function readInitialPerspective(): PrimaryPerspective {
 
 export default function App() {
   const [perspective, setPerspective] = useState<PrimaryPerspective>(readInitialPerspective);
+  const [zoneFilter, setZoneFilter] = useState<CoastZoneFilter>('all');
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [snapshot, setSnapshot] = useState<DailySnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [autoRefreshMsg, setAutoRefreshMsg] = useState<string | null>(null);
@@ -94,6 +125,15 @@ export default function App() {
     };
   }, []);
 
+  // 監聽瀏覽器視窗寬度，自動切換手機版／電腦版狀態
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   // 24 小時時間軸自動播放
   useEffect(() => {
     if (!isPlaying) return;
@@ -129,8 +169,8 @@ export default function App() {
 
   const activeDay = forecastDays[selectedDayIndex] || forecastDays[0];
 
-  // 即時套用「載具濾鏡 + 24h 時間滑桿 + What-If 推演」
-  const interactiveBeaches = useMemo(() => {
+  // 即時套用「載具濾鏡 + 24h 時間滑桿 + What-If 推演 + 5 大海岸分區」
+  const allInteractiveBeaches = useMemo(() => {
     if (!activeDay || !snapshot) return [];
     return computeInteractiveBeaches(
       activeDay.beaches,
@@ -141,6 +181,19 @@ export default function App() {
       snapshot.beaches_meta
     );
   }, [activeDay, snapshot, vehicleFilter, activeSlotIndex, whatIf]);
+
+  const interactiveBeaches = useMemo(() => {
+    if (zoneFilter === 'all') return allInteractiveBeaches;
+    return allInteractiveBeaches.filter((b) => inferBeachZone(b) === zoneFilter);
+  }, [allInteractiveBeaches, zoneFilter]);
+
+  const filteredForecastDays = useMemo(() => {
+    if (zoneFilter === 'all') return visibleForecastDays;
+    return visibleForecastDays.map((day) => ({
+      ...day,
+      beaches: day.beaches.filter((b) => inferBeachZone(b) === zoneFilter)
+    }));
+  }, [visibleForecastDays, zoneFilter]);
 
   const activeCounts = useMemo(
     () => ({
@@ -224,6 +277,7 @@ export default function App() {
 
   const handleJumpToBeach3D = useCallback((beachId: string) => {
     setPerspective('amphibious');
+    setZoneFilter('all');
     setViewMode('interactive');
     setTimeRange('today');
     setSelectedDayIndex(0);
@@ -261,7 +315,7 @@ export default function App() {
     if (!dashboardRef.current || !snapshot || !activeDay) return;
     setIsExporting(true);
     try {
-      const filename = `登陸天候評估_${activeDay.date}_竹圍至紅毛港.png`;
+      const filename = `登陸天候評估_${activeDay.date}_鹽港溪至東澳南溪.png`;
       await exportDashboardToPng(dashboardRef.current, filename, () =>
         mapHandleRef.current?.captureCanvas() ?? null
       );
@@ -277,23 +331,33 @@ export default function App() {
       className="sticky top-0 z-40 border-b border-sky-500/30 bg-[#050a14]/95 backdrop-blur-md no-print"
       data-export-ignore="true"
     >
-      <div className="max-w-[1680px] mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 font-black tracking-wider text-sky-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            TAIWAN OSINT × AMPHIBIOUS WAR ROOM
+      <div className="max-w-[1680px] mx-auto px-3 sm:px-4 py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <div className="flex items-center justify-between sm:justify-start gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-black tracking-wider text-sky-300 truncate">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+            <span className="sm:hidden">北臺 OSINT × 21 段兩棲戰情</span>
+            <span className="hidden sm:inline">TAIWAN OSINT × 北臺 21 段兩棲戰情（鹽港溪—東澳南溪）</span>
           </span>
-          <span className="hidden md:inline text-slate-500">|</span>
-          <span className="hidden md:inline text-slate-400">
-            公開資料分析・每日 06:00 自動同步
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0">
+            {isMobileViewport ? (
+              <>
+                <Smartphone className="w-3 h-3 text-sky-400" />
+                手機版
+              </>
+            ) : (
+              <>
+                <Monitor className="w-3 h-3 text-sky-400" />
+                電腦版
+              </>
+            )}
           </span>
         </div>
 
-        <div className="inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/90">
+        <div className="grid grid-cols-2 sm:inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/90 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => handleChangePerspective('osint')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
               perspective === 'osint'
                 ? 'bg-sky-500 text-slate-950 shadow-sm'
                 : 'text-slate-300 hover:text-white'
@@ -305,25 +369,83 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleChangePerspective('amphibious')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
               perspective === 'amphibious'
                 ? 'bg-sky-500 text-slate-950 shadow-sm'
                 : 'text-slate-300 hover:text-white'
             }`}
           >
             <Radar className="w-3.5 h-3.5" />
-            桃竹 3D 兩棲精算
+            北臺 21 段兩棲精算
           </button>
         </div>
       </div>
     </div>
   );
 
+  // 手機版專屬底部單手快速導覽列（< 768px 自動顯示）
+  const mobileBottomDock = (
+    <nav
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/90 bg-[#050a14]/96 backdrop-blur-md px-2 py-1.5 no-print"
+      data-export-ignore="true"
+      aria-label="手機快速導覽"
+    >
+      <div className="grid grid-cols-4 gap-1 text-[11px] font-bold">
+        <button
+          type="button"
+          onClick={() => {
+            handleChangePerspective('osint');
+            setTimeout(() => document.getElementById('osint-matrix')?.scrollIntoView({ behavior: 'smooth' }), 60);
+          }}
+          className={`flex flex-col items-center justify-center py-1 rounded-lg transition cursor-pointer ${
+            perspective === 'osint' ? 'text-sky-300 bg-sky-500/15' : 'text-slate-400'
+          }`}
+        >
+          <Globe2 className="w-4 h-4 mb-0.5" />
+          風險矩陣
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            handleChangePerspective('osint');
+            setTimeout(() => document.getElementById('osint-heatmap')?.scrollIntoView({ behavior: 'smooth' }), 60);
+          }}
+          className="flex flex-col items-center justify-center py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer"
+        >
+          <CalendarClock className="w-4 h-4 mb-0.5 text-sky-400" />
+          48h 開窗
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            handleChangePerspective('osint');
+            setTimeout(() => document.getElementById('osint-map')?.scrollIntoView({ behavior: 'smooth' }), 60);
+          }}
+          className="flex flex-col items-center justify-center py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer"
+        >
+          <MapPin className="w-4 h-4 mb-0.5 text-sky-400" />
+          戰略地圖
+        </button>
+        <button
+          type="button"
+          onClick={() => handleChangePerspective('amphibious')}
+          className={`flex flex-col items-center justify-center py-1 rounded-lg transition cursor-pointer ${
+            perspective === 'amphibious' ? 'text-sky-300 bg-sky-500/15' : 'text-slate-400'
+          }`}
+        >
+          <Radar className="w-4 h-4 mb-0.5" />
+          21 段精算
+        </button>
+      </div>
+    </nav>
+  );
+
   if (perspective === 'osint') {
     return (
-      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14]">
+      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] pb-16 md:pb-0">
         {topCommandBar}
         <OsintDashboardView onJumpToBeach3D={handleJumpToBeach3D} />
+        {mobileBottomDock}
       </div>
     );
   }
@@ -357,7 +479,7 @@ export default function App() {
   const isSplitInteractive = viewMode === 'interactive' && selectedBeach !== null;
 
   return (
-    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip pb-16 md:pb-0">
       {topCommandBar}
       <div ref={dashboardRef} className="flex-1 bg-[#060b14] w-full max-w-full overflow-x-clip">
         <HeaderBar
@@ -378,12 +500,40 @@ export default function App() {
         <main className="max-w-[1680px] mx-auto px-3 sm:px-4 py-2.5 space-y-2.5">
           {autoRefreshMsg && (
             <div
-              className="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-200"
+              className="rounded-xl border border-sky-500/40 bg-sky-950/50 px-4 py-2 text-xs sm:text-sm font-medium text-sky-200"
               data-export-ignore="true"
             >
               {autoRefreshMsg}
             </div>
           )}
+
+          {/* 5 大海岸分區快選列（新竹鹽港溪 → 桃園 → 林口北海岸 → 基隆東北角 → 宜蘭東澳南溪） */}
+          <div
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap no-print"
+            data-export-ignore="true"
+          >
+            <span className="text-xs font-bold text-slate-400 shrink-0 mr-1">海岸分區</span>
+            {COAST_ZONES.map((z) => {
+              const active = zoneFilter === z.id;
+              return (
+                <button
+                  key={z.id}
+                  type="button"
+                  onClick={() => {
+                    setZoneFilter(z.id);
+                    setSelectedBeachId(null);
+                  }}
+                  className={`shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                    active
+                      ? 'bg-sky-500 text-slate-950 border-sky-400'
+                      : 'bg-[#0d1729] text-slate-200 border-slate-700 hover:border-sky-500/60'
+                  }`}
+                >
+                  {z.label}
+                </button>
+              );
+            })}
+          </div>
 
           {/* 互動控制列：載具濾鏡 + 24小時時間軸（含滿/乾潮點）+ What-If 氣象推演 */}
           <InteractiveControlsBar
@@ -412,7 +562,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
               <div className="lg:col-span-5">
                 <ForecastHeatmap
-                  days={visibleForecastDays}
+                  days={filteredForecastDays}
                   selectedDayIndex={selectedDayIndex}
                   selectedBeachId={selectedBeachId}
                   compact
@@ -486,7 +636,7 @@ export default function App() {
             <div className="space-y-4">
               {timeRange === '7d' && (
                 <ForecastHeatmap
-                  days={visibleForecastDays}
+                  days={filteredForecastDays}
                   selectedDayIndex={selectedDayIndex}
                   selectedBeachId={selectedBeachId}
                   onSelectDay={(idx) => setSelectedDayIndex(idx)}
@@ -514,12 +664,13 @@ export default function App() {
           )}
 
           <footer className="pt-2 pb-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-            <div>資料來源：中央氣象署開放資料平台（今日實測＋未來 7 日預報與潮汐）</div>
+            <div>資料來源：中央氣象署開放資料平台（6 縣市 21 段海岸・今日實測＋未來 7 日預報與潮汐）</div>
             <div className="font-mono-num">更新：{snapshot.generated_display}</div>
           </footer>
         </main>
       </div>
 
+      {mobileBottomDock}
       <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </div>
   );

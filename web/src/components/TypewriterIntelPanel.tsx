@@ -30,22 +30,22 @@ interface TypewriterIntelPanelProps {
 
 const STATUS_META: Record<StatusLevel, { label: string; short: string; badge: string; text: string }> = {
   blue: {
-    label: '適合登陸',
-    short: '適合',
-    badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55',
-    text: 'text-emerald-300'
+    label: '適宜登陸',
+    short: '適宜',
+    badge: 'bg-red-500/20 text-red-200 border-red-400/55',
+    text: 'text-red-300'
   },
   yellow: {
-    label: '勉強可以',
-    short: '勉強',
+    label: '勉可登陸',
+    short: '勉可',
     badge: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/55',
     text: 'text-yellow-300'
   },
   red: {
-    label: '不適合登陸',
+    label: '不宜登陸',
     short: '不宜',
-    badge: 'bg-red-500/20 text-red-200 border-red-400/55',
-    text: 'text-red-300'
+    badge: 'bg-blue-500/20 text-blue-200 border-blue-400/55',
+    text: 'text-blue-300'
   }
 };
 

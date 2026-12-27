@@ -62,9 +62,13 @@ export interface TideEvent {
   height_m: number;
 }
 
+export type CoastZoneFilter = 'all' | 'hsinchu' | 'taoyuan' | 'north_coast' | 'keelung_ne' | 'yilan';
+
 export interface BeachAssessment {
   beach_id: string;
   order: number;
+  zone?: Exclude<CoastZoneFilter, 'all'>;
+  zone_label?: string;
   beach_name: string;
   short_name: string;
   county: string;
@@ -136,6 +140,8 @@ export interface VehicleSpec {
 
 export interface BeachMeta {
   id: string;
+  zone?: Exclude<CoastZoneFilter, 'all'>;
+  zone_label?: string;
   approach_heading_deg: number;
   mean_nearshore_depth_m: number;
   slope_ratio?: string;

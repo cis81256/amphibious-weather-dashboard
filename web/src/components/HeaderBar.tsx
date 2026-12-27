@@ -54,8 +54,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <h1 className="text-balance text-base sm:text-lg lg:text-xl font-black tracking-wide text-white leading-tight">
-                桃園—新竹海岸・登陸天候評估
+              <h1 className="text-balance text-sm sm:text-lg lg:text-xl font-black tracking-wide text-white leading-tight">
+                <span className="sm:hidden">鹽港溪—東澳南溪・登陸評估</span>
+                <span className="hidden sm:inline">新竹鹽港溪—宜蘭東澳南溪・登陸天候評估</span>
               </h1>
               <span className="text-xs sm:text-sm font-mono-num text-sky-300 font-bold">
                 {activeDateLabel}
@@ -124,10 +125,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
         {/* 右側：三色統計膠囊 + 操作按鈕 */}
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0d1729] border border-slate-700/90 text-xs sm:text-sm">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0d1729] border border-slate-700/90 text-xs sm:text-sm" title="紅：適宜登陸 / 黃：勉可登陸 / 藍：不宜登陸">
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-              <strong className="font-mono-num text-emerald-300 text-sm sm:text-base">{counts.blue}</strong>
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+              <strong className="font-mono-num text-red-300 text-sm sm:text-base">{counts.blue}</strong>
             </span>
             <span className="text-slate-700">/</span>
             <span className="inline-flex items-center gap-1">
@@ -136,8 +137,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             </span>
             <span className="text-slate-700">/</span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <strong className="font-mono-num text-red-300 text-sm sm:text-base">{counts.red}</strong>
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+              <strong className="font-mono-num text-blue-300 text-sm sm:text-base">{counts.red}</strong>
             </span>
           </div>
 

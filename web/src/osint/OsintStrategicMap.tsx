@@ -27,10 +27,11 @@ const LABEL_OFFSETS: Record<string, { dx: number; dy: number }> = {
   houbihu_port: { dx: -92, dy: 8 }
 };
 
+// 軍用紅藍配色：適宜登陸（開窗）= 紅色、勉可 = 黃色、不宜（硬門檻否決）= 藍色
 function statusHex(status: OsintSite['current']['status']): string {
-  if (status === 'go') return '#10b981';
-  if (status === 'marginal') return '#f59e0b';
-  return '#ef4444';
+  if (status === 'go') return '#ef4444';
+  if (status === 'marginal') return '#facc15';
+  return '#3b82f6';
 }
 
 export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
@@ -234,16 +235,16 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
         </div>
       </div>
 
-      {/* Site selector pills */}
-      <div className="flex flex-wrap gap-1.5 no-print">
+      {/* Site selector pills (horizontally scrollable on mobile) */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible no-print">
         {snapshot.sites.map((site) => {
           const active = site.id === selectedSite.id;
           const dotColor =
             site.current.status === 'go'
-              ? 'bg-emerald-400'
+              ? 'bg-red-500'
               : site.current.status === 'marginal'
-                ? 'bg-amber-400'
-                : 'bg-red-400';
+                ? 'bg-yellow-400'
+                : 'bg-blue-500';
           return (
             <button
               key={site.id}
@@ -253,7 +254,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                 setActivePreset(site.region);
                 mapRef.current?.flyTo({ center: [site.lon, site.lat], zoom: 10.6, duration: 500 });
               }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
                 active
                   ? 'bg-sky-500 text-slate-950 border-sky-400'
                   : 'bg-[#0d1729] text-slate-200 border-slate-700 hover:border-sky-500/60'
@@ -267,11 +268,11 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-700/90 min-h-[420px] relative">
-          <div ref={containerRef} className="w-full h-[440px]" />
+        <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-700/90 min-h-[290px] sm:min-h-[380px] lg:min-h-[420px] relative">
+          <div ref={containerRef} className="w-full h-[300px] sm:h-[380px] lg:h-[440px]" />
         </div>
 
-        <div className="lg:col-span-6 bg-[#0d182d] rounded-xl border border-slate-700/80 p-4 flex flex-col justify-between gap-3.5 print-subsurface">
+        <div className="lg:col-span-6 bg-[#0d182d] rounded-xl border border-slate-700/80 p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 print-subsurface">
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -286,13 +287,13 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
               <span
                 className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold ${
                   selectedSite.current.status === 'go'
-                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
+                    ? 'bg-red-500/20 text-red-200 border border-red-400/50'
                     : selectedSite.current.status === 'marginal'
-                      ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
-                      : 'bg-red-500/20 text-red-200 border border-red-500/40'
+                      ? 'bg-yellow-500/20 text-yellow-200 border border-yellow-400/50'
+                      : 'bg-blue-500/20 text-blue-200 border border-blue-400/50'
                 }`}
               >
-                當前：{selectedSite.current.status_label}
+                當前：{selectedSite.current.status === 'go' ? '適宜開窗' : selectedSite.current.status === 'marginal' ? '勉可受限' : '不宜（否決）'}
               </span>
             </div>
 
@@ -302,16 +303,16 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                 onClick={() => onJumpToBeach3D(selectedSite.linked_beach_id!)}
                 className="w-full no-print inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-200 text-xs font-bold transition cursor-pointer"
               >
-                進入「桃竹 3D 兩棲精算」檢視 {selectedSite.linked_beach_label}
+                進入「北臺 21 段兩棲精算」檢視 {selectedSite.linked_beach_label}
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             )}
 
             {selectedSite.current.veto_reasons.length > 0 && (
-              <div className="rounded-lg bg-red-950/60 border border-red-500/40 px-3 py-2 text-xs text-red-200 flex items-start gap-2">
-                <ShieldOff className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+              <div className="rounded-lg bg-blue-950/60 border border-blue-500/45 px-3 py-2 text-xs text-blue-200 flex items-start gap-2">
+                <ShieldOff className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold">當前觸發物理硬門檻否決：</span>
+                  <span className="font-bold">當前觸發物理硬門檻否決（不宜登陸）：</span>
                   {selectedSite.current.veto_reasons.join('；')}
                 </div>
               </div>
@@ -328,8 +329,8 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                   )}
                   未來 48 小時 {isAmphib ? '浪高（m）' : '最大陣風（m/s）'} vs. 硬門檻
                 </span>
-                <span className="font-mono-num text-[11px] text-red-400 font-semibold">
-                  硬門檻：{gateThreshold} {isAmphib ? 'm' : 'm/s'}
+                <span className="font-mono-num text-[11px] text-blue-300 font-semibold">
+                  阻斷門檻（不宜）：{gateThreshold} {isAmphib ? 'm' : 'm/s'}
                 </span>
               </div>
               <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-28 overflow-visible">
@@ -346,7 +347,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                   y1={gateY}
                   x2={svgW - padR}
                   y2={gateY}
-                  stroke="#f87171"
+                  stroke="#60a5fa"
                   strokeWidth="1.5"
                   strokeDasharray="4 3"
                 />
@@ -356,7 +357,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                   textAnchor="end"
                   fontSize="9.5"
                   fontWeight="700"
-                  fill="#f87171"
+                  fill="#60a5fa"
                   fontFamily="JetBrains Mono"
                 >
                   {gateThreshold}
@@ -371,14 +372,14 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                 >
                   0
                 </text>
-                <polyline fill="none" stroke="#38bdf8" strokeWidth="2.2" points={points} />
+                <polyline fill="none" stroke="#facc15" strokeWidth="2.2" points={points} />
                 {metricSeries.map((v, i) => {
                   const x = padL + (i / Math.max(1, metricSeries.length - 1)) * plotW;
                   const y = padT + plotH - (v / maxVal) * plotH;
                   const exceeded = v >= gateThreshold;
                   return (
                     <g key={selectedSite.slots[i].time_iso}>
-                      <circle cx={x} cy={y} r={exceeded ? 3.5 : 2.5} fill={exceeded ? '#f87171' : '#38bdf8'} />
+                      <circle cx={x} cy={y} r={exceeded ? 3.5 : 2.5} fill={exceeded ? '#3b82f6' : '#ef4444'} />
                       {i % 4 === 0 && (
                         <text
                           x={x}

@@ -415,6 +415,8 @@ export function evaluateBeachDay(beach, dayWeather, vehiclesData, rules) {
   return {
     beach_id: beach.id,
     order: beach.order,
+    zone: beach.zone,
+    zone_label: beach.zone_label,
     beach_name: beach.name,
     short_name: beach.short_name,
     county: beach.county,

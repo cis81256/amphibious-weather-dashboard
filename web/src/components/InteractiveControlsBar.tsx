@@ -68,8 +68,8 @@ export const InteractiveControlsBar: React.FC<InteractiveControlsBarProps> = ({
       data-export-ignore="true"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {/* 左側：載具濾鏡 */}
-        <div className="flex flex-wrap items-center gap-1 min-w-0">
+        {/* 左側：載具濾鏡（手機橫向滑動單列、桌機自動排列） */}
+        <div className="flex items-center gap-1 overflow-x-auto flex-nowrap sm:flex-wrap pb-0.5 sm:pb-0 min-w-0 w-full sm:w-auto">
           {VEHICLE_FILTERS.map((vf) => {
             const active = vehicleFilter === vf.id;
             return (
@@ -77,7 +77,7 @@ export const InteractiveControlsBar: React.FC<InteractiveControlsBarProps> = ({
                 key={vf.id}
                 type="button"
                 onClick={() => onChangeVehicleFilter(vf.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold border transition cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                   active
                     ? 'bg-sky-500/25 border-sky-400 text-white'
                     : 'bg-slate-900/70 border-slate-700/80 text-slate-200 hover:bg-slate-800'
@@ -113,6 +113,8 @@ export const InteractiveControlsBar: React.FC<InteractiveControlsBarProps> = ({
           </button>
 
           <input
+            id="amphibious-timeline-slider"
+            name="timelineSlot"
             type="range"
             min={0}
             max={7}

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   CalendarClock,
   ShieldOff,
-  CheckCircle2,
+  AlertTriangle,
   AlertCircle,
   Waves,
   Wind,
@@ -18,17 +18,30 @@ interface OsintHeatmapProps {
   onJumpToBeach3D?: (beachId: string) => void;
 }
 
+// 軍用紅藍配色：適宜登陸（開窗）= 紅色、勉可 = 黃色、不宜（硬門檻否決）= 藍色
 function slotClasses(status: TimeSlot['status'], isSelected: boolean): string {
   const ring = isSelected
-    ? 'ring-2 ring-sky-400 ring-offset-1 ring-offset-[#0a1324] scale-105 z-10'
+    ? 'ring-2 ring-white ring-offset-1 ring-offset-[#0a1324] scale-105 z-10'
     : 'hover:brightness-115';
   if (status === 'go') {
-    return `bg-emerald-500/20 text-emerald-200 border-emerald-500/45 ${ring}`;
+    return `bg-red-500/25 text-red-100 border-red-400/60 ${ring}`;
   }
   if (status === 'marginal') {
-    return `bg-amber-500/20 text-amber-200 border-amber-500/45 ${ring}`;
+    return `bg-yellow-500/22 text-yellow-100 border-yellow-400/55 ${ring}`;
   }
-  return `bg-red-500/20 text-red-200 border-red-500/45 ${ring}`;
+  return `bg-blue-500/22 text-blue-100 border-blue-400/55 ${ring}`;
+}
+
+function statusBadgeCls(status: TimeSlot['status']): string {
+  if (status === 'go') return 'bg-red-500/20 text-red-200 border border-red-400/50';
+  if (status === 'marginal') return 'bg-yellow-500/20 text-yellow-200 border border-yellow-400/50';
+  return 'bg-blue-500/20 text-blue-200 border border-blue-400/50';
+}
+
+function statusShortLabel(status: TimeSlot['status']): string {
+  if (status === 'go') return '適宜開窗';
+  if (status === 'marginal') return '勉可受限';
+  return '不宜（否決）';
 }
 
 export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
@@ -63,21 +76,21 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
   return (
     <section
       id="osint-heatmap"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3.5 print-surface print-break-avoid"
+      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <CalendarClock className="w-4 h-4 text-sky-400" />
             <h2 className="text-sm sm:text-base font-bold text-white">
-              48 小時多點同步開窗熱力圖（逐 3 小時 × 物理硬門檻檢核）
+              48 小時多點同步開窗熱力圖（逐 3 小時 × 物理硬門檻）
             </h2>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-500/15 text-teal-200 border border-teal-400/30">
-              即時公開模型（全臺統一口徑）
+              即時公開模型
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            北＋恆春 8 點位（含補齊的八里海岸）先過<strong className="text-slate-200">硬門檻否決（⊘）</strong>再計分。點選色格檢視卡關因子；北部連動點位可一鍵切入桃竹 3D 戰情室。
+            配色：<strong className="text-red-300">紅＝適宜登陸／開窗</strong>、<strong className="text-yellow-300">黃＝勉可</strong>、<strong className="text-blue-300">藍＝不宜（硬門檻否決 ⊘）</strong>。
           </p>
         </div>
 
@@ -130,14 +143,14 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
         <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 flex items-center justify-between gap-2 print-subsurface">
           <div className="text-slate-300">
-            <span className="font-bold text-white">北部同步開窗（≥ 2 點位同時有利）：</span>
+            <span className="font-bold text-white">北部同步開窗（≥ 2 點適宜）：</span>
             {northSyncCount > 0
-              ? `未來 48h 共 ${northSyncCount} 時段（首段 ${snapshot.synchronized_windows.north_sync_go[0].label}：${snapshot.synchronized_windows.north_sync_go[0].sites.join('、')}）`
-              : '未來 48h 無多點同步開窗時段'}
+              ? `未來 48h 共 ${northSyncCount} 時段（首段 ${snapshot.synchronized_windows.north_sync_go[0].label}）`
+              : '未來 48h 無多點同步開窗'}
           </div>
           <span
             className={`px-2 py-0.5 rounded font-mono-num font-bold shrink-0 ${
-              northSyncCount > 0 ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'
+              northSyncCount > 0 ? 'bg-red-500/25 text-red-200' : 'bg-blue-500/20 text-blue-200'
             }`}
           >
             {northSyncCount} 時段
@@ -146,14 +159,14 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
 
         <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 flex items-center justify-between gap-2 print-subsurface">
           <div className="text-slate-300">
-            <span className="font-bold text-white">恆春同步開窗（≥ 2 點位同時有利）：</span>
+            <span className="font-bold text-white">恆春同步開窗（≥ 2 點適宜）：</span>
             {southSyncCount > 0
               ? `未來 48h 共 ${southSyncCount} 時段（首段 ${snapshot.synchronized_windows.hengchun_sync_go[0].label}）`
-              : '未來 48h 無多點同步開窗（落山風／浪高受限）'}
+              : '未來 48h 無多點同步開窗（落山風／浪高阻斷）'}
           </div>
           <span
             className={`px-2 py-0.5 rounded font-mono-num font-bold shrink-0 ${
-              southSyncCount > 0 ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'
+              southSyncCount > 0 ? 'bg-red-500/25 text-red-200' : 'bg-blue-500/20 text-blue-200'
             }`}
           >
             {southSyncCount} 時段
@@ -161,8 +174,79 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
         </div>
       </div>
 
-      {/* Heatmap Table */}
-      <div className="overflow-x-auto pb-1">
+      {/* =========================================================
+          手機版專用（< 768px）：點位卡片＋未來 24h 8 時段色帶（零縮放壓扁）
+         ========================================================= */}
+      <div className="block md:hidden space-y-2.5">
+        {filteredSites.map((site) => {
+          const isSiteSelected = selectedCell.siteId === site.id;
+          return (
+            <div
+              key={site.id}
+              className={`rounded-xl border p-3 space-y-2 bg-[#0d182d] ${
+                isSiteSelected ? 'border-sky-400 ring-1 ring-sky-400/50' : 'border-slate-700/80'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCell({ siteId: site.id, slotIdx: 0 });
+                    onSelectSite?.(site.id);
+                  }}
+                  className="text-left min-w-0 cursor-pointer"
+                >
+                  <div className="text-sm font-bold text-white flex items-center gap-1.5">
+                    <span>{site.name}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      {site.op_label}
+                    </span>
+                  </div>
+                </button>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusBadgeCls(site.current.status)}`}>
+                  {statusShortLabel(site.current.status)}
+                </span>
+              </div>
+
+              {/* 未來 24 小時（8 個 3 小時段）可點擊色帶 */}
+              <div className="grid grid-cols-8 gap-1">
+                {site.slots.slice(0, 8).map((slot, sIdx) => {
+                  const isSel = selectedCell.siteId === site.id && selectedCell.slotIdx === sIdx;
+                  return (
+                    <button
+                      key={slot.time_iso}
+                      type="button"
+                      onClick={() => setSelectedCell({ siteId: site.id, slotIdx: sIdx })}
+                      className={`py-1.5 rounded border text-center cursor-pointer transition ${slotClasses(
+                        slot.status,
+                        isSel
+                      )}`}
+                    >
+                      <div className="text-[9px] font-mono-num opacity-80 leading-none">
+                        {String(slot.hour).padStart(2, '0')}
+                      </div>
+                      <div className="text-[10px] font-mono-num font-bold leading-none mt-1">
+                        {slot.veto_triggered ? '⊘' : slot.index}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {site.current.veto_reasons.length > 0 && (
+                <div className="text-[11px] text-blue-200 bg-blue-950/50 border border-blue-500/35 rounded px-2 py-1">
+                  ⊘ {site.current.veto_reasons[0]}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* =========================================================
+          電腦／平板版專用（>= 768px）：完整 48 小時 16 欄熱力矩陣
+         ========================================================= */}
+      <div className="hidden md:block overflow-x-auto pb-1">
         <table className="w-full border-separate border-spacing-1 min-w-[820px]">
           <thead>
             <tr>
@@ -216,7 +300,7 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedCell({ siteId: site.id, slotIdx: sIdx })}
-                        title={`${site.name} ${slot.label}：${slot.status_label}（指數 ${slot.index}）`}
+                        title={`${site.name} ${slot.label}：${statusShortLabel(slot.status)}（指數 ${slot.index}）`}
                         className={`w-full h-9 rounded border flex flex-col items-center justify-center transition cursor-pointer ${slotClasses(
                           slot.status,
                           isSel
@@ -226,7 +310,7 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                           {slot.veto_triggered ? '⊘' : slot.index}
                         </span>
                         {slot.veto_triggered && (
-                          <span className="text-[9px] leading-none mt-0.5 opacity-80">否決</span>
+                          <span className="text-[9px] leading-none mt-0.5 opacity-85">不宜</span>
                         )}
                       </button>
                     </td>
@@ -250,22 +334,18 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                 {inspectedSlot.label} 起始 3h
               </span>
               <span
-                className={`text-xs font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
-                  inspectedSlot.status === 'go'
-                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
-                    : inspectedSlot.status === 'marginal'
-                      ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
-                      : 'bg-red-500/20 text-red-200 border border-red-500/40'
-                }`}
+                className={`text-xs font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${statusBadgeCls(
+                  inspectedSlot.status
+                )}`}
               >
                 {inspectedSlot.status === 'go' ? (
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <AlertTriangle className="w-3.5 h-3.5" />
                 ) : inspectedSlot.status === 'no_go' ? (
                   <ShieldOff className="w-3.5 h-3.5" />
                 ) : (
                   <AlertCircle className="w-3.5 h-3.5" />
                 )}
-                {inspectedSlot.status_label}・指數 {inspectedSlot.index}
+                {statusShortLabel(inspectedSlot.status)}・指數 {inspectedSlot.index}
               </span>
             </div>
 
@@ -274,9 +354,9 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                 <button
                   type="button"
                   onClick={() => onJumpToBeach3D(inspectedSite.linked_beach_id!)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition cursor-pointer"
                 >
-                  切入桃竹 3D 精算 10 型載具
+                  切入 21 段 3D 精算 10 型載具
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -292,7 +372,7 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
             {inspectedSite.op_type === 'amphibious' && (
               <>
                 <div className="bg-[#08101e] rounded-lg border border-slate-800 p-2">
@@ -365,25 +445,25 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
               {inspectedSlot.veto_reasons.map((r) => (
                 <span
                   key={r}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-500/20 text-red-200 border border-red-500/40 font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/45 font-medium"
                 >
                   <ShieldOff className="w-3.5 h-3.5" />
-                  硬門檻否決：{r}
+                  硬門檻否決（不宜登陸）：{r}
                 </span>
               ))}
               {inspectedSlot.marginal_reasons.map((r) => (
                 <span
                   key={r}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-200 border border-amber-500/40 font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-yellow-500/20 text-yellow-200 border border-yellow-400/45 font-medium"
                 >
                   <AlertCircle className="w-3.5 h-3.5" />
-                  條件受限：{r}
+                  勉可受限：{r}
                 </span>
               ))}
             </div>
           ) : (
-            <div className="text-xs text-emerald-300 font-medium">
-              ✓ 該時段未觸發物理硬門檻或警戒限制（仍須搭配縱軸軍事徵候獨立判讀）。
+            <div className="text-xs text-red-300 font-medium">
+              ⚠ 該時段環境條件適宜登陸／開窗（未觸發物理硬門檻，仍須搭配縱軸軍事徵候獨立判讀）。
             </div>
           )}
         </div>

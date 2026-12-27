@@ -18,21 +18,35 @@ interface Coastline3DMapProps {
   onSelectBeach: (beachId: string) => void;
 }
 
+// 軍用紅藍威脅配色：適宜登陸 = 紅色（高威脅）、勉可登陸 = 黃色、不宜登陸 = 藍色（防衛有利）
 const STATUS_HEX = {
-  blue: '#10b981',
+  blue: '#ef4444',
   yellow: '#facc15',
-  red: '#f87171'
+  red: '#3b82f6'
 } as const;
 
 const LABEL_OFFSETS: Record<string, [number, number]> = {
-  'zhuwei-shalun': [-1.0, -0.8],
-  xucuogang: [-1.1, -0.7],
-  'caota-dunes': [-1.1, -0.7],
-  'guanyin-beach': [-1.2, -1.1],
-  'datan-algal-reef': [-1.5, -0.2],
-  'yongan-golden-coast': [-1.2, -0.6],
-  'kejian-fuxing': [-1.2, -0.5],
-  'xinfeng-hongmaogang': [-1.1, -0.2]
+  'xiangshan-yangang': [-0.8, -0.4],
+  'nanliao-zhubei': [-0.9, -0.5],
+  'xinfeng-hongmaogang': [-0.9, -0.4],
+  'kejian-fuxing': [-0.9, -0.4],
+  'yongan-golden-coast': [-0.9, -0.5],
+  'datan-algal-reef': [-1.0, -0.3],
+  'guanyin-beach': [-0.9, -0.7],
+  'caota-dunes': [-0.8, -0.6],
+  xucuogang: [-0.8, -0.6],
+  'zhuwei-shalun': [-0.7, -0.7],
+  'haihu-linkou': [0.0, -0.9],
+  'bali-taipei-port': [0.0, -0.9],
+  'tamsui-sanzhi': [-0.6, -0.8],
+  'shimen-baishawan': [0.0, -0.9],
+  'jinshan-wanli': [0.6, -0.7],
+  'keelung-ruifang': [0.7, -0.6],
+  'gongliao-fulong': [0.9, -0.3],
+  'toucheng-waiao': [0.9, 0.0],
+  'zhuangwei-lanyang': [0.9, 0.0],
+  'wujie-lize': [0.9, 0.1],
+  'suao-dongao': [0.9, 0.2]
 };
 
 function computeCoastlineBounds(
@@ -305,26 +319,26 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           }
         });
 
-        // 西北側（海側）統一防重疊大字標籤
+        // 防重疊自動避讓標籤（21 段全覽不重疊、縮放分區自動展開）
         map.addLayer({
           id: 'coastline-labels',
           type: 'symbol',
           source: 'coastline-centers',
           layout: {
             'text-field': ['get', 'short_name'],
-            'text-size': ['interpolate', ['linear'], ['zoom'], 9.5, 15, 12.5, 18],
-            'text-anchor': 'bottom-right',
-            'text-justify': 'right',
-            'text-offset': ['get', 'label_offset'],
-            'text-allow-overlap': true,
+            'text-size': ['interpolate', ['linear'], ['zoom'], 8.5, 11.5, 10.5, 13.5, 12.5, 16],
+            'text-variable-anchor': ['top', 'bottom', 'left', 'right', 'top-left', 'top-right'],
+            'text-radial-offset': 0.85,
+            'text-justify': 'auto',
+            'text-allow-overlap': false,
             'text-ignore-placement': false,
             'text-padding': 4
           },
           paint: {
             'text-color': '#f8fafc',
             'text-halo-color': 'rgba(2, 6, 23, 0.96)',
-            'text-halo-width': 3.2,
-            'text-halo-blur': 0.6
+            'text-halo-width': 2.8,
+            'text-halo-blur': 0.5
           }
         });
 
@@ -364,14 +378,23 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // 2. 即時更新地圖海岸線顏色與選取高亮（載具濾鏡／時間軸／未來日期／What-If 瞬間變色）
+    // 2. 即時更新地圖海岸線顏色、分區篩選視角與選取高亮
     useEffect(() => {
       const map = mapRef.current;
       if (!map || !mapReady) return;
+      const visibleIds = new Set(beaches.map((b) => b.beach_id));
+      const filteredGeojson: GeoJSON.FeatureCollection = {
+        ...geojson,
+        features: geojson.features.filter((f) => visibleIds.has(String(f.properties?.id)))
+      };
       const segSrc = map.getSource('coastline-segments') as maplibregl.GeoJSONSource | undefined;
       const ptSrc = map.getSource('coastline-centers') as maplibregl.GeoJSONSource | undefined;
-      if (segSrc) segSrc.setData(buildEnrichedLineGeojson(geojson, beaches));
+      if (segSrc) segSrc.setData(buildEnrichedLineGeojson(filteredGeojson, beaches));
       if (ptSrc) ptSrc.setData(buildCenterPointsGeojson(beaches, selectedBeachId));
+      boundsRef.current = computeCoastlineBounds(filteredGeojson, beaches);
+      if (!selectedBeachId && beaches.length > 0) {
+        fitFullCoastline(450);
+      }
     }, [geojson, beaches, selectedBeachId, mapReady]);
 
     // 3. 當切換滿版 <-> 左側 1/3 時，於 CSS 過渡結束後微調視角
@@ -403,29 +426,29 @@ export const Coastline3DMap = React.forwardRef<Coastline3DMapHandle, Coastline3D
           data-map-canvas-container="true"
           className={`relative w-full transition-all duration-300 ${
             compact
-              ? 'h-[260px] sm:h-[320px] lg:h-[calc(100dvh-136px)] lg:min-h-[430px] lg:max-h-[780px]'
-              : 'h-[360px] sm:h-[460px] lg:h-[calc(100dvh-136px)] lg:min-h-[430px] lg:max-h-[780px]'
+              ? 'h-[240px] sm:h-[300px] lg:h-[calc(100dvh-190px)] lg:min-h-[430px] lg:max-h-[760px]'
+              : 'h-[310px] sm:h-[420px] lg:h-[calc(100dvh-190px)] lg:min-h-[430px] lg:max-h-[760px]'
           }`}
         />
 
-        {/* 左上角：2D 圖例（放大清晰，防窄螢幕溢出） */}
+        {/* 左上角：2D 圖例（紅適宜／黃勉可／藍不宜） */}
         <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 pointer-events-none max-w-[calc(100%-20px)]">
-          <div className="rounded-xl bg-[#060d1a]/92 backdrop-blur-md border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl">
-            <div className="flex items-center gap-1.5 text-sm sm:text-base font-bold text-sky-300">
-              <Compass className="w-4 h-4 shrink-0" />
+          <div className="rounded-xl bg-[#060d1a]/92 backdrop-blur-md border border-slate-700/80 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-xl">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               2D 海岸適宜度
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm sm:text-base font-semibold">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold">
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-4 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
-                適合
+                <span className="w-3.5 h-2 rounded-full bg-red-500 shadow-[0_0_6px_#ef4444]" />
+                適宜
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-4 h-2 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
-                勉強
+                <span className="w-3.5 h-2 rounded-full bg-yellow-400 shadow-[0_0_6px_#facc15]" />
+                勉可
               </span>
               <span className="inline-flex items-center gap-1.5 text-slate-100">
-                <span className="w-4 h-2 rounded-full bg-red-400 shadow-[0_0_6px_#f87171]" />
+                <span className="w-3.5 h-2 rounded-full bg-blue-500 shadow-[0_0_6px_#3b82f6]" />
                 不宜
               </span>
             </div>

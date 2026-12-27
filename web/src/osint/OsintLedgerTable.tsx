@@ -200,7 +200,79 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* 手機版專用（< 768px）：垂直卡片流（零橫向滾動壓扁） */}
+      <div className="block md:hidden space-y-2.5">
+        {filtered.map((row) => {
+          const badge = STATUS_BADGE[row.verification_status];
+          return (
+            <article
+              key={row.date}
+              className={`rounded-xl border p-3 space-y-2 ${
+                row.is_aircraft_anomaly
+                  ? 'bg-red-950/35 border-red-500/45'
+                  : 'bg-[#0d182d] border-slate-700/80'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-num text-xs font-bold text-sky-300">{row.interval}</span>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${badge.cls}`}>{badge.label}</span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center font-mono-num text-xs">
+                <div className="rounded-lg bg-[#08101e] border border-slate-800 py-1.5">
+                  <div className="text-[10px] text-slate-400">敵機</div>
+                  <div className={`text-sm font-bold ${row.is_aircraft_anomaly ? 'text-red-400' : 'text-white'}`}>
+                    {row.aircraft}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-[#08101e] border border-slate-800 py-1.5">
+                  <div className="text-[10px] text-slate-400">敵艦</div>
+                  <div className="text-sm font-bold text-white">{row.ships}</div>
+                </div>
+                <div className="rounded-lg bg-[#08101e] border border-slate-800 py-1.5">
+                  <div className="text-[10px] text-slate-400">公務船</div>
+                  <div className="text-sm font-bold text-slate-200">{row.official_vessels}</div>
+                </div>
+              </div>
+
+              <div className="text-xs text-slate-300 leading-relaxed space-y-1">
+                <div className="flex flex-wrap gap-1">
+                  {row.event_tag && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        row.event_tag === '聯合戰備警巡'
+                          ? 'bg-red-500/20 text-red-200 border border-red-500/40'
+                          : 'bg-slate-800 text-slate-300 border border-slate-700'
+                      }`}
+                    >
+                      {row.event_tag}
+                    </span>
+                  )}
+                  {row.is_aircraft_anomaly && (
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-600 text-white">
+                      逾 30 日 IQR 上界
+                    </span>
+                  )}
+                </div>
+                <p>{row.adiz_text}</p>
+              </div>
+
+              <a
+                href={row.source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline"
+              >
+                {row.source_label}
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* 電腦／平板版專用（>= 768px）：完整 6 欄表格 */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-slate-700 text-slate-400">

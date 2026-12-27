@@ -358,24 +358,32 @@ Deno.serve(async (req) => {
     const { dateStr: assessmentDate } = getTaipeiNowParts();
     const dates = Array.from({ length: 7 }, (_, i) => addDaysToDateStr(assessmentDate, i));
 
-    const [beaches, vehicles, categories, taoyuanRes, hsinchuRes, buoyRes, tideRes] = await Promise.all([
+    const countyDatasets = ['F-D0047-003', 'F-D0047-007', 'F-D0047-011', 'F-D0047-051', 'F-D0047-055', 'F-D0047-071'];
+    const [beaches, vehicles, categories, buoyRes] = await Promise.all([
       sbFetch(supabaseUrl, serviceKey, 'beaches?select=*&order=sort_order.asc'),
       sbFetch(supabaseUrl, serviceKey, 'vehicles?select=*'),
       sbFetch(supabaseUrl, serviceKey, 'vehicle_categories?select=*&order=sort_order.asc'),
-      fetchCwa('F-D0047-007', cwaApiKey).catch(() => null),
-      fetchCwa('F-D0047-011', cwaApiKey).catch(() => null),
-      fetchCwa('O-B0075-001', cwaApiKey).catch(() => null),
-      fetchCwa('F-A0021-001', cwaApiKey, { LocationName: '桃園市大園區,桃園市觀音區,桃園市新屋區,新竹縣新豐鄉' }).catch(() => null)
+      fetchCwa('O-B0075-001', cwaApiKey).catch(() => null)
     ]);
 
-    const targetTownships = new Set(['大園區', '觀音區', '新屋區', '新豐鄉']);
+    const tideLocs = [...new Set(beaches.map((b: any) => b.cwa_mapping?.tide_station).filter(Boolean))].join(',');
+    const [countyResults, tideRes] = await Promise.all([
+      Promise.all(countyDatasets.map((ds) => fetchCwa(ds, cwaApiKey).catch(() => null))),
+      tideLocs ? fetchCwa('F-A0021-001', cwaApiKey, { LocationName: tideLocs }).catch(() => null) : Promise.resolve(null)
+    ]);
+
+    const targetKeys = new Set(
+      beaches.map((b: any) => `${b.cwa_mapping?.forecast_county || ''}|${b.cwa_mapping?.forecast_township || ''}`)
+    );
     const weeklyForecast: Record<string, Record<string, any>> = {};
-    for (const raw of [taoyuanRes, hsinchuRes]) {
-      const locs = raw?.records?.Locations?.[0]?.Location || [];
+    for (const raw of countyResults) {
+      const group = raw?.records?.Locations?.[0];
+      const countyName = group?.LocationsName || '';
+      const locs = group?.Location || [];
       for (const loc of locs) {
-        const name = loc.LocationName;
-        if (!targetTownships.has(name)) continue;
-        weeklyForecast[name] = {};
+        const key = `${countyName}|${loc.LocationName}`;
+        if (!targetKeys.has(key)) continue;
+        weeklyForecast[key] = {};
         const els = loc.WeatherElement || [];
         const findEl = (elName: string) => els.find((e: any) => e.ElementName === elName)?.Time || [];
         const wxTimes = findEl('天氣現象');
@@ -392,7 +400,7 @@ Deno.serve(async (req) => {
             const ev = t?.ElementValue?.[0];
             return ev ? String(Object.values(ev)[0]) : null;
           };
-          weeklyForecast[name][dStr] = {
+          weeklyForecast[key][dStr] = {
             wx: valOf(pick(wxTimes)) || '多雲',
             windSpeed: parseFloat(valOf(pick(wsTimes)) || '6.5') || 6.5,
             windDir: valOf(pick(wdTimes)) || '東北風',
@@ -402,20 +410,27 @@ Deno.serve(async (req) => {
       }
     }
 
-    let buoyWaveM: number | null = null;
+    const buoyWaveById: Record<string, number> = {};
     const seaStations = buoyRes?.Records?.SeaSurfaceObs?.Location || [];
-    for (const sid of ['46757B', 'C6AH2', '46694A']) {
-      const st = seaStations.find((s: any) => s.Station?.StationID === sid);
+    for (const st of seaStations) {
+      const sid = st.Station?.StationID;
+      if (!sid) continue;
       const obs = st?.StationObsTimes?.StationObsTime || [];
       for (let i = obs.length - 1; i >= 0; i--) {
         const w = parseFloat(obs[i]?.WeatherElements?.WaveHeight);
         if (!Number.isNaN(w) && w > 0) {
-          buoyWaveM = Number(w.toFixed(2));
+          buoyWaveById[sid] = Number(w.toFixed(2));
           break;
         }
       }
-      if (buoyWaveM !== null) break;
     }
+    const resolveBuoy = (preferredId?: string) => {
+      if (preferredId && buoyWaveById[preferredId] !== undefined) return buoyWaveById[preferredId];
+      for (const sid of ['46757B', 'C6AH2', '46694A', 'WRA007', 'C6U01']) {
+        if (buoyWaveById[sid] !== undefined) return buoyWaveById[sid];
+      }
+      return null;
+    };
 
     const tideByStationDate: Record<string, Record<string, any[]>> = {};
     for (const tf of tideRes?.records?.TideForecasts || []) {
@@ -435,7 +450,8 @@ Deno.serve(async (req) => {
     // 3. 計算今日＋未來 6 日（共 7 天）× 8 段海灘完整評估
     const forecastDays = dates.map((dStr, dayIdx) => {
       const dayBeaches = beaches.map((beach: any) => {
-        const tw = weeklyForecast[beach.cwa_mapping?.forecast_township]?.[dStr] || {
+        const key = `${beach.cwa_mapping?.forecast_county || ''}|${beach.cwa_mapping?.forecast_township || ''}`;
+        const tw = weeklyForecast[key]?.[dStr] || {
           wx: '多雲',
           windSpeed: 6.5,
           windDir: '東北風',
@@ -446,7 +462,8 @@ Deno.serve(async (req) => {
         const hasLightning = tw.wx.includes('雷');
         const rainfallMm = tw.pop >= 70 ? 8.0 : tw.pop >= 40 ? 2.5 : 0.0;
         const visibilityKm = wxCode === 'fog' ? 1.2 : wxCode === 'heavy_rain' ? 2.5 : wxCode === 'rain' ? 5.5 : 10.0;
-        const waveM = dayIdx === 0 && buoyWaveM !== null ? buoyWaveM : estimateWaveFromWind(tw.windSpeed);
+        const regionalBuoyM = dayIdx === 0 ? resolveBuoy(beach.cwa_mapping?.buoy_id) : null;
+        const waveM = regionalBuoyM !== null ? regionalBuoyM : estimateWaveFromWind(tw.windSpeed);
 
         const schedule = tideByStationDate[beach.cwa_mapping?.tide_station]?.[dStr] || [];
         const highs = schedule.filter((s) => s.type === 'high');
@@ -599,7 +616,7 @@ Deno.serve(async (req) => {
 
     const assessedRows = forecastDays[0].beaches;
     const counts = forecastDays[0].summary_counts;
-    const overallSummary = `竹圍至新豐紅毛港共 ${assessedRows.length} 段海岸：適合登陸 ${counts.blue} 段、勉強可以 ${counts.yellow} 段、不適合登陸 ${counts.red} 段。`;
+    const overallSummary = `新竹鹽港溪至宜蘭東澳南溪共 ${assessedRows.length} 段海岸：適宜登陸 ${counts.blue} 段、勉可登陸 ${counts.yellow} 段、不宜登陸 ${counts.red} 段。`;
     const generatedAt = new Date().toISOString();
 
     // 4. 寫入 Supabase daily_runs（含 7 日 forecast_days）& daily_beach_assessments

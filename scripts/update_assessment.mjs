@@ -110,7 +110,7 @@ async function main() {
 
   const evaluatedBeaches = forecastDays[0].beaches;
   const counts = forecastDays[0].summary_counts;
-  const overallSummary = `竹圍至新豐紅毛港共 ${evaluatedBeaches.length} 段海岸：適合登陸 ${counts.blue} 段、勉強可以 ${counts.yellow} 段、不適合登陸 ${counts.red} 段。`;
+  const overallSummary = `新竹鹽港溪至宜蘭東澳南溪共 ${evaluatedBeaches.length} 段海岸：適合登陸 ${counts.blue} 段、勉強可以 ${counts.yellow} 段、不適合登陸 ${counts.red} 段。`;
 
   // 將評估狀態注入 GeoJSON properties，供 2D 地圖直接著色
   const statusMap = new Map(evaluatedBeaches.map((b) => [b.beach_id, b]));

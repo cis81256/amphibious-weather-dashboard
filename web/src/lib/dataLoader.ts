@@ -56,6 +56,8 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
                 return {
                   ...a,
                   order: m.sort_order ?? 99,
+                  zone: m.zone ?? undefined,
+                  zone_label: m.zone_label ?? undefined,
                   beach_name: m.name ?? a.beach_id,
                   short_name: m.short_name ?? a.beach_id,
                   county: m.county ?? '',
@@ -67,6 +69,17 @@ export async function loadLatestAssessment(): Promise<DailySnapshot> {
                 };
               })
               .sort((a: any, b: any) => a.order - b.order);
+
+            // 若靜態快照已擴展為 21 段海岸而 Supabase 尚未完成首輪同步，先使用完整靜態快照
+            if (mergedBeaches.length < 21) {
+              const staticCheck = await fetch(staticUrl, { cache: 'no-cache' });
+              if (staticCheck.ok) {
+                const staticData = await staticCheck.json();
+                if (Array.isArray(staticData.beaches) && staticData.beaches.length > mergedBeaches.length) {
+                  return staticData;
+                }
+              }
+            }
 
             const geojson: GeoJSON.FeatureCollection = {
               type: 'FeatureCollection',

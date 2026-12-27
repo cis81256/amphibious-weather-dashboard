@@ -18,39 +18,38 @@ interface AssessmentTableProps {
   onSelectBeach: (beach: BeachAssessment) => void;
 }
 
-// 狀態色彩語意分離：適合 = 翠綠 (Emerald)，勉強 = 琥珀黃 (Yellow)，不適合 = 警戒紅 (Red)
-// 與系統互動強調色（天藍色 Sky）清楚區隔
+// 軍用紅藍威脅配色：適宜登陸 = 紅色 (Red)，勉可登陸 = 黃色 (Yellow)，不宜登陸 = 藍色 (Blue)
 const STATUS_STYLE: Record<
   StatusLevel,
   { label: string; short: string; pill: string; dot: string; borderLeft: string }
 > = {
   blue: {
-    label: '適合登陸',
-    short: '適合',
-    pill: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/55',
-    dot: 'bg-emerald-400 shadow-[0_0_8px_#10b981]',
-    borderLeft: 'border-l-emerald-400'
+    label: '適宜登陸',
+    short: '適宜',
+    pill: 'bg-red-500/20 text-red-200 border-red-400/55',
+    dot: 'bg-red-500 shadow-[0_0_8px_#ef4444]',
+    borderLeft: 'border-l-red-500'
   },
   yellow: {
-    label: '勉強可以',
-    short: '勉強',
+    label: '勉可登陸',
+    short: '勉可',
     pill: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/55',
     dot: 'bg-yellow-400 shadow-[0_0_8px_#facc15]',
     borderLeft: 'border-l-yellow-400'
   },
   red: {
-    label: '不適合',
+    label: '不宜登陸',
     short: '不宜',
-    pill: 'bg-red-500/20 text-red-200 border-red-400/55',
-    dot: 'bg-red-400 shadow-[0_0_8px_#f87171]',
-    borderLeft: 'border-l-red-400'
+    pill: 'bg-blue-500/20 text-blue-200 border-blue-400/55',
+    dot: 'bg-blue-500 shadow-[0_0_8px_#3b82f6]',
+    borderLeft: 'border-l-blue-500'
   }
 };
 
 const CROSSWIND_STYLE: Record<CrosswindImpact, { label: string; badge: string }> = {
-  none: { label: '側風無影響', badge: 'bg-emerald-500/18 text-emerald-200 border-emerald-400/40' },
+  none: { label: '側風無影響', badge: 'bg-slate-700/60 text-slate-200 border-slate-500/50' },
   moderate: { label: '側風偏強', badge: 'bg-yellow-500/18 text-yellow-200 border-yellow-400/45' },
-  severe: { label: '強側風影響', badge: 'bg-red-500/20 text-red-200 border-red-400/50' }
+  severe: { label: '強側風影響', badge: 'bg-blue-500/20 text-blue-200 border-blue-400/50' }
 };
 
 /**
@@ -151,7 +150,7 @@ export const AssessmentTable: React.FC<AssessmentTableProps> = ({
       <div className="px-4 sm:px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-[#0b1526]">
         <div>
           <h2 className="text-balance text-base sm:text-lg font-bold text-white tracking-wide">
-            各段海灘天候與載具登陸評估（由北向南）
+            各段海灘天候與載具登陸評估（新竹鹽港溪 → 宜蘭東澳南溪・共 {beaches.length} 段）
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
             點選海灘可定位上方地圖，並展開查看各型載具圖示與吃水線高度。
