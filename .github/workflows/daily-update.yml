@@ -25,6 +25,7 @@ jobs:
 
       - name: Run weather fetcher, evaluation engine & Supabase sync
         env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -32,11 +33,13 @@ jobs:
 
       - name: Run Northern Taiwan OSINT, live MND & METAR/TAF sync
         env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
         run: node scripts/update_osint.mjs
 
       - name: Build daily briefing cards snapshot (Hukou weather, Intl military & PLA OSINT)
         env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update_daily_cards.mjs
 

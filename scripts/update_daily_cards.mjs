@@ -155,22 +155,31 @@ function computeSunTideOverlap(sunriseHhmm, highTideHhmms) {
   };
 }
 
-async function fetchWithTimeout(url, timeoutMs = 12000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; TaiwanOSINTDailyCards/1.0)',
-        Accept: 'application/json, application/rss+xml, application/xml, text/xml, text/html'
+async function fetchWithTimeout(url, timeoutMs = 18000, maxRetries = 3) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxRetries; attempt += 1) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; TaiwanOSINTDailyCards/1.0)',
+          Accept: 'application/json, application/rss+xml, application/xml, text/xml, text/html'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, attempt * 1500));
       }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
-  } finally {
-    clearTimeout(timer);
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr;
 }
 
 function decodeXmlEntities(str) {

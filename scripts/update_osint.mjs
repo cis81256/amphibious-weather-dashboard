@@ -72,22 +72,33 @@ function round2(v) {
   return Math.round(v * 100) / 100;
 }
 
-async function fetchJson(url, timeoutMs = 15000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        'User-Agent': 'TaiwanOSINTWarRoom/2.3 (Public-Data-Research)',
-        Accept: 'application/json'
+async function fetchJson(url, timeoutMs = 18000, maxRetries = 3) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxRetries; attempt += 1) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        headers: {
+          'User-Agent': 'TaiwanOSINTWarRoom/2.3 (Public-Data-Research)',
+          Accept: 'application/json'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxRetries) {
+        const waitMs = attempt * 1500;
+        console.warn(`[osint] fetch retry ${attempt}/${maxRetries - 1} (${url.slice(0, 60)}...): ${err.message}`);
+        await new Promise((r) => setTimeout(r, waitMs));
       }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr;
 }
 
 async function checkCwaStatus() {
