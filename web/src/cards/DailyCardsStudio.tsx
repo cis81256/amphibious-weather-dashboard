@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import {
+  CheckCircle2,
   CloudSun,
   Download,
   ExternalLink,
@@ -8,7 +9,9 @@ import {
   EyeOff,
   FileSearch,
   Newspaper,
-  RotateCcw
+  RotateCcw,
+  Share2,
+  X
 } from 'lucide-react';
 import type {
   CandidateNewsItem,
@@ -41,6 +44,14 @@ export const DailyCardsStudio: React.FC = () => {
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [exportedResult, setExportedResult] = useState<{
+    objectUrl: string;
+    filename: string;
+    width: number;
+    height: number;
+    blob: Blob;
+  } | null>(null);
 
   const [weatherData, setWeatherData] = useState<HukouWeatherCardData | null>(null);
   const [intlData, setIntlData] = useState<IntlNewsCardData | null>(null);
@@ -109,50 +120,135 @@ export const DailyCardsStudio: React.FC = () => {
     setShowFooter(true);
   };
 
+  // 清理前一次匯出建立的 ObjectURL，避免記憶體累積
+  useEffect(() => {
+    return () => {
+      if (exportedResult?.objectUrl) {
+        URL.revokeObjectURL(exportedResult.objectUrl);
+      }
+    };
+  }, [exportedResult]);
+
   /**
-   * 完整等待 Noto Sans TC 字體載入完成後，以 1080px 基準寬度 × pixelRatio: 2（2160px 超高清）輸出 PNG，
-   * 並強制於匯出時解除外層縮放影響，確保零跑版、零斷字、零裁切。
+   * 跨裝置（桌機＋iOS Chrome/Safari＋Android）防呆 PNG 匯出：
+   * 1. 等待字體載入完成
+   * 2. 以 1080px 原始尺寸匯出（自動降階重試，避免 iOS WebKit 跨網域字體或高像素上限中斷）
+   * 3. 產出 Blob ObjectURL：桌機自動觸發下載；手機／全裝置同步開啟預覽彈窗（支援系統分享傳 LINE、長按存相簿、同步點擊下載）
    */
   const handleExportPng = async () => {
     if (!exportNodeRef.current || !snapshot) return;
     setExporting(true);
+    setExportError(null);
+
     try {
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
       const node = exportNodeRef.current;
-      const naturalHeight = node.scrollHeight;
+      const naturalHeight = Math.max(800, node.scrollHeight);
       const dateCode = snapshot.roc_date.replace(/\.$/, '').replace(/\./g, '');
       const cardNameMap: Record<CardKind, string> = {
         weather: '每日氣象戰情圖卡_新竹湖口',
         intl_news: '國際軍事新聞圖卡',
         pla_analysis: '共情敵情研析圖卡'
       };
+      const filename = `${dateCode}_${cardNameMap[activeCard]}.png`;
 
-      const dataUrl = await toPng(node, {
-        cacheBust: true,
-        pixelRatio: 2,
-        width: CARD_WIDTH,
-        height: naturalHeight,
-        backgroundColor: '#0A1628',
-        style: {
-          transform: 'none',
-          margin: '0',
-          width: `${CARD_WIDTH}px`,
-          height: `${naturalHeight}px`
+      const isIOS =
+        typeof navigator !== 'undefined' &&
+        (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+      // iOS WebKit 記憶體較嚴格且對跨網域字體內嵌易報錯，優先以穩定參數嘗試並設多層備援
+      const attempts: Array<{ pixelRatio: number; skipFonts: boolean }> = isIOS
+        ? [
+            { pixelRatio: 1.5, skipFonts: true },
+            { pixelRatio: 1, skipFonts: true }
+          ]
+        : [
+            { pixelRatio: 2, skipFonts: false },
+            { pixelRatio: 2, skipFonts: true },
+            { pixelRatio: 1.5, skipFonts: true }
+          ];
+
+      let dataUrl = '';
+      let usedRatio = 2;
+      let lastErr: unknown = null;
+
+      for (const opt of attempts) {
+        try {
+          const url = await toPng(node, {
+            cacheBust: true,
+            pixelRatio: opt.pixelRatio,
+            skipFonts: opt.skipFonts,
+            width: CARD_WIDTH,
+            height: naturalHeight,
+            backgroundColor: '#0A1628',
+            style: {
+              transform: 'none',
+              margin: '0',
+              width: `${CARD_WIDTH}px`,
+              height: `${naturalHeight}px`
+            }
+          });
+          if (url && url.startsWith('data:image/png') && url.length > 5000) {
+            dataUrl = url;
+            usedRatio = opt.pixelRatio;
+            break;
+          }
+        } catch (err) {
+          lastErr = err;
         }
+      }
+
+      if (!dataUrl) {
+        throw lastErr instanceof Error ? lastErr : new Error('瀏覽器無法合成圖片，請稍後再試');
+      }
+
+      // 轉為 Blob 與 ObjectURL（遠比超大 base64 data URI 穩定）
+      const blobRes = await fetch(dataUrl);
+      const blob = await blobRes.blob();
+      const objectUrl = URL.createObjectURL(blob);
+
+      setExportedResult({
+        objectUrl,
+        filename,
+        width: Math.round(CARD_WIDTH * usedRatio),
+        height: Math.round(naturalHeight * usedRatio),
+        blob
       });
 
-      const a = document.createElement('a');
-      a.download = `${dateCode}_${cardNameMap[activeCard]}.png`;
-      a.href = dataUrl;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      // 非 iOS 裝置同步嘗試自動下載（iOS 由彈窗提供同步手勢之「分享／存相簿／下載」按鈕）
+      if (!isIOS) {
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = objectUrl;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
     } catch (err) {
-      alert(`PNG 匯出失敗：${err instanceof Error ? err.message : '未知錯誤'}`);
+      setExportError(err instanceof Error ? err.message : '圖片合成失敗');
     } finally {
       setExporting(false);
+    }
+  };
+
+  const handleNativeShare = async () => {
+    if (!exportedResult) return;
+    try {
+      const file = new File([exportedResult.blob], exportedResult.filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: exportedResult.filename
+        });
+      } else {
+        window.open(exportedResult.objectUrl, '_blank', 'noopener');
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+      window.open(exportedResult.objectUrl, '_blank', 'noopener');
     }
   };
 
@@ -254,16 +350,24 @@ export const DailyCardsStudio: React.FC = () => {
       </header>
 
       <main className="max-w-[1680px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+        {exportError && (
+          <div className="app-widget rounded-xl border border-red-500/60 bg-red-950/50 px-4 py-2.5 text-xs text-red-100 flex items-center justify-between gap-2">
+            <span>⚠️ PNG 產製失敗：{exportError}</span>
+            <button type="button" onClick={() => setExportError(null)} className="text-red-200 hover:text-white cursor-pointer">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
         {/* 圖卡選擇與落款設定條 */}
         <section className="app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="grid grid-cols-3 sm:inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-1 text-xs gap-1">
             {(
               [
-                ['weather', '每日氣象戰情圖卡', CloudSun],
-                ['intl_news', '國際軍事新聞圖卡', Newspaper],
-                ['pla_analysis', '共情敵情研析圖卡', FileSearch]
+                ['weather', '每日氣象戰情圖卡', '氣象圖卡', CloudSun],
+                ['intl_news', '國際軍事新聞圖卡', '軍事新聞', Newspaper],
+                ['pla_analysis', '共情敵情研析圖卡', '敵情研析', FileSearch]
               ] as const
-            ).map(([id, label, Icon]) => (
+            ).map(([id, fullLabel, mobileLabel, Icon]) => (
               <button
                 key={id}
                 type="button"
@@ -272,14 +376,15 @@ export const DailyCardsStudio: React.FC = () => {
                   if (id === 'pla_analysis') setCandidateBucket('pla_cn');
                   else if (id === 'intl_news') setCandidateBucket('intl');
                 }}
-                className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md font-bold transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 sm:py-1.5 rounded-md font-bold transition cursor-pointer ${
                   activeCard === id
                     ? 'bg-[#C81E2B] text-white'
                     : 'text-slate-300 hover:text-white hover:bg-[#162A4A]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{label}</span>
+                <span className="sm:hidden whitespace-nowrap">{mobileLabel}</span>
+                <span className="hidden sm:inline whitespace-nowrap">{fullLabel}</span>
               </button>
             ))}
           </div>
@@ -626,6 +731,68 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
         </div>
       </main>
+
+      {/* 匯出結果彈窗：專解 iPhone Chrome/Safari 封鎖 async 下載，支援系統分享直傳 LINE、長按存相簿與一鍵下載 */}
+      {exportedResult && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="高清 PNG 圖卡產製完成"
+        >
+          <div className="w-full max-w-lg max-h-[92vh] rounded-2xl bg-[#0A1628] border border-[#2A4B7C] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-4 py-3 border-b border-[#2A4B7C] flex items-center justify-between gap-2 bg-[#0F2342]">
+              <div className="flex items-center gap-2 min-w-0">
+                <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-sm font-black text-white truncate">高清 PNG 圖卡已產製完成</div>
+                  <div className="font-mono-num text-[11px] text-slate-300">
+                    解析度：{exportedResult.width} × {exportedResult.height} px
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExportedResult(null)}
+                className="p-1.5 rounded-lg bg-[#081221] text-slate-300 hover:text-white border border-[#2A4B7C] cursor-pointer"
+                aria-label="關閉預覽視窗"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3 bg-[#081221] overflow-y-auto flex-1 flex flex-col items-center gap-2">
+              <div className="text-xs text-[#FFC72C] font-bold text-center">
+                iPhone／手機用戶：可點下方「分享／儲存照片」直傳 LINE，或直接長按下方圖片儲存至相簿
+              </div>
+              <img
+                src={exportedResult.objectUrl}
+                alt={exportedResult.filename}
+                className="w-full max-w-[360px] h-auto rounded-lg border border-[#2A4B7C]"
+              />
+            </div>
+
+            <div className="p-3 border-t border-[#2A4B7C] bg-[#0F2342] grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleNativeShare}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#FFC72C] hover:bg-amber-300 text-[#0A1628] font-black text-xs sm:text-sm cursor-pointer"
+              >
+                <Share2 className="w-4 h-4 shrink-0" />
+                分享／儲存照片
+              </button>
+              <a
+                href={exportedResult.objectUrl}
+                download={exportedResult.filename}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#162A4A] hover:bg-[#1e3a66] text-white border border-[#2A4B7C] font-bold text-xs sm:text-sm"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                下載 PNG 檔案
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
