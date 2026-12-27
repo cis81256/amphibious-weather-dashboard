@@ -25,6 +25,7 @@ import type {
 import { WeatherCardTemplate } from './WeatherCardTemplate';
 import { IntlNewsCardTemplate } from './IntlNewsCardTemplate';
 import { PlaAnalysisCardTemplate } from './PlaAnalysisCardTemplate';
+import { ThunderCardPanel } from './ThunderCardPanel';
 import { cleanNewsTitle } from './newsUtils';
 
 const CARD_WIDTH = 1080;
@@ -41,6 +42,7 @@ export const DailyCardsStudio: React.FC = () => {
   const [snapshot, setSnapshot] = useState<DailyCardsSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeCard, setActiveCard] = useState<CardKind>(readInitialCard);
+  const [weatherMode, setWeatherMode] = useState<'thunder_canvas' | 'warroom_html'>('thunder_canvas');
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
@@ -309,6 +311,8 @@ export const DailyCardsStudio: React.FC = () => {
       ? [...snapshot.candidate_pools.pla_cn, ...snapshot.candidate_pools.strait].slice(0, 12)
       : snapshot.candidate_pools[candidateBucket] || [];
 
+  const isThunderCanvasActive = activeCard === 'weather' && weatherMode === 'thunder_canvas';
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#060b14]">
       {/* 獨立系統頂欄（完全獨立於主戰情系統，無跨系統分頁列） */}
@@ -323,7 +327,7 @@ export const DailyCardsStudio: React.FC = () => {
               迅雷戰情｜每日情報圖卡產製系統
             </h1>
             <span className="hidden md:inline-block font-mono-num text-[11px] px-2 py-0.5 rounded bg-[#162A4A] border border-[#2A4B7C] text-slate-300">
-              1080px 統一戰情規格・同步：{snapshot.display_time}
+              同步：{snapshot.display_time}
             </span>
           </div>
 
@@ -336,20 +340,22 @@ export const DailyCardsStudio: React.FC = () => {
               <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
               恢復自動內容
             </button>
-            <button
-              type="button"
-              onClick={handleExportPng}
-              disabled={exporting}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#FFC72C] hover:bg-amber-300 disabled:opacity-60 text-[#0A1628] font-black text-xs sm:text-sm cursor-pointer shadow"
-            >
-              <Download className="w-4 h-4" />
-              {exporting ? '正在合成高清 PNG...' : '一鍵下載高清 PNG（1080px × 2x）'}
-            </button>
+            {!isThunderCanvasActive && (
+              <button
+                type="button"
+                onClick={handleExportPng}
+                disabled={exporting}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#FFC72C] hover:bg-amber-300 disabled:opacity-60 text-[#0A1628] font-black text-xs sm:text-sm cursor-pointer shadow"
+              >
+                <Download className="w-4 h-4" />
+                {exporting ? '正在合成高清 PNG...' : '一鍵下載高清 PNG（1080px × 2x）'}
+              </button>
+            )}
           </div>
         </div>
       </header>
 
-      <main className="max-w-[1680px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+      <main className="w-full max-w-[1680px] mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-clip">
         {exportError && (
           <div className="app-widget rounded-xl border border-red-500/60 bg-red-950/50 px-4 py-2.5 text-xs text-red-100 flex items-center justify-between gap-2">
             <span>⚠️ PNG 產製失敗：{exportError}</span>
@@ -390,6 +396,29 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            {activeCard === 'weather' && (
+              <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="氣象圖卡輸出風格">
+                <button
+                  type="button"
+                  onClick={() => setWeatherMode('thunder_canvas')}
+                  className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
+                    weatherMode === 'thunder_canvas' ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  新風格（迅雷 Canvas）
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWeatherMode('warroom_html')}
+                  className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
+                    weatherMode === 'warroom_html' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  戰情室舊版（HTML）
+                </button>
+              </div>
+            )}
+
             <div className="inline-flex items-center gap-1.5 bg-[#081221] border border-[#2A4B7C] rounded-lg px-2.5 py-1.5">
               <button
                 type="button"
@@ -416,7 +445,18 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
         </section>
 
-        {/* 左側 1080px 預覽 ＋ 右側快速編輯與新聞候選池 */}
+        {/* 新風格：迅雷氣象 Canvas 引擎（預設深藍完整版 1x，支援白底／速覽／2x 與單一 Blob 下載） */}
+        {isThunderCanvasActive ? (
+          <ThunderCardPanel
+            snapshot={snapshot}
+            weatherData={weatherData}
+            loading={!snapshot}
+            loadError={error}
+            footerText={footerText}
+            showFooter={showFooter}
+          />
+        ) : (
+        /* 左側 1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
           <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs text-slate-300 mb-3">
@@ -730,6 +770,7 @@ export const DailyCardsStudio: React.FC = () => {
             )}
           </div>
         </div>
+        )}
       </main>
 
       {/* 匯出結果彈窗：專解 iPhone Chrome/Safari 封鎖 async 下載，支援系統分享直傳 LINE、長按存相簿與一鍵下載 */}

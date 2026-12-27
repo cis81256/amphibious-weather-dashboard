@@ -277,3 +277,20 @@
   color: var(--xl-text-primary);
   white-space: nowrap;
 }
+
+/* ==================== ThunderCard Canvas 預覽與單次下載狀態 ==================== */
+#tc-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#tc-image[hidden] {
+  display: none;
+}
+
+#tc-png[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
