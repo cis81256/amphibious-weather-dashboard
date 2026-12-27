@@ -2,8 +2,10 @@ name: Daily 06:00 Weather & Landing Assessment Update
 
 on:
   schedule:
-    # 避開 UTC 整點尖峰（GitHub Actions 整點易延遲或漏觸發），改設 UTC 22:03 = 台灣時間 06:03
-    - cron: '3 22 * * *'
+    # 1) UTC 21:37 = 台灣 05:37（錯開 UTC 22:00 全球尖峰，確保上午 06:00 前備妥最新湖口氣象與海岸精算）
+    - cron: '37 21 * * *'
+    # 2) UTC 01:17 = 台灣 09:17（自動補抓國防部上午 09:00 發布之當日 06:00 共軍動態與晨間軍情新聞）
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
