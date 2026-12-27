@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import {
+  Check,
   CheckCircle2,
   CloudSun,
+  Copy,
   Download,
   ExternalLink,
   Eye,
@@ -11,6 +13,8 @@ import {
   Newspaper,
   RotateCcw,
   Share2,
+  Shuffle,
+  Sparkles,
   X
 } from 'lucide-react';
 import type {
@@ -26,6 +30,8 @@ import { IntlNewsCardTemplate } from './IntlNewsCardTemplate';
 import { PlaAnalysisCardTemplate } from './PlaAnalysisCardTemplate';
 import { ThunderCardPanel } from './ThunderCardPanel';
 import { cleanNewsTitle } from './newsUtils';
+import type { ThunderCardEditorialOverrides } from './thunderCardAdapter';
+import { buildCardAiPrompt, PROMPT_ART_STYLES } from './promptGenerator';
 
 const CARD_WIDTH = 1080;
 
@@ -42,10 +48,18 @@ export const DailyCardsStudio: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [activeCard, setActiveCard] = useState<CardKind>(readInitialCard);
   const [weatherResetSignal, setWeatherResetSignal] = useState(0);
+  const [weatherOverrides, setWeatherOverrides] = useState<ThunderCardEditorialOverrides>({});
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+
+  // 一鍵生成 AI 繪圖提示詞彈窗狀態
+  const [promptModalOpen, setPromptModalOpen] = useState(false);
+  const [promptStyleId, setPromptStyleId] = useState<string>(PROMPT_ART_STYLES[0].id);
+  const [promptDraft, setPromptDraft] = useState('');
+  const [promptCopied, setPromptCopied] = useState(false);
+  const promptTextareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [exportedResult, setExportedResult] = useState<{
     objectUrl: string;
     filename: string;
@@ -111,6 +125,59 @@ export const DailyCardsStudio: React.FC = () => {
       window.removeEventListener('resize', updateMetrics);
     };
   }, [activeCard, weatherData, intlData, plaData, showFooter, footerText]);
+
+  const openPromptModal = (customStyleId?: string) => {
+    if (!snapshot || !weatherData || !intlData || !plaData) return;
+    const styleId = customStyleId || promptStyleId;
+    setPromptStyleId(styleId);
+    setPromptDraft(
+      buildCardAiPrompt({
+        cardKind: activeCard,
+        styleId,
+        snapshot,
+        weatherData,
+        weatherOverrides,
+        intlData,
+        plaData,
+        footerText,
+        showFooter
+      })
+    );
+    setPromptCopied(false);
+    setPromptModalOpen(true);
+  };
+
+  const handleRandomPromptStyle = () => {
+    const others = PROMPT_ART_STYLES.filter((s) => s.id !== promptStyleId);
+    const next = others[Math.floor(Math.random() * others.length)] || PROMPT_ART_STYLES[0];
+    openPromptModal(next.id);
+  };
+
+  const handleCopyPrompt = async () => {
+    if (!promptDraft.trim()) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(promptDraft);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+    if (!copied && promptTextareaRef.current) {
+      promptTextareaRef.current.focus();
+      promptTextareaRef.current.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
+      setPromptCopied(true);
+      window.setTimeout(() => setPromptCopied(false), 2600);
+    }
+  };
 
   const handleReset = () => {
     if (!snapshot) return;
@@ -334,6 +401,14 @@ export const DailyCardsStudio: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => openPromptModal()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FFC72C]/70 bg-[#FFC72C]/15 hover:bg-[#FFC72C] hover:text-[#0A1628] text-xs font-black text-[#FFC72C] transition cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              一鍵生成 AI 提示詞
+            </button>
+            <button
+              type="button"
               onClick={handleReset}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2A4B7C] bg-[#0F2342] hover:bg-[#162A4A] text-xs font-bold text-slate-200 cursor-pointer"
             >
@@ -432,6 +507,7 @@ export const DailyCardsStudio: React.FC = () => {
             footerText={footerText}
             showFooter={showFooter}
             resetSignal={weatherResetSignal}
+            onOverridesChange={setWeatherOverrides}
           />
         ) : (
         /* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
@@ -684,6 +760,113 @@ export const DailyCardsStudio: React.FC = () => {
         </div>
         )}
       </main>
+
+      {/* 一鍵生成 AI 繪圖提示詞彈窗（支援 6 種風格切換／隨機抽風與跨裝置一鍵複製） */}
+      {promptModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="一鍵生成 AI 繪圖提示詞"
+        >
+          <div className="w-full max-w-2xl max-h-[92vh] rounded-2xl bg-[#0A1628] border border-[#2A4B7C] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-4 py-3 border-b border-[#2A4B7C] flex items-center justify-between gap-2 bg-[#0F2342]">
+              <div className="flex items-center gap-2 min-w-0">
+                <Sparkles className="w-5 h-5 text-[#FFC72C] shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-sm sm:text-base font-black text-white truncate">
+                    一鍵生成 AI 繪圖提示詞（自動帶入當日實測與手動研判）
+                  </div>
+                  <div className="text-[11px] text-slate-300">
+                    複製後可直接貼至 Gemini、ChatGPT、Nano Banana 等 AI 繪圖工具變換版面風格
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPromptModalOpen(false)}
+                className="p-1.5 rounded-lg bg-[#081221] text-slate-300 hover:text-white border border-[#2A4B7C] cursor-pointer"
+                aria-label="關閉提示詞視窗"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 space-y-3 overflow-y-auto flex-1 bg-[#081221]">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-slate-200">選擇視覺設計方向（避免每天版面重複）：</span>
+                  <button
+                    type="button"
+                    onClick={handleRandomPromptStyle}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#162A4A] hover:bg-[#1e3a66] border border-[#2A4B7C] text-[#FFC72C] font-bold cursor-pointer"
+                  >
+                    <Shuffle className="w-3.5 h-3.5" />
+                    隨機換一種風格
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+                  {PROMPT_ART_STYLES.map((st) => {
+                    const active = promptStyleId === st.id;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => openPromptModal(st.id)}
+                        className={`px-2.5 py-2 rounded-lg border font-bold text-left transition cursor-pointer ${
+                          active
+                            ? 'bg-[#FFC72C] text-[#0A1628] border-[#FFC72C]'
+                            : 'bg-[#0A1628] text-slate-200 border-[#2A4B7C] hover:bg-[#162A4A]'
+                        }`}
+                      >
+                        {st.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <textarea
+                ref={promptTextareaRef}
+                rows={15}
+                value={promptDraft}
+                onChange={(e) => setPromptDraft(e.target.value)}
+                aria-label="AI 繪圖提示詞內容"
+                className="w-full rounded-xl bg-[#0A1628] border border-[#2A4B7C] p-3 text-xs sm:text-sm text-slate-100 leading-relaxed font-sans focus:outline-none focus:border-[#FFC72C]"
+              />
+            </div>
+
+            <div className="px-4 py-3 border-t border-[#2A4B7C] bg-[#0F2342] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] text-slate-300">
+                可於上方文字框直接微調後再複製，所有數值與重疊時段已鎖定實測結果。
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyPrompt}
+                className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-lg font-black text-xs sm:text-sm transition cursor-pointer ${
+                  promptCopied
+                    ? 'bg-[#10B981] text-[#0A1628]'
+                    : 'bg-[#FFC72C] hover:bg-amber-300 text-[#0A1628]'
+                }`}
+              >
+                {promptCopied ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    已複製提示詞！可直接貼上
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" />
+                    一鍵複製完整提示詞
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 匯出結果彈窗：專解 iPhone Chrome/Safari 封鎖 async 下載，支援系統分享直傳 LINE、長按存相簿與一鍵下載 */}
       {exportedResult && (

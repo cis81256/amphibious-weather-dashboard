@@ -8,6 +8,7 @@ import {
 import type { DailyCardsSnapshot, HukouWeatherCardData } from './types';
 import {
   toWeatherCard,
+  type ThunderCardEditorialOverrides,
   type ThunderCardMapAttachment
 } from './thunderCardAdapter';
 
@@ -50,6 +51,7 @@ interface ThunderCardPanelProps {
   footerText: string;
   showFooter: boolean;
   resetSignal?: number;
+  onOverridesChange?: (overrides: ThunderCardEditorialOverrides) => void;
 }
 
 type PreviewInstance = ReturnType<typeof createThunderPreview>;
@@ -61,7 +63,8 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
   loadError = null,
   footerText,
   showFooter,
-  resetSignal = 0
+  resetSignal = 0,
+  onOverridesChange
 }) => {
   // 預設深藍完整版、1 倍；若使用者曾選擇過合法風格則保留偏好
   const [theme, setTheme] = useState<WeatherCardTheme>(readSavedTheme);
@@ -93,6 +96,16 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
 
   const trendDays = useMemo(() => weatherData?.trend_6d ?? [], [weatherData]);
   const locationKey = weatherData?.location ?? '';
+
+  // 同步目前選取日期與科長手動研判／提醒給外層（供一鍵生成 AI 提示詞同步帶入）
+  useEffect(() => {
+    onOverridesChange?.({
+      selectedDayIndex,
+      notes: hasManualNotes ? notesText.split(/\r?\n/) : undefined,
+      takeaway: hasManualTakeaway ? takeawayText : undefined,
+      maps
+    });
+  }, [onOverridesChange, selectedDayIndex, hasManualNotes, notesText, hasManualTakeaway, takeawayText, maps]);
 
   // 持久化合法風格選擇，不影響資料或表單
   useEffect(() => {
