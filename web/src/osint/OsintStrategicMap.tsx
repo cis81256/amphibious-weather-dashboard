@@ -204,18 +204,18 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
   return (
     <section
       id="osint-map"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3.5 print-surface print-break-avoid"
+      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-sky-400" />
-            <h2 className="text-sm sm:text-base font-bold text-white">
-              全區戰略衛星地圖與點位測站詳情（MapLibre）
+            <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
+            <h2 className="text-sm sm:text-base font-bold text-white truncate">
+              全區戰略衛星地圖與測站詳情
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            共用戰情室 Esri 衛星底圖。點選任一點位檢視 48 小時硬門檻曲線、潮汐極值與即時官方 ICAO METAR / TAF。
+            點選任一點位檢視 48 小時作業安全上限曲線、滿／乾潮極值與即時官方航空氣象（METAR / TAF）。
           </p>
         </div>
 
@@ -293,7 +293,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                       : 'bg-blue-500/20 text-blue-200 border border-blue-400/50'
                 }`}
               >
-                當前：{selectedSite.current.status === 'go' ? '適宜開窗' : selectedSite.current.status === 'marginal' ? '勉可受限' : '不宜（否決）'}
+                當前：{selectedSite.current.status === 'go' ? '適宜開窗' : selectedSite.current.status === 'marginal' ? '勉可受限' : '超限不宜'}
               </span>
             </div>
 
@@ -311,26 +311,26 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
             {selectedSite.current.veto_reasons.length > 0 && (
               <div className="rounded-lg bg-blue-950/60 border border-blue-500/45 px-3 py-2 text-xs text-blue-200 flex items-start gap-2">
                 <ShieldOff className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold">當前觸發物理硬門檻否決（不宜登陸）：</span>
+                <div className="min-w-0 break-words">
+                  <span className="font-bold">當前達作業安全上限（超限不宜）：</span>
                   {selectedSite.current.veto_reasons.join('；')}
                 </div>
               </div>
             )}
 
             {/* 48h Threshold Curve */}
-            <div className="bg-[#08101e] rounded-lg border border-slate-800 p-3">
-              <div className="flex items-center justify-between text-xs mb-1">
+            <div className="bg-[#08101e] rounded-lg border border-slate-800 p-3 w-full max-w-full overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs mb-1">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">
                   {isAmphib ? (
                     <Waves className="w-3.5 h-3.5 text-sky-400" />
                   ) : (
                     <Plane className="w-3.5 h-3.5 text-indigo-400" />
                   )}
-                  未來 48 小時 {isAmphib ? '浪高（m）' : '最大陣風（m/s）'} vs. 硬門檻
+                  未來 48 小時 {isAmphib ? '浪高（m）' : '最大陣風（m/s）'} vs. 安全上限
                 </span>
                 <span className="font-mono-num text-[11px] text-blue-300 font-semibold">
-                  阻斷門檻（不宜）：{gateThreshold} {isAmphib ? 'm' : 'm/s'}
+                  安全上限：{gateThreshold} {isAmphib ? 'm' : 'm/s'}
                 </span>
               </div>
               <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-28 overflow-visible">
@@ -433,12 +433,12 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                   )}
                 </div>
                 {selectedSite.aviation.metar?.raw && (
-                  <div className="font-mono-num text-[11px] bg-black/60 text-emerald-300 border border-slate-800 rounded p-2 overflow-x-auto">
+                  <div className="font-mono-num text-[11px] bg-black/60 text-emerald-300 border border-slate-800 rounded p-2 break-all whitespace-pre-wrap">
                     {selectedSite.aviation.metar.raw}
                   </div>
                 )}
                 {selectedSite.aviation.taf?.raw && (
-                  <div className="font-mono-num text-[10px] bg-slate-900/90 text-slate-300 border border-slate-800 rounded p-2 overflow-x-auto leading-relaxed">
+                  <div className="font-mono-num text-[10px] bg-slate-900/90 text-slate-300 border border-slate-800 rounded p-2 break-all whitespace-pre-wrap leading-relaxed">
                     {selectedSite.aviation.taf.raw}
                   </div>
                 )}

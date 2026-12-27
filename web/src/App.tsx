@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  BarChart3,
   CalendarClock,
   Globe2,
   MapPin,
@@ -28,9 +29,10 @@ import { TypewriterIntelPanel } from './components/TypewriterIntelPanel';
 import { ForecastHeatmap } from './components/ForecastHeatmap';
 import { InteractiveControlsBar } from './components/InteractiveControlsBar';
 import { RulesModal } from './components/RulesModal';
-import { OsintDashboardView } from './osint/OsintDashboardView';
+import { OsintDashboardView, type MobileOsintTab } from './osint/OsintDashboardView';
 
 type PrimaryPerspective = 'osint' | 'amphibious';
+type MobileAppTab = MobileOsintTab | 'coast21';
 
 const COAST_ZONES: Array<{ id: CoastZoneFilter; label: string }> = [
   { id: 'all', label: '全區 (21)' },
@@ -59,6 +61,7 @@ function readInitialPerspective(): PrimaryPerspective {
 
 export default function App() {
   const [perspective, setPerspective] = useState<PrimaryPerspective>(readInitialPerspective);
+  const [mobileOsintTab, setMobileOsintTab] = useState<MobileOsintTab>('overview');
   const [zoneFilter, setZoneFilter] = useState<CoastZoneFilter>('all');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -326,38 +329,65 @@ export default function App() {
     }
   }, [snapshot, activeDay]);
 
+  const activeMobileTab: MobileAppTab = perspective === 'amphibious' ? 'coast21' : mobileOsintTab;
+
+  const handleSelectMobileTab = useCallback(
+    (tab: MobileAppTab) => {
+      if (tab === 'coast21') {
+        handleChangePerspective('amphibious');
+      } else {
+        setMobileOsintTab(tab);
+        handleChangePerspective('osint');
+      }
+    },
+    [handleChangePerspective]
+  );
+
+  const mobileTabTitleMap: Record<MobileAppTab, string> = {
+    overview: '情報總覽',
+    windows: '48h 開窗',
+    map: '戰略地圖',
+    ledger: '臺海台帳',
+    coast21: '21段精算'
+  };
+
   const topCommandBar = (
     <div
-      className="sticky top-0 z-40 border-b border-sky-500/30 bg-[#050a14]/95 backdrop-blur-md no-print"
+      className="sticky top-0 z-40 border-b border-sky-500/30 bg-[#050a14]/96 backdrop-blur-md no-print w-full max-w-full"
       data-export-ignore="true"
     >
-      <div className="max-w-[1680px] mx-auto px-3 sm:px-4 py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-        <div className="flex items-center justify-between sm:justify-start gap-2 text-xs">
+      {/* 手機直式 App 單列頂部標頭（< 768px） */}
+      <div className="flex md:hidden items-center justify-between px-3 h-12 w-full max-w-full">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+          <span className="text-sm font-black tracking-wide text-white truncate">
+            北臺戰情・{mobileTabTitleMap[activeMobileTab]}
+          </span>
+        </div>
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-[10px] font-bold text-sky-200 shrink-0">
+          <Smartphone className="w-3 h-3" />
+          APP 模式
+        </span>
+      </div>
+
+      {/* 電腦／平板版頂部雙主視角切換列（>= 768px） */}
+      <div className="hidden md:flex max-w-[1680px] mx-auto px-4 py-1.5 items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs min-w-0">
           <span className="inline-flex items-center gap-1.5 font-black tracking-wider text-sky-300 truncate">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
-            <span className="sm:hidden">北臺 OSINT × 21 段兩棲戰情</span>
-            <span className="hidden sm:inline">TAIWAN OSINT × 北臺 21 段兩棲戰情（鹽港溪—東澳南溪）</span>
+            TAIWAN OSINT × 北臺 21 段兩棲戰情（鹽港溪—東澳南溪）
           </span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0">
-            {isMobileViewport ? (
-              <>
-                <Smartphone className="w-3 h-3 text-sky-400" />
-                手機版
-              </>
-            ) : (
-              <>
-                <Monitor className="w-3 h-3 text-sky-400" />
-                電腦版
-              </>
-            )}
+            <Monitor className="w-3 h-3 text-sky-400" />
+            電腦版
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/90 w-full sm:w-auto">
+        <div className="inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/90 shrink-0">
           <button
             type="button"
             onClick={() => handleChangePerspective('osint')}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
               perspective === 'osint'
                 ? 'bg-sky-500 text-slate-950 shadow-sm'
                 : 'text-slate-300 hover:text-white'
@@ -369,7 +399,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleChangePerspective('amphibious')}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
               perspective === 'amphibious'
                 ? 'bg-sky-500 text-slate-950 shadow-sm'
                 : 'text-slate-300 hover:text-white'
@@ -383,68 +413,55 @@ export default function App() {
     </div>
   );
 
-  // 手機版專屬底部單手快速導覽列（< 768px 自動顯示）
+  // 手機直式原生 App 底部 5 大主頁籤（< 768px 自動顯示，100% 滿寬無溢出）
   const mobileBottomDock = (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-700/90 bg-[#050a14]/96 backdrop-blur-md px-2 py-1.5 no-print"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-slate-700/90 bg-[#050a14]/98 backdrop-blur-md px-1.5 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] no-print w-full max-w-full"
       data-export-ignore="true"
-      aria-label="手機快速導覽"
+      aria-label="手機 App 底部導覽列"
     >
-      <div className="grid grid-cols-4 gap-1 text-[11px] font-bold">
-        <button
-          type="button"
-          onClick={() => {
-            handleChangePerspective('osint');
-            setTimeout(() => document.getElementById('osint-matrix')?.scrollIntoView({ behavior: 'smooth' }), 60);
-          }}
-          className={`flex flex-col items-center justify-center py-1 rounded-lg transition cursor-pointer ${
-            perspective === 'osint' ? 'text-sky-300 bg-sky-500/15' : 'text-slate-400'
-          }`}
-        >
-          <Globe2 className="w-4 h-4 mb-0.5" />
-          風險矩陣
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            handleChangePerspective('osint');
-            setTimeout(() => document.getElementById('osint-heatmap')?.scrollIntoView({ behavior: 'smooth' }), 60);
-          }}
-          className="flex flex-col items-center justify-center py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer"
-        >
-          <CalendarClock className="w-4 h-4 mb-0.5 text-sky-400" />
-          48h 開窗
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            handleChangePerspective('osint');
-            setTimeout(() => document.getElementById('osint-map')?.scrollIntoView({ behavior: 'smooth' }), 60);
-          }}
-          className="flex flex-col items-center justify-center py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer"
-        >
-          <MapPin className="w-4 h-4 mb-0.5 text-sky-400" />
-          戰略地圖
-        </button>
-        <button
-          type="button"
-          onClick={() => handleChangePerspective('amphibious')}
-          className={`flex flex-col items-center justify-center py-1 rounded-lg transition cursor-pointer ${
-            perspective === 'amphibious' ? 'text-sky-300 bg-sky-500/15' : 'text-slate-400'
-          }`}
-        >
-          <Radar className="w-4 h-4 mb-0.5" />
-          21 段精算
-        </button>
+      <div className="grid grid-cols-5 gap-1 text-[11px] font-bold">
+        {(
+          [
+            { id: 'overview', label: '總覽', Icon: Globe2 },
+            { id: 'windows', label: '開窗', Icon: CalendarClock },
+            { id: 'map', label: '地圖', Icon: MapPin },
+            { id: 'ledger', label: '台帳', Icon: BarChart3 },
+            { id: 'coast21', label: '21段', Icon: Radar }
+          ] as const
+        ).map(({ id, label, Icon }) => {
+          const active = activeMobileTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleSelectMobileTab(id)}
+              className={`flex flex-col items-center justify-center min-h-[46px] rounded-xl transition cursor-pointer relative ${
+                active
+                  ? 'text-sky-300 bg-sky-500/15'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {active && <span className="absolute top-0.5 w-6 h-0.5 rounded-full bg-sky-400" />}
+              <Icon className={`w-4 h-4 mb-0.5 ${active ? 'text-sky-300' : 'text-slate-400'}`} />
+              <span className="leading-none">{label}</span>
+            </button>
+          );
+        })}
       </div>
     </nav>
   );
 
   if (perspective === 'osint') {
     return (
-      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] pb-16 md:pb-0">
+      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] pb-[calc(4.2rem+env(safe-area-inset-bottom))] md:pb-0">
         {topCommandBar}
-        <OsintDashboardView onJumpToBeach3D={handleJumpToBeach3D} />
+        <OsintDashboardView
+          isMobileViewport={isMobileViewport}
+          mobileTab={mobileOsintTab}
+          onChangeMobileTab={setMobileOsintTab}
+          onJumpToBeach3D={handleJumpToBeach3D}
+        />
         {mobileBottomDock}
       </div>
     );
@@ -479,7 +496,7 @@ export default function App() {
   const isSplitInteractive = viewMode === 'interactive' && selectedBeach !== null;
 
   return (
-    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip pb-[calc(4.2rem+env(safe-area-inset-bottom))] md:pb-0">
       {topCommandBar}
       <div ref={dashboardRef} className="flex-1 bg-[#060b14] w-full max-w-full overflow-x-clip">
         <HeaderBar

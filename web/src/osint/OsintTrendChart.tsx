@@ -46,7 +46,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
   return (
     <section
       id="osint-trend"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3.5 print-surface print-break-avoid"
+      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
@@ -111,7 +111,69 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
         </div>
       </div>
 
-      <div className="w-full overflow-x-auto">
+      {/* 手機直式專用（< 768px）：100% 滿寬近 14 日趨勢圖（免橫向滑動、絕不超出邊界） */}
+      <div className="block md:hidden w-full max-w-full overflow-hidden">
+        {(() => {
+          const mEntries = entries.slice(-14);
+          const mW = 360;
+          const mH = 190;
+          const mPadL = 28;
+          const mPadR = 10;
+          const mPadT = 22;
+          const mPadB = 26;
+          const mPlotW = mW - mPadL - mPadR;
+          const mPlotH = mH - mPadT - mPadB;
+          const mStep = mPlotW / Math.max(1, mEntries.length);
+          const mBarW = Math.max(10, mStep * 0.64);
+          const mY = (v: number) => mPadT + mPlotH - (v / maxVal) * mPlotH;
+          return (
+            <svg viewBox={`0 0 ${mW} ${mH}`} className="w-full h-auto block">
+              <rect
+                x={mPadL}
+                y={mY(stats.q3)}
+                width={mPlotW}
+                height={Math.max(2, mY(stats.q1) - mY(stats.q3))}
+                fill="#334155"
+                fillOpacity="0.45"
+              />
+              <line x1={mPadL} y1={mPadT + mPlotH} x2={mW - mPadR} y2={mPadT + mPlotH} stroke="#475569" strokeWidth="1" />
+              <line x1={mPadL} y1={mY(stats.median)} x2={mW - mPadR} y2={mY(stats.median)} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="4 3" />
+              <line x1={mPadL} y1={mY(stats.upper_fence)} x2={mW - mPadR} y2={mY(stats.upper_fence)} stroke="#f87171" strokeWidth="1.3" strokeDasharray="3 3" />
+              <text x={mPadL - 4} y={mY(stats.upper_fence) + 3} textAnchor="end" fontSize="8.5" fill="#f87171" fontFamily="JetBrains Mono">
+                {stats.upper_fence}
+              </text>
+              <text x={mW - mPadR} y={mY(stats.upper_fence) - 4} textAnchor="end" fontSize="8.5" fill="#f87171">
+                異常上界（近14日）
+              </text>
+              {mEntries.map((entry, idx) => {
+                const val = entry[metric];
+                const x = mPadL + idx * mStep + (mStep - mBarW) / 2;
+                const y = mY(val);
+                const h = Math.max(2, mPadT + mPlotH - y);
+                const isAnom = val > stats.upper_fence;
+                return (
+                  <g key={entry.date} onClick={() => setHoverIdx(entries.length - 14 + idx)} className="cursor-pointer">
+                    <rect x={x} y={y} width={mBarW} height={h} fill={isAnom ? '#ef4444' : meta.color} rx="2" />
+                    {val > 0 && (
+                      <text x={x + mBarW / 2} y={y - 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={isAnom ? '#fca5a5' : '#e2e8f0'} fontFamily="JetBrains Mono">
+                        {val}
+                      </text>
+                    )}
+                    {(idx % 3 === 0 || idx === mEntries.length - 1) && (
+                      <text x={x + mBarW / 2} y={mH - 8} textAnchor="middle" fontSize="8" fill="#94a3b8" fontFamily="JetBrains Mono">
+                        {entry.date.slice(5)}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+          );
+        })()}
+      </div>
+
+      {/* 電腦／平板版專用（>= 768px）：完整 30 日趨勢圖 */}
+      <div className="hidden md:block w-full overflow-x-auto">
         <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full min-w-[680px] h-auto">
           <rect
             x={padL}

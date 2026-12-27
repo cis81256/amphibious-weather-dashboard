@@ -98,7 +98,7 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
   return (
     <section
       id="osint-ledger"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3.5 print-surface print-break-before"
+      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-before"
     >
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
@@ -131,9 +131,9 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-700 bg-[#0d1729] p-0.5 text-xs">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 no-print">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+          <div className="grid grid-cols-3 sm:inline-flex rounded-lg border border-slate-700 bg-[#0d1729] p-0.5 text-xs w-full sm:w-auto">
             {(
               [
                 ['7', '近 7 區間'],
@@ -145,7 +145,7 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
                 key={val}
                 type="button"
                 onClick={() => setRange(val)}
-                className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+                className={`px-2.5 py-1.5 sm:py-1 rounded-md font-semibold transition cursor-pointer ${
                   range === val ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -160,7 +160,7 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
             aria-label="驗證狀態篩選"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | VerificationStatus)}
-            className="text-xs rounded-lg border border-slate-700 bg-[#0d1729] px-2.5 py-1.5 text-slate-200 font-medium"
+            className="text-xs rounded-lg border border-slate-700 bg-[#0d1729] px-2.5 py-2 sm:py-1.5 text-slate-200 font-medium w-full sm:w-auto"
           >
             <option value="all">全部驗證狀態</option>
             <option value="official_verified">僅官方確認</option>
@@ -170,7 +170,7 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
           </select>
         </div>
 
-        <div className="relative">
+        <div className="relative w-full sm:w-56">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             id="osint-ledger-search"
@@ -180,7 +180,7 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜尋事件（警巡、零架次）"
-            className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0d1729] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400 w-56"
+            className="pl-8 pr-3 py-2 sm:py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0d1729] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400 w-full"
           />
         </div>
       </div>

@@ -64,12 +64,12 @@ export const InteractiveControlsBar: React.FC<InteractiveControlsBarProps> = ({
 }) => {
   return (
     <div
-      className="rounded-xl border border-slate-800 bg-[#081121]/92 px-3 py-2 space-y-2 w-full max-w-full overflow-hidden"
+      className="app-widget rounded-xl border border-slate-800 bg-[#081121]/92 px-3 py-2 space-y-2"
       data-export-ignore="true"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2">
         {/* 左側：載具濾鏡（手機橫向滑動單列、桌機自動排列） */}
-        <div className="flex items-center gap-1 overflow-x-auto flex-nowrap sm:flex-wrap pb-0.5 sm:pb-0 min-w-0 w-full sm:w-auto">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap pb-0.5 sm:pb-0 min-w-0 w-full sm:w-auto">
           {VEHICLE_FILTERS.map((vf) => {
             const active = vehicleFilter === vf.id;
             return (
@@ -89,8 +89,8 @@ export const InteractiveControlsBar: React.FC<InteractiveControlsBarProps> = ({
           })}
         </div>
 
-        {/* 中央：24 小時緊湊滑桿 + 播放 + 時段 */}
-        <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px] max-w-[480px]">
+        {/* 中央：24 小時緊湊滑桿（手機 100% 滿寬不超框） */}
+        <div className="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[240px] sm:max-w-[480px] min-w-0">
           <button
             type="button"
             onClick={onTogglePlay}

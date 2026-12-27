@@ -15,6 +15,7 @@ import type { OsintSite, OsintSnapshot, TimeSlot } from './types';
 interface OsintHeatmapProps {
   snapshot: OsintSnapshot;
   onSelectSite?: (siteId: string) => void;
+  onJumpToMap?: (siteId: string) => void;
   onJumpToBeach3D?: (beachId: string) => void;
 }
 
@@ -41,12 +42,13 @@ function statusBadgeCls(status: TimeSlot['status']): string {
 function statusShortLabel(status: TimeSlot['status']): string {
   if (status === 'go') return '適宜開窗';
   if (status === 'marginal') return '勉可受限';
-  return '不宜（否決）';
+  return '超限不宜';
 }
 
 export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
   snapshot,
   onSelectSite,
+  onJumpToMap,
   onJumpToBeach3D
 }) => {
   const [regionFilter, setRegionFilter] = useState<'all' | 'north' | 'hengchun'>('all');
@@ -76,21 +78,21 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
   return (
     <section
       id="osint-heatmap"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
+      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <CalendarClock className="w-4 h-4 text-sky-400" />
             <h2 className="text-sm sm:text-base font-bold text-white">
-              48 小時多點同步開窗熱力圖（逐 3 小時 × 物理硬門檻）
+              48 小時多點同步開窗（逐 3 小時 × 作業安全上限）
             </h2>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-500/15 text-teal-200 border border-teal-400/30">
               即時公開模型
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            配色：<strong className="text-red-300">紅＝適宜登陸／開窗</strong>、<strong className="text-yellow-300">黃＝勉可</strong>、<strong className="text-blue-300">藍＝不宜（硬門檻否決 ⊘）</strong>。
+            配色：<strong className="text-red-300">紅＝適宜登陸／開窗</strong>、<strong className="text-yellow-300">黃＝勉可</strong>、<strong className="text-blue-300">藍＝超限不宜（單項超標 ⊘）</strong>。
           </p>
         </div>
 
@@ -360,14 +362,21 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               )}
-              {onSelectSite && (
-                <a
-                  href="#osint-map"
-                  onClick={() => onSelectSite(inspectedSite.id)}
-                  className="text-xs font-semibold text-sky-300 hover:text-sky-200"
+              {(onJumpToMap || onSelectSite) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectSite?.(inspectedSite.id);
+                    if (onJumpToMap) {
+                      onJumpToMap(inspectedSite.id);
+                    } else {
+                      document.getElementById('osint-map')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="text-xs font-semibold text-sky-300 hover:text-sky-200 cursor-pointer"
                 >
                   於地圖檢視 →
-                </a>
+                </button>
               )}
             </div>
           </div>
@@ -447,8 +456,8 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                   key={r}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/45 font-medium"
                 >
-                  <ShieldOff className="w-3.5 h-3.5" />
-                  硬門檻否決（不宜登陸）：{r}
+                  <ShieldOff className="w-3.5 h-3.5 shrink-0" />
+                  超限不宜：{r}
                 </span>
               ))}
               {inspectedSlot.marginal_reasons.map((r) => (
@@ -456,14 +465,14 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                   key={r}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-yellow-500/20 text-yellow-200 border border-yellow-400/45 font-medium"
                 >
-                  <AlertCircle className="w-3.5 h-3.5" />
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   勉可受限：{r}
                 </span>
               ))}
             </div>
           ) : (
             <div className="text-xs text-red-300 font-medium">
-              ⚠ 該時段環境條件適宜登陸／開窗（未觸發物理硬門檻，仍須搭配縱軸軍事徵候獨立判讀）。
+              ⚠ 該時段環境條件適宜登陸／開窗（未逾作業安全上限，仍須搭配縱軸軍事徵候獨立判讀）。
             </div>
           )}
         </div>

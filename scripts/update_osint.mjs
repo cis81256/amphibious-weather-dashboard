@@ -315,13 +315,13 @@ function evaluateSite48h(site, weatherHourly, marineHourly, aviationInfo, baseHo
       }
 
       if (waveH >= gates.wave_no_go_m) {
-        vetoReasons.push(`浪高 ${waveH.toFixed(2)}m ≥ 兩棲硬門檻 ${gates.wave_no_go_m}m`);
+        vetoReasons.push(`浪高 ${waveH.toFixed(2)}m 達兩棲作業安全上限（${gates.wave_no_go_m}m）`);
       }
       if (maxGust >= gates.gust_no_go_ms) {
-        vetoReasons.push(`陣風 ${maxGust.toFixed(1)}m/s ≥ 作業硬門檻 ${gates.gust_no_go_ms}m/s`);
+        vetoReasons.push(`陣風 ${maxGust.toFixed(1)}m/s 達作業安全上限（${gates.gust_no_go_ms}m/s）`);
       }
       if (maxPrecip >= gates.precip_no_go_mm) {
-        vetoReasons.push(`強降雨 ${maxPrecip.toFixed(1)}mm/h ≥ 硬門檻 ${gates.precip_no_go_mm}mm/h`);
+        vetoReasons.push(`強降雨 ${maxPrecip.toFixed(1)}mm/h 達作業安全上限（${gates.precip_no_go_mm}mm/h）`);
       }
 
       if (!vetoReasons.length) {
@@ -348,13 +348,13 @@ function evaluateSite48h(site, weatherHourly, marineHourly, aviationInfo, baseHo
         Number(site.terrain_score) * 0.1;
     } else {
       if (minVis < gates.vis_no_go_m) {
-        vetoReasons.push(`能見度 ${minVis}m < 空降硬門檻 ${gates.vis_no_go_m}m`);
+        vetoReasons.push(`能見度 ${minVis}m 低於空降安全下限（${gates.vis_no_go_m}m）`);
       }
       if (maxGust >= gates.gust_no_go_ms) {
-        vetoReasons.push(`陣風 ${maxGust.toFixed(1)}m/s ≥ 旋翼／傘降硬門檻 ${gates.gust_no_go_ms}m/s`);
+        vetoReasons.push(`陣風 ${maxGust.toFixed(1)}m/s 達旋翼／傘降安全上限（${gates.gust_no_go_ms}m/s）`);
       }
       if (maxPrecip >= gates.precip_no_go_mm) {
-        vetoReasons.push(`降雨 ${maxPrecip.toFixed(1)}mm/h ≥ 硬門檻 ${gates.precip_no_go_mm}mm/h`);
+        vetoReasons.push(`降雨 ${maxPrecip.toFixed(1)}mm/h 達作業安全上限（${gates.precip_no_go_mm}mm/h）`);
       }
 
       if (!vetoReasons.length) {
@@ -388,7 +388,7 @@ function evaluateSite48h(site, weatherHourly, marineHourly, aviationInfo, baseHo
     let finalScore;
     if (vetoReasons.length) {
       status = 'no_go';
-      statusLabel = '不利（門檻否決）';
+      statusLabel = '不宜（超限）';
       finalScore = Math.round(Math.min(rawScore, 25));
     } else if (marginalReasons.length || rawScore < 62) {
       status = 'marginal';
@@ -396,7 +396,7 @@ function evaluateSite48h(site, weatherHourly, marineHourly, aviationInfo, baseHo
       finalScore = Math.round(Math.min(rawScore, 58));
     } else {
       status = 'go';
-      statusLabel = '有利（環境開窗）';
+      statusLabel = '適宜（環境開窗）';
       finalScore = Math.round(clamp(rawScore, 62, 95));
     }
 
@@ -602,10 +602,10 @@ function classify2dRisk(sites, ledgerAnalysis, iwIndicators) {
   let envLabel = '局部勉可（區域分化）';
   if (goRatio >= 0.45 && nogoRatio < 0.25) {
     envLevel = 'favorable';
-    envLabel = '有利（多點開窗）';
+    envLabel = '適宜（多點開窗）';
   } else if (!(goRatio >= 0.15 || nogoRatio < 0.55)) {
     envLevel = 'unfavorable';
-    envLabel = '不利（硬門檻阻斷為主）';
+    envLabel = '不宜（多數超限受阻）';
   }
 
   const triggered = iwIndicators.filter((i) => i.status === 'triggered').length;
@@ -642,7 +642,7 @@ function classify2dRisk(sites, ledgerAnalysis, iwIndicators) {
       watch_count: watch,
       recent_7d_anomalies: recentAnom
     },
-    executive_summary: `環境窗口與軍事徵候採獨立二維判讀：未來 24 小時全區 ${totalSlots} 個點位時段中，環境開窗 ${totalGo} 時段（北部 ${northGo}、恆春 ${southGo}）、硬門檻否決 ${totalNoGo} 時段，環境軸判定為「${envLabel}」；軍事徵候軸因近 7 日異常 ${recentAnom} 次且 ${watch} 項 I&W 指標處於觀察狀態，判定為「${iwLabel}」。兩軸絕不混算為單一分數。`
+    executive_summary: `環境窗口與軍事徵候採獨立二維判讀：未來 24 小時全區 ${totalSlots} 個點位時段中，適宜開窗 ${totalGo} 時段（北部 ${northGo}、恆春 ${southGo}）、超限不宜 ${totalNoGo} 時段，環境軸判定為「${envLabel}」；軍事徵候軸因近 7 日異常 ${recentAnom} 次且 ${watch} 項預警徵候指標處於觀察狀態，判定為「${iwLabel}」。兩軸絕不混算為單一分數。`
   };
 }
 

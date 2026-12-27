@@ -1,11 +1,11 @@
 {
   "schema_version": "2.1.0",
-  "generated_at": "2026-12-27T17:22:41+08:00",
-  "sync_cutoff_label": "2026-12-27 17:22 UTC+8",
+  "generated_at": "2026-12-27T17:56:26+08:00",
+  "sync_cutoff_label": "2026-12-27 17:56 UTC+8",
   "cwa_status": {
-    "configured": true,
-    "active": true,
-    "note": "已偵測並驗證共用 CWA_API_KEY（桃竹 3D 戰情室採 CWA 實測，全區 48h 同步矩陣採 Open-Meteo＋NOAA 統一口徑）。"
+    "configured": false,
+    "active": false,
+    "note": "本機未設 CWA_API_KEY，全區統一採用 Open-Meteo（氣象／海象）＋ NOAA AviationWeather（METAR/TAF）；GitHub Actions 排程將共用既有機密設定。"
   },
   "provenance_summary": {
     "weather_and_marine": {
@@ -41,7 +41,7 @@
       "watch_count": 2,
       "recent_7d_anomalies": 0
     },
-    "executive_summary": "環境窗口與軍事徵候採獨立二維判讀：未來 24 小時全區 64 個點位時段中，環境開窗 21 時段（北部 21、恆春 0）、硬門檻否決 19 時段，環境軸判定為「局部勉可（區域分化）」；軍事徵候軸因近 7 日異常 0 次且 2 項 I&W 指標處於觀察狀態，判定為「常態偏警（持續觀察）」。兩軸絕不混算為單一分數。"
+    "executive_summary": "環境窗口與軍事徵候採獨立二維判讀：未來 24 小時全區 64 個點位時段中，適宜開窗 21 時段（北部 21、恆春 0）、超限不宜 19 時段，環境軸判定為「局部勉可（區域分化）」；軍事徵候軸因近 7 日異常 0 次且 2 項預警徵候指標處於觀察狀態，判定為「常態偏警（持續觀察）」。兩軸絕不混算為單一分數。"
   },
   "synchronized_windows": {
     "north_sync_go": [
@@ -243,11 +243,11 @@
         "hour": 15,
         "is_night": false,
         "status": "no_go",
-        "status_label": "不利（門檻否決）",
+        "status_label": "不宜（超限）",
         "index": 25,
         "veto_triggered": true,
         "veto_reasons": [
-          "浪高 2.04m ≥ 兩棲硬門檻 2m"
+          "浪高 2.04m 達兩棲作業安全上限（2m）"
         ],
         "marginal_reasons": [],
         "metrics": {
@@ -269,7 +269,7 @@
       "best_24h_slot": {
         "label": "12/28 12:00",
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 67
       },
       "summary_24h": {
@@ -319,13 +319,13 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
-          "wdir": 40,
+          "wdir": 60,
           "wspd_kt": 13,
           "wgst_kt": null,
           "visib": "6+",
@@ -359,11 +359,11 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 2.04m ≥ 兩棲硬門檻 2m"
+            "浪高 2.04m 達兩棲作業安全上限（2m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -476,7 +476,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 62,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -559,7 +559,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 67,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -586,7 +586,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 68,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -613,7 +613,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 66,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -640,7 +640,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 69,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -667,7 +667,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 77,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -694,7 +694,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 78,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -750,7 +750,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 74,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -777,7 +777,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 77,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -832,11 +832,11 @@
         "hour": 15,
         "is_night": false,
         "status": "no_go",
-        "status_label": "不利（門檻否決）",
+        "status_label": "不宜（超限）",
         "index": 25,
         "veto_triggered": true,
         "veto_reasons": [
-          "浪高 2.02m ≥ 兩棲硬門檻 2m"
+          "浪高 2.02m 達兩棲作業安全上限（2m）"
         ],
         "marginal_reasons": [],
         "metrics": {
@@ -858,7 +858,7 @@
       "best_24h_slot": {
         "label": "12/28 12:00",
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 69
       },
       "summary_24h": {
@@ -908,13 +908,13 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
-          "wdir": 40,
+          "wdir": 60,
           "wspd_kt": 13,
           "wgst_kt": null,
           "visib": "6+",
@@ -948,11 +948,11 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 2.02m ≥ 兩棲硬門檻 2m"
+            "浪高 2.02m 達兩棲作業安全上限（2m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -1065,7 +1065,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 64,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1148,7 +1148,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 69,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1175,7 +1175,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 68,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1202,7 +1202,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 63,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1229,7 +1229,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 65,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1256,7 +1256,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 71,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1283,7 +1283,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 73,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1339,7 +1339,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 71,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1366,7 +1366,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 77,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1448,7 +1448,7 @@
       "best_24h_slot": {
         "label": "12/28 12:00",
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 68
       },
       "summary_24h": {
@@ -1498,13 +1498,13 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
-          "wdir": 40,
+          "wdir": 60,
           "wspd_kt": 13,
           "wgst_kt": null,
           "visib": "6+",
@@ -1627,7 +1627,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 63,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1737,7 +1737,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 68,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1764,7 +1764,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 68,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1791,7 +1791,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 67,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1818,7 +1818,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 72,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1845,7 +1845,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 80,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1872,7 +1872,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 80,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1928,7 +1928,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 71,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -1955,7 +1955,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 75,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2037,7 +2037,7 @@
       "best_24h_slot": {
         "label": "12/28 03:00",
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 88
       },
       "summary_24h": {
@@ -2051,13 +2051,13 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
-          "wdir": 40,
+          "wdir": 60,
           "wspd_kt": 13,
           "wgst_kt": null,
           "visib": "6+",
@@ -2121,7 +2121,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 79,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2148,7 +2148,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 84,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2175,7 +2175,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 87,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2202,7 +2202,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2229,7 +2229,7 @@
           "hour": 6,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2256,7 +2256,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 83,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2283,7 +2283,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 83,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2310,7 +2310,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 83,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2395,7 +2395,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 80,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2480,7 +2480,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 85,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2507,7 +2507,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 75,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2562,7 +2562,7 @@
         "hour": 15,
         "is_night": false,
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 78,
         "veto_triggered": false,
         "veto_reasons": [],
@@ -2586,7 +2586,7 @@
       "best_24h_slot": {
         "label": "12/28 00:00",
         "status": "go",
-        "status_label": "有利（環境開窗）",
+        "status_label": "適宜（環境開窗）",
         "index": 88
       },
       "summary_24h": {
@@ -2600,13 +2600,13 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
-          "wdir": 40,
+          "wdir": 60,
           "wspd_kt": 13,
           "wgst_kt": null,
           "visib": "6+",
@@ -2640,7 +2640,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 78,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2667,7 +2667,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 86,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2694,7 +2694,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 86,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2721,7 +2721,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2748,7 +2748,7 @@
           "hour": 3,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2775,7 +2775,7 @@
           "hour": 6,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2802,7 +2802,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 84,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2829,7 +2829,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 85,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2856,7 +2856,7 @@
           "hour": 15,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 87,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2883,7 +2883,7 @@
           "hour": 18,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 86,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2910,7 +2910,7 @@
           "hour": 21,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 86,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -2937,7 +2937,7 @@
           "hour": 0,
           "is_night": true,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 88,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -3022,7 +3022,7 @@
           "hour": 9,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 91,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -3049,7 +3049,7 @@
           "hour": 12,
           "is_night": false,
           "status": "go",
-          "status_label": "有利（環境開窗）",
+          "status_label": "適宜（環境開窗）",
           "index": 78,
           "veto_triggered": false,
           "veto_reasons": [],
@@ -3104,11 +3104,11 @@
         "hour": 15,
         "is_night": false,
         "status": "no_go",
-        "status_label": "不利（門檻否決）",
+        "status_label": "不宜（超限）",
         "index": 25,
         "veto_triggered": true,
         "veto_reasons": [
-          "陣風 18.4m/s ≥ 作業硬門檻 16m/s"
+          "陣風 18.4m/s 達作業安全上限（16m/s）"
         ],
         "marginal_reasons": [],
         "metrics": {
@@ -3180,13 +3180,13 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 17,
           "dewp_c": 11,
-          "wdir": 10,
+          "wdir": 20,
           "wspd_kt": 4,
           "wgst_kt": null,
           "visib": "6+",
@@ -3201,8 +3201,8 @@
               "base": 4500
             },
             {
-              "cover": "BKN",
-              "base": 6200
+              "cover": "OVC",
+              "base": 5800
             }
           ]
         },
@@ -3220,11 +3220,11 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.4m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.4m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3249,11 +3249,11 @@
           "hour": 18,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.4m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.4m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3278,11 +3278,11 @@
           "hour": 21,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.2m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.2m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3307,11 +3307,11 @@
           "hour": 0,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.0m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.0m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3366,11 +3366,11 @@
           "hour": 6,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.2m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.2m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3395,11 +3395,11 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.7m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.7m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3424,11 +3424,11 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.1m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.1m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3453,11 +3453,11 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.5m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.5m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3511,11 +3511,11 @@
           "hour": 21,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.9m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.9m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3540,11 +3540,11 @@
           "hour": 0,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 17.6m/s ≥ 作業硬門檻 16m/s"
+            "陣風 17.6m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3569,11 +3569,11 @@
           "hour": 3,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 17.7m/s ≥ 作業硬門檻 16m/s"
+            "陣風 17.7m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3598,11 +3598,11 @@
           "hour": 6,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 19.0m/s ≥ 作業硬門檻 16m/s"
+            "陣風 19.0m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3627,11 +3627,11 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.4m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.4m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3656,11 +3656,11 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.9m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.9m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3713,12 +3713,12 @@
         "hour": 15,
         "is_night": false,
         "status": "no_go",
-        "status_label": "不利（門檻否決）",
+        "status_label": "不宜（超限）",
         "index": 25,
         "veto_triggered": true,
         "veto_reasons": [
-          "浪高 2.20m ≥ 兩棲硬門檻 2m",
-          "陣風 18.1m/s ≥ 作業硬門檻 16m/s"
+          "浪高 2.20m 達兩棲作業安全上限（2m）",
+          "陣風 18.1m/s 達作業安全上限（16m/s）"
         ],
         "marginal_reasons": [],
         "metrics": {
@@ -3790,13 +3790,13 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 17,
           "dewp_c": 11,
-          "wdir": 10,
+          "wdir": 20,
           "wspd_kt": 4,
           "wgst_kt": null,
           "visib": "6+",
@@ -3811,8 +3811,8 @@
               "base": 4500
             },
             {
-              "cover": "BKN",
-              "base": 6200
+              "cover": "OVC",
+              "base": 5800
             }
           ]
         },
@@ -3830,12 +3830,12 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 2.20m ≥ 兩棲硬門檻 2m",
-            "陣風 18.1m/s ≥ 作業硬門檻 16m/s"
+            "浪高 2.20m 達兩棲作業安全上限（2m）",
+            "陣風 18.1m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -3860,11 +3860,11 @@
           "hour": 18,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 2.02m ≥ 兩棲硬門檻 2m"
+            "浪高 2.02m 達兩棲作業安全上限（2m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4011,11 +4011,11 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.4m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.4m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4040,11 +4040,11 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.3m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.3m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4159,11 +4159,11 @@
           "hour": 0,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.3m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.3m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4188,11 +4188,11 @@
           "hour": 3,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 16.8m/s ≥ 作業硬門檻 16m/s"
+            "陣風 16.8m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4217,11 +4217,11 @@
           "hour": 6,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 17.0m/s ≥ 作業硬門檻 16m/s"
+            "陣風 17.0m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4246,11 +4246,11 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.4m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.4m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4275,11 +4275,11 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 18.9m/s ≥ 作業硬門檻 16m/s"
+            "陣風 18.9m/s 達作業安全上限（16m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4332,12 +4332,12 @@
         "hour": 15,
         "is_night": false,
         "status": "no_go",
-        "status_label": "不利（門檻否決）",
+        "status_label": "不宜（超限）",
         "index": 25,
         "veto_triggered": true,
         "veto_reasons": [
-          "浪高 1.98m ≥ 兩棲硬門檻 1.8m",
-          "陣風 18.1m/s ≥ 作業硬門檻 15.5m/s"
+          "浪高 1.98m 達兩棲作業安全上限（1.8m）",
+          "陣風 18.1m/s 達作業安全上限（15.5m/s）"
         ],
         "marginal_reasons": [],
         "metrics": {
@@ -4409,13 +4409,13 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:22:41+08:00",
+        "fetched_at": "2026-12-27T17:56:26+08:00",
         "metar": {
-          "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:00:00.000Z",
+          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
+          "report_time": "2026-12-27T09:30:00.000Z",
           "temp_c": 17,
           "dewp_c": 11,
-          "wdir": 10,
+          "wdir": 20,
           "wspd_kt": 4,
           "wgst_kt": null,
           "visib": "6+",
@@ -4430,8 +4430,8 @@
               "base": 4500
             },
             {
-              "cover": "BKN",
-              "base": 6200
+              "cover": "OVC",
+              "base": 5800
             }
           ]
         },
@@ -4449,12 +4449,12 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.98m ≥ 兩棲硬門檻 1.8m",
-            "陣風 18.1m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.98m 達兩棲作業安全上限（1.8m）",
+            "陣風 18.1m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4479,11 +4479,11 @@
           "hour": 18,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.86m ≥ 兩棲硬門檻 1.8m"
+            "浪高 1.86m 達兩棲作業安全上限（1.8m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4508,12 +4508,12 @@
           "hour": 21,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.80m ≥ 兩棲硬門檻 1.8m",
-            "陣風 15.5m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.80m 達兩棲作業安全上限（1.8m）",
+            "陣風 15.5m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4599,11 +4599,11 @@
           "hour": 6,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "陣風 15.8m/s ≥ 作業硬門檻 15.5m/s"
+            "陣風 15.8m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4628,12 +4628,12 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.80m ≥ 兩棲硬門檻 1.8m",
-            "陣風 16.4m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.80m 達兩棲作業安全上限（1.8m）",
+            "陣風 16.4m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4658,12 +4658,12 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.82m ≥ 兩棲硬門檻 1.8m",
-            "陣風 16.3m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.82m 達兩棲作業安全上限（1.8m）",
+            "陣風 16.3m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4688,11 +4688,11 @@
           "hour": 15,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.80m ≥ 兩棲硬門檻 1.8m"
+            "浪高 1.80m 達兩棲作業安全上限（1.8m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4717,11 +4717,11 @@
           "hour": 18,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.82m ≥ 兩棲硬門檻 1.8m"
+            "浪高 1.82m 達兩棲作業安全上限（1.8m）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4746,12 +4746,12 @@
           "hour": 21,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.90m ≥ 兩棲硬門檻 1.8m",
-            "陣風 15.7m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
+            "陣風 15.7m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4776,12 +4776,12 @@
           "hour": 0,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.90m ≥ 兩棲硬門檻 1.8m",
-            "陣風 16.3m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
+            "陣風 16.3m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4806,12 +4806,12 @@
           "hour": 3,
           "is_night": true,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.90m ≥ 兩棲硬門檻 1.8m",
-            "陣風 16.8m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
+            "陣風 16.8m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4836,12 +4836,12 @@
           "hour": 6,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.88m ≥ 兩棲硬門檻 1.8m",
-            "陣風 17.0m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.88m 達兩棲作業安全上限（1.8m）",
+            "陣風 17.0m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4866,12 +4866,12 @@
           "hour": 9,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.86m ≥ 兩棲硬門檻 1.8m",
-            "陣風 18.4m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.86m 達兩棲作業安全上限（1.8m）",
+            "陣風 18.4m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4896,12 +4896,12 @@
           "hour": 12,
           "is_night": false,
           "status": "no_go",
-          "status_label": "不利（門檻否決）",
+          "status_label": "不宜（超限）",
           "index": 25,
           "veto_triggered": true,
           "veto_reasons": [
-            "浪高 1.84m ≥ 兩棲硬門檻 1.8m",
-            "陣風 18.9m/s ≥ 作業硬門檻 15.5m/s"
+            "浪高 1.84m 達兩棲作業安全上限（1.8m）",
+            "陣風 18.9m/s 達作業安全上限（15.5m/s）"
           ],
           "marginal_reasons": [],
           "metrics": {
@@ -4933,13 +4933,13 @@
       "icao": "RCKH",
       "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
       "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:22:41+08:00",
+      "fetched_at": "2026-12-27T17:56:26+08:00",
       "metar": {
-        "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
-        "report_time": "2026-12-27T09:00:00.000Z",
+        "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
+        "report_time": "2026-12-27T09:30:00.000Z",
         "temp_c": 17,
         "dewp_c": 11,
-        "wdir": 10,
+        "wdir": 20,
         "wspd_kt": 4,
         "wgst_kt": null,
         "visib": "6+",
@@ -4954,8 +4954,8 @@
             "base": 4500
           },
           {
-            "cover": "BKN",
-            "base": 6200
+            "cover": "OVC",
+            "base": 5800
           }
         ]
       },
@@ -4970,13 +4970,13 @@
       "icao": "RCTP",
       "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
       "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:22:41+08:00",
+      "fetched_at": "2026-12-27T17:56:26+08:00",
       "metar": {
-        "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
-        "report_time": "2026-12-27T09:00:00.000Z",
+        "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
+        "report_time": "2026-12-27T09:30:00.000Z",
         "temp_c": 12,
         "dewp_c": 7,
-        "wdir": 40,
+        "wdir": 60,
         "wspd_kt": 13,
         "wgst_kt": null,
         "visib": "6+",

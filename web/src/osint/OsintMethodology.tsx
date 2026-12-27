@@ -10,26 +10,53 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
   return (
     <section
       id="osint-methodology"
-      className="scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-4 print-surface print-break-avoid"
+      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-4 print-surface print-break-avoid"
     >
       <div className="flex items-center gap-2">
-        <BookOpenCheck className="w-4 h-4 text-sky-400" />
-        <h2 className="text-sm sm:text-base font-bold text-white">物理硬門檻（Hard Gates）、來源口徑與免責聲明</h2>
+        <BookOpenCheck className="w-4 h-4 text-sky-400 shrink-0" />
+        <h2 className="text-sm sm:text-base font-bold text-white">作業安全上限（單項超標即判不宜）、來源與免責聲明</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div className="space-y-2">
+        <div className="space-y-2 min-w-0">
           <h3 className="font-bold text-slate-200 flex items-center gap-1.5">
-            <Scale className="w-4 h-4 text-sky-400" />
-            一票否決硬門檻規則（取代純加權平均）
+            <Scale className="w-4 h-4 text-sky-400 shrink-0" />
+            作業安全上限判定原則（取代容易失真的純加權平均）
           </h3>
-          <div className="overflow-x-auto">
+          <p className="text-slate-400 leading-relaxed">
+            只要任一關鍵海氣象因子超出載具可承受上限（例如兩棲浪高逾 2.0m），即直接判定為「超限不宜（藍燈）」，不會因其他條件晴朗而被平均分稀釋。
+          </p>
+
+          {/* 手機版 100% 寬度卡片 */}
+          <div className="block sm:hidden space-y-2">
+            <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-2.5 space-y-1">
+              <div className="font-bold text-white">兩棲登陸（北＋恆春 6 點）</div>
+              <div className="text-blue-200">
+                <strong>超限不宜（藍燈 ≤ 25）：</strong>浪高 ≥ 1.8–2.0 m、陣風 ≥ 15.5–17 m/s 或時雨量 ≥ 10 mm
+              </div>
+              <div className="text-yellow-200">
+                <strong>警戒區間（黃燈 ≤ 58）：</strong>浪高 ≥ 1.3–1.4 m、陣風 ≥ 11–12.5 m/s 或乾潮低水位（&lt; 20–30%）
+              </div>
+            </div>
+            <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-2.5 space-y-1">
+              <div className="font-bold text-white">空降／機降（林口／桃園機場）</div>
+              <div className="text-blue-200">
+                <strong>超限不宜（藍燈 ≤ 25）：</strong>能見度 &lt; 1,200–1,500 m、陣風 ≥ 16–18 m/s 或降雨 ≥ 8–10 mm
+              </div>
+              <div className="text-yellow-200">
+                <strong>警戒區間（黃燈 ≤ 58）：</strong>能見度 &lt; 3,500–4,000 m、陣風 ≥ 11.5–13 m/s 或低雲 ≥ 80–85%
+              </div>
+            </div>
+          </div>
+
+          {/* 電腦版表格 */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-700 text-slate-400">
                   <th className="py-1.5 pr-2">任務類型</th>
-                  <th className="py-1.5 px-2 text-blue-300">硬門檻否決（藍燈 ≤ 25・不宜登陸）</th>
-                  <th className="py-1.5 pl-2 text-yellow-300">警戒封頂（黃燈 ≤ 58・勉可登陸；無受限則紅燈適宜）</th>
+                  <th className="py-1.5 px-2 text-blue-300">超限不宜（藍燈 ≤ 25・單項超標）</th>
+                  <th className="py-1.5 pl-2 text-yellow-300">警戒區間（黃燈 ≤ 58・無受限則紅燈適宜）</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-300">
@@ -48,11 +75,11 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 min-w-0">
           <h3 className="font-bold text-slate-200">資料來源與透明分級</h3>
           <ul className="space-y-1.5 text-slate-300 leading-relaxed list-disc pl-4">
             <li>
-              <strong className="text-white">CWA OpenData 共用狀態：</strong>
+              <strong className="text-white">中央氣象署（CWA OpenData）狀態：</strong>
               {snapshot.cwa_status.note}
             </li>
             <li>

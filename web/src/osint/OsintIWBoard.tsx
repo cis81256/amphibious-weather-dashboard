@@ -8,17 +8,17 @@ interface OsintIWBoardProps {
 
 export const OsintIWBoard: React.FC<OsintIWBoardProps> = ({ snapshot }) => {
   return (
-    <section id="osint-iw" className="scroll-mt-24 space-y-4 print-break-avoid">
-      <div className="rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3.5 print-surface">
+    <section id="osint-iw" className="scroll-mt-24 space-y-4 print-break-avoid w-full max-w-full min-w-0">
+      <div className="app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-sky-400" />
-            <h2 className="text-sm sm:text-base font-bold text-white">
-              徵候與預警追蹤板（Indicators &amp; Warning, I&amp;W Matrix）
+          <div className="flex items-center gap-2 min-w-0">
+            <Activity className="w-4 h-4 text-sky-400 shrink-0" />
+            <h2 className="text-sm sm:text-base font-bold text-white truncate">
+              軍事徵候預警追蹤（防務指標）
             </h2>
           </div>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-            驅動二維矩陣縱軸（Y 軸）
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+            驅動二維矩陣縱軸
           </span>
         </div>
 
@@ -82,18 +82,30 @@ export const OsintIWBoard: React.FC<OsintIWBoardProps> = ({ snapshot }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-4 space-y-3 print-surface">
+        <div className="lg:col-span-7 app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3 print-surface">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-sky-400" />
-              <h2 className="text-sm sm:text-base font-bold text-white">公開研究：當面兵力結構依據（常數背景）</h2>
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0" />
+              <h2 className="text-sm sm:text-base font-bold text-white truncate">公開研究：當面兵力結構（常數背景）</h2>
             </div>
-            <span className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">
-              公開研究彙整
+            <span className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold shrink-0">
+              公開研究
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* 手機版 100% 滿寬兵力卡片 */}
+          <div className="block sm:hidden space-y-2">
+            {snapshot.red_team.orbat.map((row) => (
+              <div key={row.unit} className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-2.5 space-y-1 text-xs">
+                <div className="font-bold text-white">{row.unit}</div>
+                <div className="text-sky-300 font-medium">{row.role}</div>
+                <div className="text-slate-300 leading-relaxed">{row.public_scale}</div>
+                <div className="text-[11px] text-slate-500">來源：{row.source}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-700 text-slate-400">

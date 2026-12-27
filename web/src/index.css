@@ -9,9 +9,27 @@
   }
 
   html,
-  body {
+  body,
+  #root {
+    width: 100%;
     max-width: 100%;
     overflow-x: clip;
+  }
+
+  /* 手機直式 App Widget 100% 滿寬防超出邊界規則 */
+  .app-widget {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   body {
