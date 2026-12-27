@@ -7,20 +7,19 @@ interface OsintRiskMatrixProps {
 }
 
 const IW_ROWS: Array<{ level: IWAxisLevel; label: string; sub: string }> = [
-  { level: 'high', label: '高度警戒', sub: '多項徵候觸發' },
-  { level: 'elevated', label: '徵候升高', sub: '異常＋徵候升高' },
-  { level: 'watch', label: '常態偏警', sub: '部分指標觀察' },
-  { level: 'normal', label: '常態基線', sub: '落於 30 日常態' }
+  { level: 'high', label: '高度警戒', sub: '多項異常升高' },
+  { level: 'elevated', label: '徵候升高', sub: '架次與指標偏高' },
+  { level: 'watch', label: '常態偏警', sub: '部分指標持續關注' },
+  { level: 'normal', label: '常態基線', sub: '落於平時常態區間' }
 ];
 
 const ENV_COLS: Array<{ level: EnvAxisLevel; label: string; sub: string }> = [
-  { level: 'unfavorable', label: '不宜', sub: '多數超限受阻' },
-  { level: 'marginal', label: '局部勉可', sub: '區域分化／受限' },
+  { level: 'unfavorable', label: '不宜登陸', sub: '多數超限受阻' },
+  { level: 'marginal', label: '局部勉可', sub: '點位條件分化' },
   { level: 'favorable', label: '適宜開窗', sub: '多點同步開窗' }
 ];
 
 function getCellTone(row: IWAxisLevel, col: EnvAxisLevel): string {
-  // 軍用紅藍威脅配色：有利開窗（右欄）偏紅警示；不宜登陸（左欄）偏藍防衛有利
   if (row === 'high') {
     return col === 'favorable'
       ? 'bg-red-600/35 border-red-400/80 text-red-100'
@@ -54,34 +53,96 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
   const alert = ledger.rolling_window_alert;
 
   return (
-    <section id="osint-matrix" className="scroll-mt-24 space-y-3.5 print-break-avoid">
-      {alert?.triggered && (
-        <div className="rounded-xl border-l-4 border-l-red-500 border border-red-500/40 bg-red-950/45 p-3.5 print-surface">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-600 text-white">
-                  防誤判自動偵測・滾動視窗效應
-                </span>
-                <span className="text-xs font-mono-num text-red-200">
-                  7 日共機變動 -{alert.drop_pct}%（{alert.prior_7d_sum} → {alert.current_7d_sum} 架次）
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-red-100 leading-relaxed">{alert.message}</p>
+    <section className="space-y-3.5 w-full max-w-full min-w-0 print-break-avoid">
+      {/* 1. 近 7 日共軍動態（國防部每日 06:00 官方公布） */}
+      <div className="app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3 print-surface">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Plane className="w-4 h-4 text-sky-400 shrink-0" />
+            <h2 className="text-sm sm:text-base font-bold text-white truncate">
+              近 7 日共軍動態統計（國防部每日 06:00 官方公布）
+            </h2>
+          </div>
+          <span className="text-[11px] font-mono-num px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/35 shrink-0">
+            最新統計至 {ledger.latest_date} 06:00
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="rounded-xl bg-[#0d182d] border border-slate-700/75 p-3 print-subsurface min-w-0">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+              <span>近 7 日共機</span>
+              <Plane className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            </div>
+            <div className="mt-1 flex items-baseline gap-1">
+              <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">{cur7.aircraft_sum}</span>
+              <span className="text-[11px] sm:text-xs text-slate-400">架次</span>
+            </div>
+            <div className="mt-1 text-[10px] sm:text-[11px] text-slate-400 font-mono-num truncate">
+              日均 {cur7.aircraft_avg} ｜ 30日中位 {base30.aircraft.median}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#0d182d] border border-slate-700/75 p-3 print-subsurface min-w-0">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+              <span>近 7 日共艦</span>
+              <Ship className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            </div>
+            <div className="mt-1 flex items-baseline gap-1">
+              <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">{cur7.ships_sum}</span>
+              <span className="text-[11px] sm:text-xs text-slate-400">艘次</span>
+            </div>
+            <div className="mt-1 text-[10px] sm:text-[11px] text-slate-400 font-mono-num truncate">
+              日均 {cur7.ships_avg} ｜ 30日中位 {base30.ships.median}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#0d182d] border border-slate-700/75 p-3 print-subsurface min-w-0">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+              <span>近 7 日公務船</span>
+              <Anchor className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            </div>
+            <div className="mt-1 flex items-baseline gap-1">
+              <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">
+                {cur7.official_vessels_sum}
+              </span>
+              <span className="text-[11px] sm:text-xs text-slate-400">艘次</span>
+            </div>
+            <div className="mt-1 text-[10px] sm:text-[11px] text-slate-400 font-mono-num truncate">
+              日均 {cur7.official_vessels_avg} ｜ 30日中位 {base30.official_vessels.median}
             </div>
           </div>
         </div>
-      )}
 
+        {/* 週期比較防誤判提醒（若前週高點剛好滑出 7 日視窗） */}
+        {alert?.triggered && (
+          <div className="rounded-lg border-l-4 border-l-amber-400 border border-amber-500/35 bg-amber-950/35 p-3">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                    週期比較提醒・避免誤判
+                  </span>
+                  <span className="text-[11px] font-mono-num text-amber-200">
+                    7 日共機較前週 -{alert.drop_pct}%（{alert.prior_7d_sum} → {alert.current_7d_sum} 架次）
+                  </span>
+                </div>
+                <p className="text-xs text-amber-100/95 leading-relaxed">{alert.message}</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 2. 雙軸獨立風險矩陣（自然環境 × 軍事徵候） */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 w-full max-w-full">
-        {/* Left: 2D Matrix Widget (100% mobile width, table-fixed zero overflow) */}
         <div className="lg:col-span-6 app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 print-surface">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2 min-w-0">
               <Layers className="w-4 h-4 text-sky-400 shrink-0" />
               <h2 className="text-sm sm:text-base font-bold text-white truncate">
-                二維獨立風險矩陣（環境 × 徵候）
+                雙軸獨立風險矩陣（自然環境 × 軍事徵候）
               </h2>
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30 shrink-0">
@@ -90,7 +151,7 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
           </div>
 
           <p className="text-xs text-slate-400 mb-3 leading-relaxed">
-            橫軸僅反映未來 24 小時自然環境窗口；縱軸僅反映 30 日異常統計與軍事預警徵候，避免好天氣掩蓋低徵候或壞天氣掩蓋高集結。
+            橫軸代表北部未來 24 小時海氣象開窗條件；縱軸代表共軍活動是否異常升高。兩軸分開呈現，避免把「好天氣但無異常集結」誤看成高危機。
           </p>
 
           <div className="w-full max-w-full">
@@ -133,7 +194,7 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
                               <>
                                 <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-white leading-tight">
                                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-400 animate-pulse shrink-0" />
-                                  當前
+                                  當前態勢
                                 </span>
                                 <span className="text-[9px] sm:text-[10px] text-sky-200 truncate max-w-full">
                                   {row.label}×{col.label}
@@ -153,34 +214,33 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
           </div>
         </div>
 
-        {/* Right: Biaxial Executive Summary + 7d KPIs */}
-        <div className="lg:col-span-6 flex flex-col justify-between gap-3.5 min-w-0">
-          <div className="app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3 print-surface">
+        <div className="lg:col-span-6 app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 flex flex-col justify-between gap-3 print-surface">
+          <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <Compass className="w-4 h-4 text-sky-400 shrink-0" />
-                <h2 className="text-sm sm:text-base font-bold text-white truncate">當日雙軸研判摘要</h2>
+                <h2 className="text-sm sm:text-base font-bold text-white truncate">當日雙軸態勢摘要</h2>
               </div>
-              <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/35 shrink-0">
-                自動計算
+              <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 shrink-0">
+                100% 公開即時資料
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-3 print-subsurface min-w-0">
-                <div className="text-[11px] text-slate-400">X 軸・環境窗口（未來 24h）</div>
+                <div className="text-[11px] text-slate-400">橫軸・北部自然環境（未來 24h）</div>
                 <div className="text-sm font-bold text-sky-300 mt-0.5">{risk_matrix.env_axis.label}</div>
                 <div className="text-[11px] text-slate-300 mt-1 font-mono-num">
-                  開窗 {risk_matrix.env_axis.go_slots_24h} / 超限不宜 {risk_matrix.env_axis.no_go_slots_24h}（共{' '}
+                  適宜開窗 {risk_matrix.env_axis.go_slots_24h} / 超限不宜 {risk_matrix.env_axis.no_go_slots_24h}（共{' '}
                   {risk_matrix.env_axis.total_slots_24h} 時段）
                 </div>
               </div>
 
               <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-3 print-subsurface min-w-0">
-                <div className="text-[11px] text-slate-400">Y 軸・軍事徵候（預警追蹤）</div>
+                <div className="text-[11px] text-slate-400">縱軸・軍事徵候預警（國防部動態）</div>
                 <div className="text-sm font-bold text-amber-300 mt-0.5">{risk_matrix.iw_axis.label}</div>
                 <div className="text-[11px] text-slate-300 mt-1 font-mono-num">
-                  觸發 {risk_matrix.iw_axis.triggered_count} / 觀察 {risk_matrix.iw_axis.watch_count} / 7 日異常{' '}
+                  異常升高 {risk_matrix.iw_axis.triggered_count} / 持續關注 {risk_matrix.iw_axis.watch_count} / 近7日超標{' '}
                   {risk_matrix.iw_axis.recent_7d_anomalies}
                 </div>
               </div>
@@ -191,50 +251,9 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 print-surface">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>近 7 日敵機</span>
-                <Plane className="w-3.5 h-3.5 text-sky-400" />
-              </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">{cur7.aircraft_sum}</span>
-                <span className="text-xs text-slate-400">架次</span>
-              </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono-num">
-                日均 {cur7.aircraft_avg} ｜ 中位 {base30.aircraft.median}
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 print-surface">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>近 7 日敵艦</span>
-                <Ship className="w-3.5 h-3.5 text-emerald-400" />
-              </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">{cur7.ships_sum}</span>
-                <span className="text-xs text-slate-400">艘次</span>
-              </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono-num">
-                日均 {cur7.ships_avg} ｜ 中位 {base30.ships.median}
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 print-surface">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>近 7 日公務船</span>
-                <Anchor className="w-3.5 h-3.5 text-amber-400" />
-              </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="font-mono-num text-2xl sm:text-3xl font-bold text-white">
-                  {cur7.official_vessels_sum}
-                </span>
-                <span className="text-xs text-slate-400">艘次</span>
-              </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono-num">
-                日均 {cur7.official_vessels_avg} ｜ 中位 {base30.official_vessels.median}
-              </div>
-            </div>
+          <div className="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex flex-wrap items-center justify-between gap-2">
+            <span>資料來源：中華民國國防部、Open-Meteo、NOAA 航空氣象</span>
+            <span className="font-mono-num">更新：{snapshot.sync_cutoff_label}</span>
           </div>
         </div>
       </div>

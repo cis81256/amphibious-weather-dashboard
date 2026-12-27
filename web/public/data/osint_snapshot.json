@@ -1,52 +1,52 @@
 {
-  "schema_version": "2.1.0",
-  "generated_at": "2026-12-27T17:56:26+08:00",
-  "sync_cutoff_label": "2026-12-27 17:56 UTC+8",
+  "schema_version": "2.3.0",
+  "generated_at": "2026-12-27T18:42:08+08:00",
+  "sync_cutoff_label": "2026-12-27 18:42 UTC+8",
   "cwa_status": {
     "configured": false,
     "active": false,
-    "note": "本機未設 CWA_API_KEY，全區統一採用 Open-Meteo（氣象／海象）＋ NOAA AviationWeather（METAR/TAF）；GitHub Actions 排程將共用既有機密設定。"
+    "note": "北部 5 點 48 小時開窗分析採用 Open-Meteo 氣象／海象與 NOAA 桃園機場（RCTP）即時航空氣象；北臺 21 段精算於每日 06:00 排程連線中央氣象署開放資料平台。"
   },
   "provenance_summary": {
     "weather_and_marine": {
       "status": "live",
       "tier": "live_public_model",
-      "label": "即時公開資料（Open-Meteo Weather & Marine 全臺統一口徑）"
+      "label": "北部 5 點即時氣象與海象（Open-Meteo 統一基準）"
     },
     "aviation_metar_taf": {
       "status": "live",
       "tier": "official_verified",
-      "label": "官方公開航空氣象（NOAA AviationWeather.gov RCTP / RCKH）"
+      "label": "桃園國際機場官方即時航空氣象（NOAA AviationWeather RCTP）"
     },
     "strait_ledger": {
-      "status": "hybrid_seed",
-      "tier": "demo_seed",
-      "label": "混合台帳：11/30–12/13 為原靜態版參考區間，12/14 起標記為示範延續資料（可接每日自動抓取替換）"
+      "status": "verified",
+      "tier": "official_verified",
+      "label": "中華民國國防部全球資訊網「即時軍事動態」官方公告（近 30 日，全數官方原始紀錄）"
     }
   },
   "risk_matrix": {
     "env_axis": {
-      "level": "marginal",
-      "label": "局部勉可（區域分化）",
-      "go_slots_24h": 21,
-      "no_go_slots_24h": 19,
-      "total_slots_24h": 64,
-      "north_go_slots_24h": 21,
+      "level": "favorable",
+      "label": "適宜（多點開窗）",
+      "go_slots_24h": 25,
+      "no_go_slots_24h": 0,
+      "total_slots_24h": 40,
+      "north_go_slots_24h": 25,
       "hengchun_go_slots_24h": 0
     },
     "iw_axis": {
-      "level": "watch",
-      "label": "常態偏警（持續觀察）",
-      "triggered_count": 0,
-      "watch_count": 2,
-      "recent_7d_anomalies": 0
+      "level": "high",
+      "label": "高度警戒",
+      "triggered_count": 2,
+      "watch_count": 0,
+      "recent_7d_anomalies": 2
     },
-    "executive_summary": "環境窗口與軍事徵候採獨立二維判讀：未來 24 小時全區 64 個點位時段中，適宜開窗 21 時段（北部 21、恆春 0）、超限不宜 19 時段，環境軸判定為「局部勉可（區域分化）」；軍事徵候軸因近 7 日異常 0 次且 2 項預警徵候指標處於觀察狀態，判定為「常態偏警（持續觀察）」。兩軸絕不混算為單一分數。"
+    "executive_summary": "自然環境與軍事徵候採雙軸分開判讀：未來 24 小時北部 5 大重點點位共 40 個時段中，適宜開窗 25 時段、超限不宜 0 時段，環境軸為「適宜（多點開窗）」；軍事徵候軸依國防部近 7 日官方公告，共機累計 57 架次、共艦 41 艘次、公務船 19 艘次，2 項指標升高、0 項持續關注，判定為「高度警戒」。兩軸絕不混算為單一分數。"
   },
   "synchronized_windows": {
     "north_sync_go": [
       {
-        "slot_index": 1,
+        "slot_index": 0,
         "label": "12/27 18:00",
         "sites": [
           "林口台地",
@@ -55,7 +55,7 @@
         "count": 2
       },
       {
-        "slot_index": 2,
+        "slot_index": 1,
         "label": "12/27 21:00",
         "sites": [
           "林口台地",
@@ -64,7 +64,7 @@
         "count": 2
       },
       {
-        "slot_index": 3,
+        "slot_index": 2,
         "label": "12/28 00:00",
         "sites": [
           "觀音海岸",
@@ -74,7 +74,7 @@
         "count": 3
       },
       {
-        "slot_index": 4,
+        "slot_index": 3,
         "label": "12/28 03:00",
         "sites": [
           "海湖海灘",
@@ -85,7 +85,7 @@
         "count": 4
       },
       {
-        "slot_index": 5,
+        "slot_index": 4,
         "label": "12/28 06:00",
         "sites": [
           "林口台地",
@@ -94,7 +94,7 @@
         "count": 2
       },
       {
-        "slot_index": 6,
+        "slot_index": 5,
         "label": "12/28 09:00",
         "sites": [
           "林口台地",
@@ -103,7 +103,7 @@
         "count": 2
       },
       {
-        "slot_index": 7,
+        "slot_index": 6,
         "label": "12/28 12:00",
         "sites": [
           "海湖海灘",
@@ -115,7 +115,7 @@
         "count": 5
       },
       {
-        "slot_index": 8,
+        "slot_index": 7,
         "label": "12/28 15:00",
         "sites": [
           "海湖海灘",
@@ -127,7 +127,7 @@
         "count": 5
       },
       {
-        "slot_index": 9,
+        "slot_index": 8,
         "label": "12/28 18:00",
         "sites": [
           "海湖海灘",
@@ -138,7 +138,7 @@
         "count": 4
       },
       {
-        "slot_index": 10,
+        "slot_index": 9,
         "label": "12/28 21:00",
         "sites": [
           "海湖海灘",
@@ -149,7 +149,7 @@
         "count": 4
       },
       {
-        "slot_index": 11,
+        "slot_index": 10,
         "label": "12/29 00:00",
         "sites": [
           "海湖海灘",
@@ -161,7 +161,7 @@
         "count": 5
       },
       {
-        "slot_index": 12,
+        "slot_index": 11,
         "label": "12/29 03:00",
         "sites": [
           "海湖海灘",
@@ -171,7 +171,7 @@
         "count": 3
       },
       {
-        "slot_index": 14,
+        "slot_index": 13,
         "label": "12/29 09:00",
         "sites": [
           "海湖海灘",
@@ -183,7 +183,7 @@
         "count": 5
       },
       {
-        "slot_index": 15,
+        "slot_index": 14,
         "label": "12/29 12:00",
         "sites": [
           "海湖海灘",
@@ -193,11 +193,20 @@
           "桃園機場"
         ],
         "count": 5
+      },
+      {
+        "slot_index": 15,
+        "label": "12/29 15:00",
+        "sites": [
+          "海湖海灘",
+          "八里海岸",
+          "觀音海岸"
+        ],
+        "count": 3
       }
     ],
     "hengchun_sync_go": [],
     "all_slot_labels": [
-      "12/27 15:00",
       "12/27 18:00",
       "12/27 21:00",
       "12/28 00:00",
@@ -212,7 +221,8 @@
       "12/29 03:00",
       "12/29 06:00",
       "12/29 09:00",
-      "12/29 12:00"
+      "12/29 12:00",
+      "12/29 15:00"
     ]
   },
   "sites": [
@@ -227,7 +237,7 @@
       "lon": 121.258,
       "icao": "RCTP",
       "linked_beach_id": "haihu-linkou",
-      "linked_beach_label": "海湖海灘／林口下福海岸（21 段 3D 精算）",
+      "linked_beach_label": "海湖海灘／林口下福海岸（北臺 21 段精算）",
       "terrain_note": "桃園蘆竹沿海沙岸，緊鄰竹圍漁港、桃園機場與林口台地；退潮灘面拉長且東北季風期湧浪明顯。",
       "gates": {
         "wave_no_go_m": 2,
@@ -238,45 +248,46 @@
         "tide_min_rel": 0.25
       },
       "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
+        "time_iso": "2026-12-27T18:00",
+        "label": "12/27 18:00",
+        "hour": 18,
         "is_night": false,
-        "status": "no_go",
-        "status_label": "不宜（超限）",
-        "index": 25,
-        "veto_triggered": true,
-        "veto_reasons": [
-          "浪高 2.04m 達兩棲作業安全上限（2m）"
+        "status": "marginal",
+        "status_label": "勉可（條件受限）",
+        "index": 50,
+        "veto_triggered": false,
+        "veto_reasons": [],
+        "marginal_reasons": [
+          "浪高 1.84m 偏高（警戒區間 ≥1.4m）",
+          "處於乾潮低水位期（相對潮位 22%）"
         ],
-        "marginal_reasons": [],
         "metrics": {
-          "temp_c": 11.6,
+          "temp_c": 11.1,
           "precip_mm": 0,
-          "wind_ms": 5.6,
-          "gust_ms": 12.8,
-          "wind_dir_deg": 46,
+          "wind_ms": 4.5,
+          "gust_ms": 10.4,
+          "wind_dir_deg": 62,
           "visibility_m": 29460,
-          "low_cloud_pct": 70,
+          "low_cloud_pct": 5,
           "weather_label": "陰天",
-          "wave_height_m": 2.04,
-          "wave_period_s": 7,
-          "swell_height_m": 1.54,
-          "tide_msl_m": 0.38,
-          "tide_rel": 0.55
+          "wave_height_m": 1.84,
+          "wave_period_s": 6.7,
+          "swell_height_m": 1.42,
+          "tide_msl_m": -0.81,
+          "tide_rel": 0.22
         }
       },
       "best_24h_slot": {
-        "label": "12/28 12:00",
+        "label": "12/28 15:00",
         "status": "go",
         "status_label": "適宜（環境開窗）",
-        "index": 67
+        "index": 68
       },
       "summary_24h": {
-        "go_slots": 2,
+        "go_slots": 3,
         "marginal_slots": 5,
-        "no_go_slots": 1,
-        "veto_slots": 1
+        "no_go_slots": 0,
+        "veto_slots": 0
       },
       "tide_extremes": [
         {
@@ -313,20 +324,25 @@
           "type": "乾潮",
           "time": "2026-12-29T08:00",
           "height_m": -1.33
+        },
+        {
+          "type": "滿潮",
+          "time": "2026-12-29T14:00",
+          "height_m": 1.91
         }
       ],
       "aviation": {
         "icao": "RCTP",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+        "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
+        "fetched_at": "2026-12-27T18:42:08+08:00",
         "metar": {
-          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-          "report_time": "2026-12-27T09:30:00.000Z",
+          "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+          "report_time": "2026-12-27T10:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
           "wdir": 60,
-          "wspd_kt": 13,
+          "wspd_kt": 12,
           "wgst_kt": null,
           "visib": "6+",
           "flt_cat": "MVFR",
@@ -354,35 +370,6 @@
       },
       "slots": [
         {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 2.04m 達兩棲作業安全上限（2m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 11.6,
-            "precip_mm": 0,
-            "wind_ms": 5.6,
-            "gust_ms": 12.8,
-            "wind_dir_deg": 46,
-            "visibility_m": 29460,
-            "low_cloud_pct": 70,
-            "weather_label": "陰天",
-            "wave_height_m": 2.04,
-            "wave_period_s": 7,
-            "swell_height_m": 1.54,
-            "tide_msl_m": 0.38,
-            "tide_rel": 0.55
-          }
-        },
-        {
           "time_iso": "2026-12-27T18:00",
           "label": "12/27 18:00",
           "hour": 18,
@@ -393,7 +380,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.84m 達警戒區間（≥1.4m）",
+            "浪高 1.84m 偏高（警戒區間 ≥1.4m）",
             "處於乾潮低水位期（相對潮位 22%）"
           ],
           "metrics": {
@@ -423,7 +410,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.64m 達警戒區間（≥1.4m）"
+            "浪高 1.64m 偏高（警戒區間 ≥1.4m）"
           ],
           "metrics": {
             "temp_c": 11.4,
@@ -452,7 +439,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.48m 達警戒區間（≥1.4m）"
+            "浪高 1.48m 偏高（警戒區間 ≥1.4m）"
           ],
           "metrics": {
             "temp_c": 11.7,
@@ -797,12 +784,39 @@
             "tide_msl_m": 1.45,
             "tide_rel": 0.84
           }
+        },
+        {
+          "time_iso": "2026-12-29T15:00",
+          "label": "12/29 15:00",
+          "hour": 15,
+          "is_night": false,
+          "status": "go",
+          "status_label": "適宜（環境開窗）",
+          "index": 77,
+          "veto_triggered": false,
+          "veto_reasons": [],
+          "marginal_reasons": [],
+          "metrics": {
+            "temp_c": 21.5,
+            "precip_mm": 0,
+            "wind_ms": 2.1,
+            "gust_ms": 5.1,
+            "wind_dir_deg": 236,
+            "visibility_m": 14940,
+            "low_cloud_pct": 92,
+            "weather_label": "陰天",
+            "wave_height_m": 0.72,
+            "wave_period_s": 4.8,
+            "swell_height_m": 0.64,
+            "tide_msl_m": 1.42,
+            "tide_rel": 0.84
+          }
         }
       ],
       "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCTP METAR/TAF)"
+        "weather_source": "Open-Meteo 氣象資料（北部統一基準）",
+        "marine_source": "Open-Meteo 海象資料（浪高與潮位）",
+        "aviation_source": "NOAA 官方航空氣象（RCTP METAR/TAF）"
       }
     },
     {
@@ -816,8 +830,8 @@
       "lon": 121.404,
       "icao": "RCTP",
       "linked_beach_id": "bali-taipei-port",
-      "linked_beach_label": "臺北港／八里淡水河口（21 段 3D 精算）",
-      "terrain_note": "緊鄰淡水河口與臺北港，已補齊與北部同口徑氣象海象資料；河口流向複雜且冬季風浪偏大。",
+      "linked_beach_label": "臺北港／八里淡水河口（北臺 21 段精算）",
+      "terrain_note": "緊鄰淡水河口與臺北港，屬衛戍中樞重要河口要衝；河口流向複雜且冬季東北季風浪高偏大。",
       "gates": {
         "wave_no_go_m": 2,
         "wave_marginal_m": 1.4,
@@ -827,32 +841,33 @@
         "tide_min_rel": 0.3
       },
       "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
+        "time_iso": "2026-12-27T18:00",
+        "label": "12/27 18:00",
+        "hour": 18,
         "is_night": false,
-        "status": "no_go",
-        "status_label": "不宜（超限）",
-        "index": 25,
-        "veto_triggered": true,
-        "veto_reasons": [
-          "浪高 2.02m 達兩棲作業安全上限（2m）"
+        "status": "marginal",
+        "status_label": "勉可（條件受限）",
+        "index": 51,
+        "veto_triggered": false,
+        "veto_reasons": [],
+        "marginal_reasons": [
+          "浪高 1.80m 偏高（警戒區間 ≥1.4m）",
+          "處於乾潮低水位期（相對潮位 24%）"
         ],
-        "marginal_reasons": [],
         "metrics": {
-          "temp_c": 11.6,
+          "temp_c": 11.2,
           "precip_mm": 0,
-          "wind_ms": 5.5,
-          "gust_ms": 11.6,
-          "wind_dir_deg": 41,
-          "visibility_m": 32220,
-          "low_cloud_pct": 93,
+          "wind_ms": 4.1,
+          "gust_ms": 9.6,
+          "wind_dir_deg": 52,
+          "visibility_m": 29640,
+          "low_cloud_pct": 74,
           "weather_label": "陰天",
-          "wave_height_m": 2.02,
-          "wave_period_s": 7.2,
-          "swell_height_m": 1.74,
-          "tide_msl_m": 0.38,
-          "tide_rel": 0.55
+          "wave_height_m": 1.8,
+          "wave_period_s": 7,
+          "swell_height_m": 1.56,
+          "tide_msl_m": -0.63,
+          "tide_rel": 0.24
         }
       },
       "best_24h_slot": {
@@ -862,10 +877,10 @@
         "index": 69
       },
       "summary_24h": {
-        "go_slots": 2,
+        "go_slots": 3,
         "marginal_slots": 5,
-        "no_go_slots": 1,
-        "veto_slots": 1
+        "no_go_slots": 0,
+        "veto_slots": 0
       },
       "tide_extremes": [
         {
@@ -902,20 +917,25 @@
           "type": "乾潮",
           "time": "2026-12-29T08:00",
           "height_m": -1.09
+        },
+        {
+          "type": "滿潮",
+          "time": "2026-12-29T14:00",
+          "height_m": 1.7
         }
       ],
       "aviation": {
         "icao": "RCTP",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+        "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
+        "fetched_at": "2026-12-27T18:42:08+08:00",
         "metar": {
-          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-          "report_time": "2026-12-27T09:30:00.000Z",
+          "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+          "report_time": "2026-12-27T10:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
           "wdir": 60,
-          "wspd_kt": 13,
+          "wspd_kt": 12,
           "wgst_kt": null,
           "visib": "6+",
           "flt_cat": "MVFR",
@@ -943,35 +963,6 @@
       },
       "slots": [
         {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 2.02m 達兩棲作業安全上限（2m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 11.6,
-            "precip_mm": 0,
-            "wind_ms": 5.5,
-            "gust_ms": 11.6,
-            "wind_dir_deg": 41,
-            "visibility_m": 32220,
-            "low_cloud_pct": 93,
-            "weather_label": "陰天",
-            "wave_height_m": 2.02,
-            "wave_period_s": 7.2,
-            "swell_height_m": 1.74,
-            "tide_msl_m": 0.38,
-            "tide_rel": 0.55
-          }
-        },
-        {
           "time_iso": "2026-12-27T18:00",
           "label": "12/27 18:00",
           "hour": 18,
@@ -982,7 +973,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.80m 達警戒區間（≥1.4m）",
+            "浪高 1.80m 偏高（警戒區間 ≥1.4m）",
             "處於乾潮低水位期（相對潮位 24%）"
           ],
           "metrics": {
@@ -1012,7 +1003,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.60m 達警戒區間（≥1.4m）"
+            "浪高 1.60m 偏高（警戒區間 ≥1.4m）"
           ],
           "metrics": {
             "temp_c": 11.5,
@@ -1041,7 +1032,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.42m 達警戒區間（≥1.4m）"
+            "浪高 1.42m 偏高（警戒區間 ≥1.4m）"
           ],
           "metrics": {
             "temp_c": 11.8,
@@ -1386,12 +1377,39 @@
             "tide_msl_m": 1.31,
             "tide_rel": 0.85
           }
+        },
+        {
+          "time_iso": "2026-12-29T15:00",
+          "label": "12/29 15:00",
+          "hour": 15,
+          "is_night": false,
+          "status": "go",
+          "status_label": "適宜（環境開窗）",
+          "index": 77,
+          "veto_triggered": false,
+          "veto_reasons": [],
+          "marginal_reasons": [],
+          "metrics": {
+            "temp_c": 22.7,
+            "precip_mm": 0,
+            "wind_ms": 2.6,
+            "gust_ms": 6.1,
+            "wind_dir_deg": 91,
+            "visibility_m": 11500,
+            "low_cloud_pct": 99,
+            "weather_label": "陰天",
+            "wave_height_m": 0.64,
+            "wave_period_s": 5,
+            "swell_height_m": 0.52,
+            "tide_msl_m": 1.29,
+            "tide_rel": 0.84
+          }
         }
       ],
       "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCTP METAR/TAF)"
+        "weather_source": "Open-Meteo 氣象資料（北部統一基準）",
+        "marine_source": "Open-Meteo 海象資料（浪高與潮位）",
+        "aviation_source": "NOAA 官方航空氣象（RCTP METAR/TAF）"
       }
     },
     {
@@ -1405,8 +1423,8 @@
       "lon": 121.0866,
       "icao": "RCTP",
       "linked_beach_id": "guanyin-beach",
-      "linked_beach_label": "觀音海岸（桃竹 3D 10 型載具精算）",
-      "terrain_note": "北部沙岸對照點，風場裸露度高且潮間帶寬闊；可直接跳轉桃竹 3D 戰情室檢視 10 型載具側風與吃水精算。",
+      "linked_beach_label": "觀音海岸（北臺 21 段 10 型載具精算）",
+      "terrain_note": "桃園沿海開闊沙岸對照點，風場裸露度高且潮間帶寬闊；可直接跳轉北臺 21 段精算檢視 10 型載具側風與水深。",
       "gates": {
         "wave_no_go_m": 2,
         "wave_marginal_m": 1.4,
@@ -1416,33 +1434,33 @@
         "tide_min_rel": 0.25
       },
       "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
+        "time_iso": "2026-12-27T18:00",
+        "label": "12/27 18:00",
+        "hour": 18,
         "is_night": false,
         "status": "marginal",
         "status_label": "勉可（條件受限）",
-        "index": 49,
+        "index": 51,
         "veto_triggered": false,
         "veto_reasons": [],
         "marginal_reasons": [
-          "浪高 1.74m 達警戒區間（≥1.4m）",
-          "陣風 14.1m/s 偏強（≥12.5m/s）"
+          "浪高 1.58m 偏高（警戒區間 ≥1.4m）",
+          "處於乾潮低水位期（相對潮位 21%）"
         ],
         "metrics": {
-          "temp_c": 11.9,
+          "temp_c": 11.7,
           "precip_mm": 0,
-          "wind_ms": 6.9,
-          "gust_ms": 14.1,
-          "wind_dir_deg": 48,
-          "visibility_m": 31740,
-          "low_cloud_pct": 69,
+          "wind_ms": 5.9,
+          "gust_ms": 12.1,
+          "wind_dir_deg": 62,
+          "visibility_m": 29220,
+          "low_cloud_pct": 21,
           "weather_label": "陰天",
-          "wave_height_m": 1.74,
-          "wave_period_s": 6.6,
-          "swell_height_m": 1.32,
-          "tide_msl_m": 0.42,
-          "tide_rel": 0.55
+          "wave_height_m": 1.58,
+          "wave_period_s": 6.4,
+          "swell_height_m": 1.24,
+          "tide_msl_m": -1.03,
+          "tide_rel": 0.21
         }
       },
       "best_24h_slot": {
@@ -1452,8 +1470,8 @@
         "index": 68
       },
       "summary_24h": {
-        "go_slots": 2,
-        "marginal_slots": 6,
+        "go_slots": 3,
+        "marginal_slots": 5,
         "no_go_slots": 0,
         "veto_slots": 0
       },
@@ -1492,20 +1510,25 @@
           "type": "乾潮",
           "time": "2026-12-29T08:00",
           "height_m": -1.6
+        },
+        {
+          "type": "滿潮",
+          "time": "2026-12-29T14:00",
+          "height_m": 2.14
         }
       ],
       "aviation": {
         "icao": "RCTP",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+        "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
+        "fetched_at": "2026-12-27T18:42:08+08:00",
         "metar": {
-          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-          "report_time": "2026-12-27T09:30:00.000Z",
+          "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+          "report_time": "2026-12-27T10:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
           "wdir": 60,
-          "wspd_kt": 13,
+          "wspd_kt": 12,
           "wgst_kt": null,
           "visib": "6+",
           "flt_cat": "MVFR",
@@ -1533,36 +1556,6 @@
       },
       "slots": [
         {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 49,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.74m 達警戒區間（≥1.4m）",
-            "陣風 14.1m/s 偏強（≥12.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 11.9,
-            "precip_mm": 0,
-            "wind_ms": 6.9,
-            "gust_ms": 14.1,
-            "wind_dir_deg": 48,
-            "visibility_m": 31740,
-            "low_cloud_pct": 69,
-            "weather_label": "陰天",
-            "wave_height_m": 1.74,
-            "wave_period_s": 6.6,
-            "swell_height_m": 1.32,
-            "tide_msl_m": 0.42,
-            "tide_rel": 0.55
-          }
-        },
-        {
           "time_iso": "2026-12-27T18:00",
           "label": "12/27 18:00",
           "hour": 18,
@@ -1573,7 +1566,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.58m 達警戒區間（≥1.4m）",
+            "浪高 1.58m 偏高（警戒區間 ≥1.4m）",
             "處於乾潮低水位期（相對潮位 21%）"
           ],
           "metrics": {
@@ -1603,7 +1596,7 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "浪高 1.42m 達警戒區間（≥1.4m）"
+            "浪高 1.42m 偏高（警戒區間 ≥1.4m）"
           ],
           "metrics": {
             "temp_c": 12,
@@ -1975,12 +1968,39 @@
             "tide_msl_m": 1.6,
             "tide_rel": 0.84
           }
+        },
+        {
+          "time_iso": "2026-12-29T15:00",
+          "label": "12/29 15:00",
+          "hour": 15,
+          "is_night": false,
+          "status": "go",
+          "status_label": "適宜（環境開窗）",
+          "index": 76,
+          "veto_triggered": false,
+          "veto_reasons": [],
+          "marginal_reasons": [],
+          "metrics": {
+            "temp_c": 21,
+            "precip_mm": 0.1,
+            "wind_ms": 3.5,
+            "gust_ms": 6.5,
+            "wind_dir_deg": 226,
+            "visibility_m": 11080,
+            "low_cloud_pct": 62,
+            "weather_label": "微毛毛雨",
+            "wave_height_m": 0.72,
+            "wave_period_s": 4.6,
+            "swell_height_m": 0.72,
+            "tide_msl_m": 1.6,
+            "tide_rel": 0.84
+          }
         }
       ],
       "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCTP METAR/TAF)"
+        "weather_source": "Open-Meteo 氣象資料（北部統一基準）",
+        "marine_source": "Open-Meteo 海象資料（浪高與潮位）",
+        "aviation_source": "NOAA 官方航空氣象（RCTP METAR/TAF）"
       }
     },
     {
@@ -1994,8 +2014,8 @@
       "lon": 121.372,
       "icao": "RCTP",
       "linked_beach_id": "haihu-linkou",
-      "linked_beach_label": "海湖海灘／林口下福海岸（21 段 3D 精算）",
-      "terrain_note": "海拔約 250 公尺台地，冬季東北季風與鋒面過境時極易出現低雲與輻射／平流霧，夜間降落風險高。",
+      "linked_beach_label": "海湖海灘／林口下福海岸（北臺 21 段精算）",
+      "terrain_note": "海拔約 250 公尺台地，冬季東北季風與鋒面過境時極易出現低雲與濃霧，夜間空降與機降風險顯著升高。",
       "gates": {
         "vis_no_go_m": 1500,
         "vis_marginal_m": 4000,
@@ -2005,27 +2025,24 @@
         "low_cloud_marginal_pct": 80
       },
       "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
+        "time_iso": "2026-12-27T18:00",
+        "label": "12/27 18:00",
+        "hour": 18,
         "is_night": false,
-        "status": "marginal",
-        "status_label": "勉可（條件受限）",
-        "index": 58,
+        "status": "go",
+        "status_label": "適宜（環境開窗）",
+        "index": 79,
         "veto_triggered": false,
         "veto_reasons": [],
-        "marginal_reasons": [
-          "側風／陣風 11.6m/s 偏強（≥11.5m/s）",
-          "低雲覆蓋偏高 93%（≥80%）"
-        ],
+        "marginal_reasons": [],
         "metrics": {
-          "temp_c": 10,
+          "temp_c": 9.6,
           "precip_mm": 0,
-          "wind_ms": 5.5,
-          "gust_ms": 11.6,
-          "wind_dir_deg": 41,
-          "visibility_m": 32220,
-          "low_cloud_pct": 93,
+          "wind_ms": 4.1,
+          "gust_ms": 9.6,
+          "wind_dir_deg": 52,
+          "visibility_m": 29640,
+          "low_cloud_pct": 74,
           "weather_label": "陰天",
           "wave_height_m": null,
           "wave_period_s": null,
@@ -2041,24 +2058,24 @@
         "index": 88
       },
       "summary_24h": {
-        "go_slots": 7,
-        "marginal_slots": 1,
+        "go_slots": 8,
+        "marginal_slots": 0,
         "no_go_slots": 0,
         "veto_slots": 0
       },
       "tide_extremes": [],
       "aviation": {
         "icao": "RCTP",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+        "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
+        "fetched_at": "2026-12-27T18:42:08+08:00",
         "metar": {
-          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-          "report_time": "2026-12-27T09:30:00.000Z",
+          "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+          "report_time": "2026-12-27T10:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
           "wdir": 60,
-          "wspd_kt": 13,
+          "wspd_kt": 12,
           "wgst_kt": null,
           "visib": "6+",
           "flt_cat": "MVFR",
@@ -2085,36 +2102,6 @@
         }
       },
       "slots": [
-        {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 58,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "側風／陣風 11.6m/s 偏強（≥11.5m/s）",
-            "低雲覆蓋偏高 93%（≥80%）"
-          ],
-          "metrics": {
-            "temp_c": 10,
-            "precip_mm": 0,
-            "wind_ms": 5.5,
-            "gust_ms": 11.6,
-            "wind_dir_deg": 41,
-            "visibility_m": 32220,
-            "low_cloud_pct": 93,
-            "weather_label": "陰天",
-            "wave_height_m": null,
-            "wave_period_s": null,
-            "swell_height_m": null,
-            "tide_msl_m": null,
-            "tide_rel": null
-          }
-        },
         {
           "time_iso": "2026-12-27T18:00",
           "label": "12/27 18:00",
@@ -2527,12 +2514,41 @@
             "tide_msl_m": null,
             "tide_rel": null
           }
+        },
+        {
+          "time_iso": "2026-12-29T15:00",
+          "label": "12/29 15:00",
+          "hour": 15,
+          "is_night": false,
+          "status": "marginal",
+          "status_label": "勉可（條件受限）",
+          "index": 58,
+          "veto_triggered": false,
+          "veto_reasons": [],
+          "marginal_reasons": [
+            "低雲覆蓋偏高 99%（≥80%）"
+          ],
+          "metrics": {
+            "temp_c": 21.1,
+            "precip_mm": 0,
+            "wind_ms": 2.6,
+            "gust_ms": 6.1,
+            "wind_dir_deg": 91,
+            "visibility_m": 11500,
+            "low_cloud_pct": 99,
+            "weather_label": "陰天",
+            "wave_height_m": null,
+            "wave_period_s": null,
+            "swell_height_m": null,
+            "tide_msl_m": null,
+            "tide_rel": null
+          }
         }
       ],
       "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
+        "weather_source": "Open-Meteo 氣象資料（北部統一基準）",
         "marine_source": null,
-        "aviation_source": "NOAA AviationWeather.gov (RCTP METAR/TAF)"
+        "aviation_source": "NOAA 官方航空氣象（RCTP METAR/TAF）"
       }
     },
     {
@@ -2546,8 +2562,8 @@
       "lon": 121.2342,
       "icao": "RCTP",
       "linked_beach_id": "zhuwei-shalun",
-      "linked_beach_label": "鄰近竹圍／沙崙搶灘軸線（桃竹 3D）",
-      "terrain_note": "雙跑道與開闊停機坪（直接整合 RCTP 即時 METAR/TAF）；環境門檻較台地寬鬆，但防衛反制與跑道封鎖風險極高。",
+      "linked_beach_label": "鄰近竹圍漁港／沙崙海灘（北臺 21 段精算）",
+      "terrain_note": "雙跑道與開闊停機坪（直接整合 RCTP 即時航空氣象報文）；自然環境限制較台地寬鬆，但國軍反空機降與跑道封鎖反制能力高。",
       "gates": {
         "vis_no_go_m": 1200,
         "vis_marginal_m": 3500,
@@ -2557,24 +2573,24 @@
         "low_cloud_marginal_pct": 85
       },
       "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
+        "time_iso": "2026-12-27T18:00",
+        "label": "12/27 18:00",
+        "hour": 18,
         "is_night": false,
         "status": "go",
         "status_label": "適宜（環境開窗）",
-        "index": 78,
+        "index": 86,
         "veto_triggered": false,
         "veto_reasons": [],
         "marginal_reasons": [],
         "metrics": {
-          "temp_c": 11.5,
+          "temp_c": 11,
           "precip_mm": 0,
-          "wind_ms": 5.6,
-          "gust_ms": 12.8,
-          "wind_dir_deg": 46,
+          "wind_ms": 4.5,
+          "gust_ms": 10.4,
+          "wind_dir_deg": 62,
           "visibility_m": 29460,
-          "low_cloud_pct": 70,
+          "low_cloud_pct": 5,
           "weather_label": "陰天",
           "wave_height_m": null,
           "wave_period_s": null,
@@ -2598,16 +2614,16 @@
       "tide_extremes": [],
       "aviation": {
         "icao": "RCTP",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+        "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
+        "fetched_at": "2026-12-27T18:42:08+08:00",
         "metar": {
-          "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-          "report_time": "2026-12-27T09:30:00.000Z",
+          "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+          "report_time": "2026-12-27T10:30:00.000Z",
           "temp_c": 12,
           "dewp_c": 7,
           "wdir": 60,
-          "wspd_kt": 13,
+          "wspd_kt": 12,
           "wgst_kt": null,
           "visib": "6+",
           "flt_cat": "MVFR",
@@ -2634,33 +2650,6 @@
         }
       },
       "slots": [
-        {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "go",
-          "status_label": "適宜（環境開窗）",
-          "index": 78,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 11.5,
-            "precip_mm": 0,
-            "wind_ms": 5.6,
-            "gust_ms": 12.8,
-            "wind_dir_deg": 46,
-            "visibility_m": 29460,
-            "low_cloud_pct": 70,
-            "weather_label": "陰天",
-            "wave_height_m": null,
-            "wave_period_s": null,
-            "swell_height_m": null,
-            "tide_msl_m": null,
-            "tide_rel": null
-          }
-        },
         {
           "time_iso": "2026-12-27T18:00",
           "label": "12/27 18:00",
@@ -3069,417 +3058,11 @@
             "tide_msl_m": null,
             "tide_rel": null
           }
-        }
-      ],
-      "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": null,
-        "aviation_source": "NOAA AviationWeather.gov (RCTP METAR/TAF)"
-      }
-    },
-    {
-      "id": "haikou_beach",
-      "name": "海口海灘",
-      "region": "hengchun",
-      "region_label": "恆春半島區",
-      "op_type": "amphibious",
-      "op_label": "兩棲登陸",
-      "lat": 22.092,
-      "lon": 120.713,
-      "icao": "RCKH",
-      "linked_beach_id": null,
-      "linked_beach_label": null,
-      "terrain_note": "車城西側平緩沙岸，背風面浪高通常較北部低，但秋冬恆春落山風強勁（陣風常逾 10 m/s），嚴重干擾旋翼機與小型無人機。",
-      "gates": {
-        "wave_no_go_m": 2,
-        "wave_marginal_m": 1.4,
-        "gust_no_go_ms": 16,
-        "gust_marginal_ms": 11,
-        "precip_no_go_mm": 10,
-        "tide_min_rel": 0.2
-      },
-      "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
-        "is_night": false,
-        "status": "no_go",
-        "status_label": "不宜（超限）",
-        "index": 25,
-        "veto_triggered": true,
-        "veto_reasons": [
-          "陣風 18.4m/s 達作業安全上限（16m/s）"
-        ],
-        "marginal_reasons": [],
-        "metrics": {
-          "temp_c": 16.4,
-          "precip_mm": 0,
-          "wind_ms": 7.1,
-          "gust_ms": 18.4,
-          "wind_dir_deg": 58,
-          "visibility_m": 24520,
-          "low_cloud_pct": 64,
-          "weather_label": "陰天",
-          "wave_height_m": 1.02,
-          "wave_period_s": 6.4,
-          "swell_height_m": 0.68,
-          "tide_msl_m": 0.68,
-          "tide_rel": 0.39
-        }
-      },
-      "best_24h_slot": {
-        "label": "12/28 03:00",
-        "status": "marginal",
-        "status_label": "勉可（條件受限）",
-        "index": 57
-      },
-      "summary_24h": {
-        "go_slots": 0,
-        "marginal_slots": 1,
-        "no_go_slots": 7,
-        "veto_slots": 7
-      },
-      "tide_extremes": [
-        {
-          "type": "滿潮",
-          "time": "2026-12-27T21:00",
-          "height_m": 1.38
         },
         {
-          "type": "乾潮",
-          "time": "2026-12-28T04:00",
-          "height_m": 0.24
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T10:00",
-          "height_m": 0.61
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-28T14:00",
-          "height_m": 0.48
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T21:00",
-          "height_m": 1.19
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-29T05:00",
-          "height_m": 0.28
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-29T11:00",
-          "height_m": 0.65
-        }
-      ],
-      "aviation": {
-        "icao": "RCKH",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
-        "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
-        "metar": {
-          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:30:00.000Z",
-          "temp_c": 17,
-          "dewp_c": 11,
-          "wdir": 20,
-          "wspd_kt": 4,
-          "wgst_kt": null,
-          "visib": "6+",
-          "flt_cat": "VFR",
-          "clouds": [
-            {
-              "cover": "FEW",
-              "base": 1500
-            },
-            {
-              "cover": "SCT",
-              "base": 4500
-            },
-            {
-              "cover": "OVC",
-              "base": 5800
-            }
-          ]
-        },
-        "taf": {
-          "raw": "TAF RCKH 270500Z 2706/2812 31010KT 9999 FEW015 BKN032 BECMG 2710/2712 01005KT BECMG 2801/2803 31010KT",
-          "issue_time": "2026-12-27T05:00:00.000Z",
-          "valid_from": 1798351200,
-          "valid_to": 1798459200
-        }
-      },
-      "slots": [
-        {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
+          "time_iso": "2026-12-29T15:00",
+          "label": "12/29 15:00",
           "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.4m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.4,
-            "precip_mm": 0,
-            "wind_ms": 7.1,
-            "gust_ms": 18.4,
-            "wind_dir_deg": 58,
-            "visibility_m": 24520,
-            "low_cloud_pct": 64,
-            "weather_label": "陰天",
-            "wave_height_m": 1.02,
-            "wave_period_s": 6.4,
-            "swell_height_m": 0.68,
-            "tide_msl_m": 0.68,
-            "tide_rel": 0.39
-          }
-        },
-        {
-          "time_iso": "2026-12-27T18:00",
-          "label": "12/27 18:00",
-          "hour": 18,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.4m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.2,
-            "precip_mm": 0,
-            "wind_ms": 6.9,
-            "gust_ms": 16.4,
-            "wind_dir_deg": 57,
-            "visibility_m": 23920,
-            "low_cloud_pct": 59,
-            "weather_label": "陰天",
-            "wave_height_m": 0.98,
-            "wave_period_s": 6.1,
-            "swell_height_m": 0.64,
-            "tide_msl_m": 1.22,
-            "tide_rel": 0.86
-          }
-        },
-        {
-          "time_iso": "2026-12-27T21:00",
-          "label": "12/27 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.2m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.5,
-            "precip_mm": 0,
-            "wind_ms": 7.4,
-            "gust_ms": 16.2,
-            "wind_dir_deg": 65,
-            "visibility_m": 28720,
-            "low_cloud_pct": 48,
-            "weather_label": "陰天",
-            "wave_height_m": 0.98,
-            "wave_period_s": 5.9,
-            "swell_height_m": 0.62,
-            "tide_msl_m": 1.27,
-            "tide_rel": 0.9
-          }
-        },
-        {
-          "time_iso": "2026-12-28T00:00",
-          "label": "12/28 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.0m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.4,
-            "precip_mm": 0,
-            "wind_ms": 6.9,
-            "gust_ms": 16,
-            "wind_dir_deg": 61,
-            "visibility_m": 29140,
-            "low_cloud_pct": 45,
-            "weather_label": "局部多雲",
-            "wave_height_m": 0.94,
-            "wave_period_s": 6.1,
-            "swell_height_m": 0.62,
-            "tide_msl_m": 0.69,
-            "tide_rel": 0.39
-          }
-        },
-        {
-          "time_iso": "2026-12-28T03:00",
-          "label": "12/28 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 57,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "陣風 15.4m/s 偏強（≥11m/s）",
-            "處於乾潮低水位期（相對潮位 3%）"
-          ],
-          "metrics": {
-            "temp_c": 16.4,
-            "precip_mm": 0,
-            "wind_ms": 7,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 62,
-            "visibility_m": 22940,
-            "low_cloud_pct": 62,
-            "weather_label": "陰天",
-            "wave_height_m": 0.86,
-            "wave_period_s": 6.3,
-            "swell_height_m": 0.64,
-            "tide_msl_m": 0.27,
-            "tide_rel": 0.03
-          }
-        },
-        {
-          "time_iso": "2026-12-28T06:00",
-          "label": "12/28 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.2m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 17.1,
-            "precip_mm": 0,
-            "wind_ms": 7,
-            "gust_ms": 16.2,
-            "wind_dir_deg": 62,
-            "visibility_m": 29120,
-            "low_cloud_pct": 76,
-            "weather_label": "陰天",
-            "wave_height_m": 0.86,
-            "wave_period_s": 6.3,
-            "swell_height_m": 0.66,
-            "tide_msl_m": 0.41,
-            "tide_rel": 0.15
-          }
-        },
-        {
-          "time_iso": "2026-12-28T09:00",
-          "label": "12/28 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.7m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.7,
-            "precip_mm": 0,
-            "wind_ms": 7.1,
-            "gust_ms": 16.7,
-            "wind_dir_deg": 62,
-            "visibility_m": 20080,
-            "low_cloud_pct": 66,
-            "weather_label": "局部多雲",
-            "wave_height_m": 0.92,
-            "wave_period_s": 6.1,
-            "swell_height_m": 0.68,
-            "tide_msl_m": 0.6,
-            "tide_rel": 0.32
-          }
-        },
-        {
-          "time_iso": "2026-12-28T12:00",
-          "label": "12/28 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.1m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20.7,
-            "precip_mm": 0,
-            "wind_ms": 7.7,
-            "gust_ms": 18.1,
-            "wind_dir_deg": 63,
-            "visibility_m": 13320,
-            "low_cloud_pct": 59,
-            "weather_label": "陰天",
-            "wave_height_m": 0.94,
-            "wave_period_s": 6,
-            "swell_height_m": 0.72,
-            "tide_msl_m": 0.51,
-            "tide_rel": 0.24
-          }
-        },
-        {
-          "time_iso": "2026-12-28T15:00",
-          "label": "12/28 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.5m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20,
-            "precip_mm": 0.1,
-            "wind_ms": 7,
-            "gust_ms": 16.5,
-            "wind_dir_deg": 63,
-            "visibility_m": 8620,
-            "low_cloud_pct": 52,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 0.94,
-            "wave_period_s": 6.2,
-            "swell_height_m": 0.8,
-            "tide_msl_m": 0.57,
-            "tide_rel": 0.29
-          }
-        },
-        {
-          "time_iso": "2026-12-28T18:00",
-          "label": "12/28 18:00",
-          "hour": 18,
           "is_night": false,
           "status": "marginal",
           "status_label": "勉可（條件受限）",
@@ -3487,1497 +3070,45 @@
           "veto_triggered": false,
           "veto_reasons": [],
           "marginal_reasons": [
-            "陣風 15.4m/s 偏強（≥11m/s）"
+            "低雲覆蓋偏高 92%（≥85%）"
           ],
           "metrics": {
-            "temp_c": 19,
-            "precip_mm": 0.1,
-            "wind_ms": 6.9,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 65,
-            "visibility_m": 13520,
-            "low_cloud_pct": 76,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 0.98,
-            "wave_period_s": 6.2,
-            "swell_height_m": 0.76,
-            "tide_msl_m": 0.96,
-            "tide_rel": 0.63
-          }
-        },
-        {
-          "time_iso": "2026-12-28T21:00",
-          "label": "12/28 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.9m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 18.8,
-            "precip_mm": 0.1,
-            "wind_ms": 7.7,
-            "gust_ms": 16.9,
-            "wind_dir_deg": 69,
-            "visibility_m": 14240,
-            "low_cloud_pct": 85,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.04,
-            "wave_period_s": 5.9,
-            "swell_height_m": 0.72,
-            "tide_msl_m": 1.17,
-            "tide_rel": 0.82
-          }
-        },
-        {
-          "time_iso": "2026-12-29T00:00",
-          "label": "12/29 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 17.6m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.1,
+            "temp_c": 21.4,
             "precip_mm": 0,
-            "wind_ms": 8,
-            "gust_ms": 17.6,
-            "wind_dir_deg": 67,
-            "visibility_m": 14000,
-            "low_cloud_pct": 91,
+            "wind_ms": 2.1,
+            "gust_ms": 5.1,
+            "wind_dir_deg": 236,
+            "visibility_m": 14940,
+            "low_cloud_pct": 92,
             "weather_label": "陰天",
-            "wave_height_m": 1.04,
-            "wave_period_s": 6,
-            "swell_height_m": 0.76,
-            "tide_msl_m": 0.79,
-            "tide_rel": 0.48
-          }
-        },
-        {
-          "time_iso": "2026-12-29T03:00",
-          "label": "12/29 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 17.7m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 18.8,
-            "precip_mm": 0.2,
-            "wind_ms": 7.6,
-            "gust_ms": 17.7,
-            "wind_dir_deg": 65,
-            "visibility_m": 9660,
-            "low_cloud_pct": 50,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.04,
-            "wave_period_s": 6.1,
-            "swell_height_m": 0.86,
-            "tide_msl_m": 0.35,
-            "tide_rel": 0.1
-          }
-        },
-        {
-          "time_iso": "2026-12-29T06:00",
-          "label": "12/29 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 19.0m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.5,
-            "precip_mm": 0.1,
-            "wind_ms": 7.7,
-            "gust_ms": 19,
-            "wind_dir_deg": 65,
-            "visibility_m": 11120,
-            "low_cloud_pct": 77,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.04,
-            "wave_period_s": 6.2,
-            "swell_height_m": 0.9,
-            "tide_msl_m": 0.37,
-            "tide_rel": 0.11
-          }
-        },
-        {
-          "time_iso": "2026-12-29T09:00",
-          "label": "12/29 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.4m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 21.3,
-            "precip_mm": 0.4,
-            "wind_ms": 8,
-            "gust_ms": 18.4,
-            "wind_dir_deg": 67,
-            "visibility_m": 7020,
-            "low_cloud_pct": 75,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.02,
-            "wave_period_s": 6.3,
-            "swell_height_m": 0.9,
-            "tide_msl_m": 0.61,
-            "tide_rel": 0.32
-          }
-        },
-        {
-          "time_iso": "2026-12-29T12:00",
-          "label": "12/29 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.9m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 23.4,
-            "precip_mm": 0,
-            "wind_ms": 8.1,
-            "gust_ms": 18.9,
-            "wind_dir_deg": 64,
-            "visibility_m": 25840,
-            "low_cloud_pct": 73,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1,
-            "wave_period_s": 6.5,
-            "swell_height_m": 0.9,
-            "tide_msl_m": 0.6,
-            "tide_rel": 0.32
+            "wave_height_m": null,
+            "wave_period_s": null,
+            "swell_height_m": null,
+            "tide_msl_m": null,
+            "tide_rel": null
           }
         }
       ],
       "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCKH METAR/TAF)"
-      }
-    },
-    {
-      "id": "nanwan_beach",
-      "name": "南灣海灘",
-      "region": "hengchun",
-      "region_label": "恆春半島區",
-      "op_type": "amphibious",
-      "op_label": "兩棲登陸",
-      "lat": 21.9635,
-      "lon": 120.764,
-      "icao": "RCKH",
-      "linked_beach_id": null,
-      "linked_beach_label": null,
-      "terrain_note": "弧形開闊沙灘，受巴士海峽長浪與側向離岸流影響，需同時檢核長浪週期與落山風。",
-      "gates": {
-        "wave_no_go_m": 2,
-        "wave_marginal_m": 1.4,
-        "gust_no_go_ms": 16,
-        "gust_marginal_ms": 11.5,
-        "precip_no_go_mm": 10,
-        "tide_min_rel": 0.2
-      },
-      "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
-        "is_night": false,
-        "status": "no_go",
-        "status_label": "不宜（超限）",
-        "index": 25,
-        "veto_triggered": true,
-        "veto_reasons": [
-          "浪高 2.20m 達兩棲作業安全上限（2m）",
-          "陣風 18.1m/s 達作業安全上限（16m/s）"
-        ],
-        "marginal_reasons": [],
-        "metrics": {
-          "temp_c": 16.3,
-          "precip_mm": 0,
-          "wind_ms": 8.1,
-          "gust_ms": 18.1,
-          "wind_dir_deg": 45,
-          "visibility_m": 16120,
-          "low_cloud_pct": 75,
-          "weather_label": "陰天",
-          "wave_height_m": 2.2,
-          "wave_period_s": 7.6,
-          "swell_height_m": 1.42,
-          "tide_msl_m": 0.69,
-          "tide_rel": 0.42
-        }
-      },
-      "best_24h_slot": {
-        "label": "12/27 21:00",
-        "status": "marginal",
-        "status_label": "勉可（條件受限）",
-        "index": 48
-      },
-      "summary_24h": {
-        "go_slots": 0,
-        "marginal_slots": 4,
-        "no_go_slots": 4,
-        "veto_slots": 4
-      },
-      "tide_extremes": [
-        {
-          "type": "滿潮",
-          "time": "2026-12-27T20:00",
-          "height_m": 1.38
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-28T04:00",
-          "height_m": 0.19
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T10:00",
-          "height_m": 0.63
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-28T14:00",
-          "height_m": 0.44
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T21:00",
-          "height_m": 1.19
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-29T05:00",
-          "height_m": 0.22
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-29T11:00",
-          "height_m": 0.65
-        }
-      ],
-      "aviation": {
-        "icao": "RCKH",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
-        "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
-        "metar": {
-          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:30:00.000Z",
-          "temp_c": 17,
-          "dewp_c": 11,
-          "wdir": 20,
-          "wspd_kt": 4,
-          "wgst_kt": null,
-          "visib": "6+",
-          "flt_cat": "VFR",
-          "clouds": [
-            {
-              "cover": "FEW",
-              "base": 1500
-            },
-            {
-              "cover": "SCT",
-              "base": 4500
-            },
-            {
-              "cover": "OVC",
-              "base": 5800
-            }
-          ]
-        },
-        "taf": {
-          "raw": "TAF RCKH 270500Z 2706/2812 31010KT 9999 FEW015 BKN032 BECMG 2710/2712 01005KT BECMG 2801/2803 31010KT",
-          "issue_time": "2026-12-27T05:00:00.000Z",
-          "valid_from": 1798351200,
-          "valid_to": 1798459200
-        }
-      },
-      "slots": [
-        {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 2.20m 達兩棲作業安全上限（2m）",
-            "陣風 18.1m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.3,
-            "precip_mm": 0,
-            "wind_ms": 8.1,
-            "gust_ms": 18.1,
-            "wind_dir_deg": 45,
-            "visibility_m": 16120,
-            "low_cloud_pct": 75,
-            "weather_label": "陰天",
-            "wave_height_m": 2.2,
-            "wave_period_s": 7.6,
-            "swell_height_m": 1.42,
-            "tide_msl_m": 0.69,
-            "tide_rel": 0.42
-          }
-        },
-        {
-          "time_iso": "2026-12-27T18:00",
-          "label": "12/27 18:00",
-          "hour": 18,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 2.02m 達兩棲作業安全上限（2m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 15.8,
-            "precip_mm": 0,
-            "wind_ms": 7.7,
-            "gust_ms": 15.3,
-            "wind_dir_deg": 45,
-            "visibility_m": 29080,
-            "low_cloud_pct": 73,
-            "weather_label": "陰天",
-            "wave_height_m": 2.02,
-            "wave_period_s": 7.4,
-            "swell_height_m": 1.42,
-            "tide_msl_m": 1.25,
-            "tide_rel": 0.89
-          }
-        },
-        {
-          "time_iso": "2026-12-27T21:00",
-          "label": "12/27 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 48,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.96m 達警戒區間（≥1.4m）",
-            "陣風 15.5m/s 偏強（≥11.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 16.3,
-            "precip_mm": 0,
-            "wind_ms": 8.1,
-            "gust_ms": 15.5,
-            "wind_dir_deg": 49,
-            "visibility_m": 20840,
-            "low_cloud_pct": 64,
-            "weather_label": "陰天",
-            "wave_height_m": 1.96,
-            "wave_period_s": 7.2,
-            "swell_height_m": 1.4,
-            "tide_msl_m": 1.25,
-            "tide_rel": 0.89
-          }
-        },
-        {
-          "time_iso": "2026-12-28T00:00",
-          "label": "12/28 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 44,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.92m 達警戒區間（≥1.4m）",
-            "陣風 15.4m/s 偏強（≥11.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 16.2,
-            "precip_mm": 0,
-            "wind_ms": 7.9,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 51,
-            "visibility_m": 23860,
-            "low_cloud_pct": 74,
-            "weather_label": "陰天",
-            "wave_height_m": 1.92,
-            "wave_period_s": 7.2,
-            "swell_height_m": 1.38,
-            "tide_msl_m": 0.61,
-            "tide_rel": 0.35
-          }
-        },
-        {
-          "time_iso": "2026-12-28T03:00",
-          "label": "12/28 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 42,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.86m 達警戒區間（≥1.4m）",
-            "陣風 15.4m/s 偏強（≥11.5m/s）",
-            "處於乾潮低水位期（相對潮位 3%）"
-          ],
-          "metrics": {
-            "temp_c": 16.2,
-            "precip_mm": 0,
-            "wind_ms": 7.9,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 49,
-            "visibility_m": 15720,
-            "low_cloud_pct": 78,
-            "weather_label": "陰天",
-            "wave_height_m": 1.86,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.38,
-            "tide_msl_m": 0.22,
-            "tide_rel": 0.03
-          }
-        },
-        {
-          "time_iso": "2026-12-28T06:00",
-          "label": "12/28 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 43,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.84m 達警戒區間（≥1.4m）",
-            "陣風 15.8m/s 偏強（≥11.5m/s）",
-            "處於乾潮低水位期（相對潮位 19%）"
-          ],
-          "metrics": {
-            "temp_c": 16.6,
-            "precip_mm": 0.1,
-            "wind_ms": 8.1,
-            "gust_ms": 15.8,
-            "wind_dir_deg": 52,
-            "visibility_m": 8780,
-            "low_cloud_pct": 82,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.84,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.36,
-            "tide_msl_m": 0.42,
-            "tide_rel": 0.19
-          }
-        },
-        {
-          "time_iso": "2026-12-28T09:00",
-          "label": "12/28 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.4m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 18.7,
-            "precip_mm": 0.1,
-            "wind_ms": 7.9,
-            "gust_ms": 16.4,
-            "wind_dir_deg": 52,
-            "visibility_m": 15360,
-            "low_cloud_pct": 63,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.9,
-            "wave_period_s": 7,
-            "swell_height_m": 1.32,
-            "tide_msl_m": 0.61,
-            "tide_rel": 0.35
-          }
-        },
-        {
-          "time_iso": "2026-12-28T12:00",
-          "label": "12/28 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.3m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20,
-            "precip_mm": 0.2,
-            "wind_ms": 7.9,
-            "gust_ms": 16.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 9260,
-            "low_cloud_pct": 41,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.9,
-            "wave_period_s": 7,
-            "swell_height_m": 1.4,
-            "tide_msl_m": 0.48,
-            "tide_rel": 0.24
-          }
-        },
-        {
-          "time_iso": "2026-12-28T15:00",
-          "label": "12/28 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 44,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.88m 達警戒區間（≥1.4m）",
-            "陣風 15.3m/s 偏強（≥11.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 19.9,
-            "precip_mm": 0.1,
-            "wind_ms": 7.3,
-            "gust_ms": 15.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 12080,
-            "low_cloud_pct": 61,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.88,
-            "wave_period_s": 7.2,
-            "swell_height_m": 1.56,
-            "tide_msl_m": 0.54,
-            "tide_rel": 0.29
-          }
-        },
-        {
-          "time_iso": "2026-12-28T18:00",
-          "label": "12/28 18:00",
-          "hour": 18,
-          "is_night": false,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 48,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.90m 達警戒區間（≥1.4m）",
-            "陣風 14.2m/s 偏強（≥11.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 19.6,
-            "precip_mm": 0,
-            "wind_ms": 7.5,
-            "gust_ms": 14.2,
-            "wind_dir_deg": 59,
-            "visibility_m": 19260,
-            "low_cloud_pct": 80,
-            "weather_label": "陰天",
-            "wave_height_m": 1.9,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.52,
-            "tide_msl_m": 0.96,
-            "tide_rel": 0.65
-          }
-        },
-        {
-          "time_iso": "2026-12-28T21:00",
-          "label": "12/28 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 47,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.94m 達警戒區間（≥1.4m）",
-            "陣風 15.7m/s 偏強（≥11.5m/s）"
-          ],
-          "metrics": {
-            "temp_c": 18.8,
-            "precip_mm": 0,
-            "wind_ms": 8.2,
-            "gust_ms": 15.7,
-            "wind_dir_deg": 58,
-            "visibility_m": 12580,
-            "low_cloud_pct": 74,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.94,
-            "wave_period_s": 7,
-            "swell_height_m": 1.42,
-            "tide_msl_m": 1.14,
-            "tide_rel": 0.8
-          }
-        },
-        {
-          "time_iso": "2026-12-29T00:00",
-          "label": "12/29 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.3m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 18.9,
-            "precip_mm": 0,
-            "wind_ms": 8.6,
-            "gust_ms": 16.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 16460,
-            "low_cloud_pct": 70,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.94,
-            "wave_period_s": 7,
-            "swell_height_m": 1.46,
-            "tide_msl_m": 0.71,
-            "tide_rel": 0.44
-          }
-        },
-        {
-          "time_iso": "2026-12-29T03:00",
-          "label": "12/29 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 16.8m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19,
-            "precip_mm": 0,
-            "wind_ms": 8.7,
-            "gust_ms": 16.8,
-            "wind_dir_deg": 56,
-            "visibility_m": 15720,
-            "low_cloud_pct": 60,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.96,
-            "wave_period_s": 7,
-            "swell_height_m": 1.44,
-            "tide_msl_m": 0.27,
-            "tide_rel": 0.07
-          }
-        },
-        {
-          "time_iso": "2026-12-29T06:00",
-          "label": "12/29 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 17.0m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.9,
-            "precip_mm": 0,
-            "wind_ms": 8.7,
-            "gust_ms": 17,
-            "wind_dir_deg": 59,
-            "visibility_m": 15740,
-            "low_cloud_pct": 74,
-            "weather_label": "陰天",
-            "wave_height_m": 1.94,
-            "wave_period_s": 7,
-            "swell_height_m": 1.48,
-            "tide_msl_m": 0.35,
-            "tide_rel": 0.13
-          }
-        },
-        {
-          "time_iso": "2026-12-29T09:00",
-          "label": "12/29 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.4m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 21.6,
-            "precip_mm": 0,
-            "wind_ms": 9.1,
-            "gust_ms": 18.4,
-            "wind_dir_deg": 60,
-            "visibility_m": 13740,
-            "low_cloud_pct": 74,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.92,
-            "wave_period_s": 7,
-            "swell_height_m": 1.46,
-            "tide_msl_m": 0.62,
-            "tide_rel": 0.36
-          }
-        },
-        {
-          "time_iso": "2026-12-29T12:00",
-          "label": "12/29 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 18.9m/s 達作業安全上限（16m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 22.8,
-            "precip_mm": 0,
-            "wind_ms": 9.1,
-            "gust_ms": 18.9,
-            "wind_dir_deg": 62,
-            "visibility_m": 19540,
-            "low_cloud_pct": 66,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.92,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.46,
-            "tide_msl_m": 0.57,
-            "tide_rel": 0.32
-          }
-        }
-      ],
-      "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCKH METAR/TAF)"
-      }
-    },
-    {
-      "id": "houbihu_port",
-      "name": "後壁湖漁港",
-      "region": "hengchun",
-      "region_label": "恆春半島區",
-      "op_type": "amphibious",
-      "op_label": "港埠／兩棲",
-      "lat": 21.9445,
-      "lon": 120.745,
-      "icao": "RCKH",
-      "linked_beach_id": null,
-      "linked_beach_label": null,
-      "terrain_note": "防波堤掩蔽港區，但航道狹窄且周邊多珊瑚礁淺灘，低潮期與側風時進出受限。",
-      "gates": {
-        "wave_no_go_m": 1.8,
-        "wave_marginal_m": 1.3,
-        "gust_no_go_ms": 15.5,
-        "gust_marginal_ms": 11,
-        "precip_no_go_mm": 10,
-        "tide_min_rel": 0.25
-      },
-      "current": {
-        "time_iso": "2026-12-27T15:00",
-        "label": "12/27 15:00",
-        "hour": 15,
-        "is_night": false,
-        "status": "no_go",
-        "status_label": "不宜（超限）",
-        "index": 25,
-        "veto_triggered": true,
-        "veto_reasons": [
-          "浪高 1.98m 達兩棲作業安全上限（1.8m）",
-          "陣風 18.1m/s 達作業安全上限（15.5m/s）"
-        ],
-        "marginal_reasons": [],
-        "metrics": {
-          "temp_c": 17,
-          "precip_mm": 0,
-          "wind_ms": 8.1,
-          "gust_ms": 18.1,
-          "wind_dir_deg": 45,
-          "visibility_m": 16120,
-          "low_cloud_pct": 75,
-          "weather_label": "陰天",
-          "wave_height_m": 1.98,
-          "wave_period_s": 7.3,
-          "swell_height_m": 1.4,
-          "tide_msl_m": 0.69,
-          "tide_rel": 0.42
-        }
-      },
-      "best_24h_slot": {
-        "label": "12/28 00:00",
-        "status": "marginal",
-        "status_label": "勉可（條件受限）",
-        "index": 42
-      },
-      "summary_24h": {
-        "go_slots": 0,
-        "marginal_slots": 2,
-        "no_go_slots": 6,
-        "veto_slots": 6
-      },
-      "tide_extremes": [
-        {
-          "type": "滿潮",
-          "time": "2026-12-27T20:00",
-          "height_m": 1.38
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-28T04:00",
-          "height_m": 0.19
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T10:00",
-          "height_m": 0.63
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-28T14:00",
-          "height_m": 0.44
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-28T21:00",
-          "height_m": 1.19
-        },
-        {
-          "type": "乾潮",
-          "time": "2026-12-29T05:00",
-          "height_m": 0.22
-        },
-        {
-          "type": "滿潮",
-          "time": "2026-12-29T11:00",
-          "height_m": 0.65
-        }
-      ],
-      "aviation": {
-        "icao": "RCKH",
-        "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
-        "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:56:26+08:00",
-        "metar": {
-          "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
-          "report_time": "2026-12-27T09:30:00.000Z",
-          "temp_c": 17,
-          "dewp_c": 11,
-          "wdir": 20,
-          "wspd_kt": 4,
-          "wgst_kt": null,
-          "visib": "6+",
-          "flt_cat": "VFR",
-          "clouds": [
-            {
-              "cover": "FEW",
-              "base": 1500
-            },
-            {
-              "cover": "SCT",
-              "base": 4500
-            },
-            {
-              "cover": "OVC",
-              "base": 5800
-            }
-          ]
-        },
-        "taf": {
-          "raw": "TAF RCKH 270500Z 2706/2812 31010KT 9999 FEW015 BKN032 BECMG 2710/2712 01005KT BECMG 2801/2803 31010KT",
-          "issue_time": "2026-12-27T05:00:00.000Z",
-          "valid_from": 1798351200,
-          "valid_to": 1798459200
-        }
-      },
-      "slots": [
-        {
-          "time_iso": "2026-12-27T15:00",
-          "label": "12/27 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.98m 達兩棲作業安全上限（1.8m）",
-            "陣風 18.1m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 17,
-            "precip_mm": 0,
-            "wind_ms": 8.1,
-            "gust_ms": 18.1,
-            "wind_dir_deg": 45,
-            "visibility_m": 16120,
-            "low_cloud_pct": 75,
-            "weather_label": "陰天",
-            "wave_height_m": 1.98,
-            "wave_period_s": 7.3,
-            "swell_height_m": 1.4,
-            "tide_msl_m": 0.69,
-            "tide_rel": 0.42
-          }
-        },
-        {
-          "time_iso": "2026-12-27T18:00",
-          "label": "12/27 18:00",
-          "hour": 18,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.86m 達兩棲作業安全上限（1.8m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 16.5,
-            "precip_mm": 0,
-            "wind_ms": 7.7,
-            "gust_ms": 15.3,
-            "wind_dir_deg": 45,
-            "visibility_m": 29080,
-            "low_cloud_pct": 73,
-            "weather_label": "陰天",
-            "wave_height_m": 1.86,
-            "wave_period_s": 7.2,
-            "swell_height_m": 1.36,
-            "tide_msl_m": 1.25,
-            "tide_rel": 0.89
-          }
-        },
-        {
-          "time_iso": "2026-12-27T21:00",
-          "label": "12/27 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.80m 達兩棲作業安全上限（1.8m）",
-            "陣風 15.5m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 17,
-            "precip_mm": 0,
-            "wind_ms": 8.1,
-            "gust_ms": 15.5,
-            "wind_dir_deg": 49,
-            "visibility_m": 20840,
-            "low_cloud_pct": 64,
-            "weather_label": "陰天",
-            "wave_height_m": 1.8,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.34,
-            "tide_msl_m": 1.25,
-            "tide_rel": 0.89
-          }
-        },
-        {
-          "time_iso": "2026-12-28T00:00",
-          "label": "12/28 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 42,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.76m 達警戒區間（≥1.3m）",
-            "陣風 15.4m/s 偏強（≥11m/s）"
-          ],
-          "metrics": {
-            "temp_c": 16.9,
-            "precip_mm": 0,
-            "wind_ms": 7.9,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 51,
-            "visibility_m": 23860,
-            "low_cloud_pct": 74,
-            "weather_label": "陰天",
-            "wave_height_m": 1.76,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.32,
-            "tide_msl_m": 0.61,
-            "tide_rel": 0.35
-          }
-        },
-        {
-          "time_iso": "2026-12-28T03:00",
-          "label": "12/28 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "marginal",
-          "status_label": "勉可（條件受限）",
-          "index": 40,
-          "veto_triggered": false,
-          "veto_reasons": [],
-          "marginal_reasons": [
-            "浪高 1.72m 達警戒區間（≥1.3m）",
-            "陣風 15.4m/s 偏強（≥11m/s）",
-            "處於乾潮低水位期（相對潮位 3%）"
-          ],
-          "metrics": {
-            "temp_c": 16.9,
-            "precip_mm": 0,
-            "wind_ms": 7.9,
-            "gust_ms": 15.4,
-            "wind_dir_deg": 49,
-            "visibility_m": 15720,
-            "low_cloud_pct": 78,
-            "weather_label": "陰天",
-            "wave_height_m": 1.72,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.34,
-            "tide_msl_m": 0.22,
-            "tide_rel": 0.03
-          }
-        },
-        {
-          "time_iso": "2026-12-28T06:00",
-          "label": "12/28 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "陣風 15.8m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 17.3,
-            "precip_mm": 0.1,
-            "wind_ms": 8.1,
-            "gust_ms": 15.8,
-            "wind_dir_deg": 52,
-            "visibility_m": 8780,
-            "low_cloud_pct": 82,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.74,
-            "wave_period_s": 7,
-            "swell_height_m": 1.34,
-            "tide_msl_m": 0.42,
-            "tide_rel": 0.19
-          }
-        },
-        {
-          "time_iso": "2026-12-28T09:00",
-          "label": "12/28 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.80m 達兩棲作業安全上限（1.8m）",
-            "陣風 16.4m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.4,
-            "precip_mm": 0.1,
-            "wind_ms": 7.9,
-            "gust_ms": 16.4,
-            "wind_dir_deg": 52,
-            "visibility_m": 15360,
-            "low_cloud_pct": 63,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.8,
-            "wave_period_s": 6.9,
-            "swell_height_m": 1.3,
-            "tide_msl_m": 0.61,
-            "tide_rel": 0.35
-          }
-        },
-        {
-          "time_iso": "2026-12-28T12:00",
-          "label": "12/28 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.82m 達兩棲作業安全上限（1.8m）",
-            "陣風 16.3m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20.7,
-            "precip_mm": 0.2,
-            "wind_ms": 7.9,
-            "gust_ms": 16.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 9260,
-            "low_cloud_pct": 41,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.82,
-            "wave_period_s": 6.9,
-            "swell_height_m": 1.38,
-            "tide_msl_m": 0.48,
-            "tide_rel": 0.24
-          }
-        },
-        {
-          "time_iso": "2026-12-28T15:00",
-          "label": "12/28 15:00",
-          "hour": 15,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.80m 達兩棲作業安全上限（1.8m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20.6,
-            "precip_mm": 0.1,
-            "wind_ms": 7.3,
-            "gust_ms": 15.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 12080,
-            "low_cloud_pct": 61,
-            "weather_label": "微毛毛雨",
-            "wave_height_m": 1.8,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.54,
-            "tide_msl_m": 0.54,
-            "tide_rel": 0.29
-          }
-        },
-        {
-          "time_iso": "2026-12-28T18:00",
-          "label": "12/28 18:00",
-          "hour": 18,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.82m 達兩棲作業安全上限（1.8m）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20.3,
-            "precip_mm": 0,
-            "wind_ms": 7.5,
-            "gust_ms": 14.2,
-            "wind_dir_deg": 59,
-            "visibility_m": 19260,
-            "low_cloud_pct": 80,
-            "weather_label": "陰天",
-            "wave_height_m": 1.82,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.5,
-            "tide_msl_m": 0.96,
-            "tide_rel": 0.65
-          }
-        },
-        {
-          "time_iso": "2026-12-28T21:00",
-          "label": "12/28 21:00",
-          "hour": 21,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
-            "陣風 15.7m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.5,
-            "precip_mm": 0,
-            "wind_ms": 8.2,
-            "gust_ms": 15.7,
-            "wind_dir_deg": 58,
-            "visibility_m": 12580,
-            "low_cloud_pct": 74,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.9,
-            "wave_period_s": 6.9,
-            "swell_height_m": 1.4,
-            "tide_msl_m": 1.14,
-            "tide_rel": 0.8
-          }
-        },
-        {
-          "time_iso": "2026-12-29T00:00",
-          "label": "12/29 00:00",
-          "hour": 0,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
-            "陣風 16.3m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.6,
-            "precip_mm": 0,
-            "wind_ms": 8.6,
-            "gust_ms": 16.3,
-            "wind_dir_deg": 58,
-            "visibility_m": 16460,
-            "low_cloud_pct": 70,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.9,
-            "wave_period_s": 6.9,
-            "swell_height_m": 1.46,
-            "tide_msl_m": 0.71,
-            "tide_rel": 0.44
-          }
-        },
-        {
-          "time_iso": "2026-12-29T03:00",
-          "label": "12/29 03:00",
-          "hour": 3,
-          "is_night": true,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.90m 達兩棲作業安全上限（1.8m）",
-            "陣風 16.8m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 19.7,
-            "precip_mm": 0,
-            "wind_ms": 8.7,
-            "gust_ms": 16.8,
-            "wind_dir_deg": 56,
-            "visibility_m": 15720,
-            "low_cloud_pct": 60,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.9,
-            "wave_period_s": 6.9,
-            "swell_height_m": 1.44,
-            "tide_msl_m": 0.27,
-            "tide_rel": 0.07
-          }
-        },
-        {
-          "time_iso": "2026-12-29T06:00",
-          "label": "12/29 06:00",
-          "hour": 6,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.88m 達兩棲作業安全上限（1.8m）",
-            "陣風 17.0m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 20.6,
-            "precip_mm": 0,
-            "wind_ms": 8.7,
-            "gust_ms": 17,
-            "wind_dir_deg": 59,
-            "visibility_m": 15740,
-            "low_cloud_pct": 74,
-            "weather_label": "陰天",
-            "wave_height_m": 1.88,
-            "wave_period_s": 7,
-            "swell_height_m": 1.52,
-            "tide_msl_m": 0.35,
-            "tide_rel": 0.13
-          }
-        },
-        {
-          "time_iso": "2026-12-29T09:00",
-          "label": "12/29 09:00",
-          "hour": 9,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.86m 達兩棲作業安全上限（1.8m）",
-            "陣風 18.4m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 22.3,
-            "precip_mm": 0,
-            "wind_ms": 9.1,
-            "gust_ms": 18.4,
-            "wind_dir_deg": 60,
-            "visibility_m": 13740,
-            "low_cloud_pct": 74,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.86,
-            "wave_period_s": 7,
-            "swell_height_m": 1.5,
-            "tide_msl_m": 0.62,
-            "tide_rel": 0.36
-          }
-        },
-        {
-          "time_iso": "2026-12-29T12:00",
-          "label": "12/29 12:00",
-          "hour": 12,
-          "is_night": false,
-          "status": "no_go",
-          "status_label": "不宜（超限）",
-          "index": 25,
-          "veto_triggered": true,
-          "veto_reasons": [
-            "浪高 1.84m 達兩棲作業安全上限（1.8m）",
-            "陣風 18.9m/s 達作業安全上限（15.5m/s）"
-          ],
-          "marginal_reasons": [],
-          "metrics": {
-            "temp_c": 23.5,
-            "precip_mm": 0,
-            "wind_ms": 9.1,
-            "gust_ms": 18.9,
-            "wind_dir_deg": 62,
-            "visibility_m": 19540,
-            "low_cloud_pct": 66,
-            "weather_label": "局部多雲",
-            "wave_height_m": 1.84,
-            "wave_period_s": 7.1,
-            "swell_height_m": 1.5,
-            "tide_msl_m": 0.57,
-            "tide_rel": 0.32
-          }
-        }
-      ],
-      "provenance": {
-        "weather_source": "Open-Meteo Weather API（全臺統一口徑）",
-        "marine_source": "Open-Meteo Marine API（浪高＋海面潮位）",
-        "aviation_source": "NOAA AviationWeather.gov (RCKH METAR/TAF)"
+        "weather_source": "Open-Meteo 氣象資料（北部統一基準）",
+        "marine_source": null,
+        "aviation_source": "NOAA 官方航空氣象（RCTP METAR/TAF）"
       }
     }
   ],
   "aviation_stations": {
-    "RCKH": {
-      "icao": "RCKH",
-      "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
-      "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:56:26+08:00",
-      "metar": {
-        "raw": "METAR RCKH 270930Z 02004KT 350V050 9999 FEW015 SCT045 OVC058 17/11 Q1022 NOSIG RMK A3019",
-        "report_time": "2026-12-27T09:30:00.000Z",
-        "temp_c": 17,
-        "dewp_c": 11,
-        "wdir": 20,
-        "wspd_kt": 4,
-        "wgst_kt": null,
-        "visib": "6+",
-        "flt_cat": "VFR",
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 1500
-          },
-          {
-            "cover": "SCT",
-            "base": 4500
-          },
-          {
-            "cover": "OVC",
-            "base": 5800
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF RCKH 270500Z 2706/2812 31010KT 9999 FEW015 BKN032 BECMG 2710/2712 01005KT BECMG 2801/2803 31010KT",
-        "issue_time": "2026-12-27T05:00:00.000Z",
-        "valid_from": 1798351200,
-        "valid_to": 1798459200
-      }
-    },
     "RCTP": {
       "icao": "RCTP",
-      "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
+      "source": "NOAA AviationWeather.gov（桃園國際機場官方航空氣象）",
       "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:56:26+08:00",
+      "fetched_at": "2026-12-27T18:42:08+08:00",
       "metar": {
-        "raw": "METAR RCTP 270930Z 06013KT 9999 FEW015 BKN030 BKN050 12/07 Q1026 NOSIG RMK A3032",
-        "report_time": "2026-12-27T09:30:00.000Z",
+        "raw": "METAR RCTP 271030Z 06012KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
+        "report_time": "2026-12-27T10:30:00.000Z",
         "temp_c": 12,
         "dewp_c": 7,
         "wdir": 60,
-        "wspd_kt": 13,
+        "wspd_kt": 12,
         "wgst_kt": null,
         "visib": "6+",
         "flt_cat": "MVFR",
@@ -5009,135 +3140,126 @@
     "latest_interval": "12/26 06:00–12/27 06:00",
     "current_7d": {
       "days": 7,
-      "aircraft_sum": 21,
-      "aircraft_avg": 3,
-      "ships_sum": 47,
-      "ships_avg": 6.7,
-      "official_vessels_sum": 13,
-      "official_vessels_avg": 1.9,
+      "aircraft_sum": 57,
+      "aircraft_avg": 8.1,
+      "ships_sum": 41,
+      "ships_avg": 5.9,
+      "official_vessels_sum": 19,
+      "official_vessels_avg": 2.7,
       "zero_aircraft_days": 2,
-      "max_single_day_aircraft": 7
+      "max_single_day_aircraft": 23
     },
     "prior_7d": {
       "days": 7,
-      "aircraft_sum": 59,
-      "aircraft_avg": 8.4,
-      "ships_sum": 47,
-      "ships_avg": 6.7,
-      "official_vessels_sum": 12,
-      "official_vessels_avg": 1.7,
-      "zero_aircraft_days": 0,
-      "max_single_day_aircraft": 21
+      "aircraft_sum": 16,
+      "aircraft_avg": 2.3,
+      "ships_sum": 43,
+      "ships_avg": 6.1,
+      "official_vessels_sum": 7,
+      "official_vessels_avg": 1,
+      "zero_aircraft_days": 1,
+      "max_single_day_aircraft": 3
     },
     "baseline_30d": {
       "aircraft": {
-        "median": 4.5,
-        "q1": 2,
+        "median": 3,
+        "q1": 1.3,
         "q3": 7,
-        "iqr": 5,
-        "upper_fence": 14.5
+        "iqr": 5.7,
+        "upper_fence": 15.6
       },
       "ships": {
         "median": 7,
-        "q1": 6.3,
+        "q1": 6,
         "q3": 7,
-        "iqr": 0.7,
-        "upper_fence": 8.1
+        "iqr": 1,
+        "upper_fence": 8.5
       },
       "official_vessels": {
-        "median": 2,
+        "median": 1,
         "q1": 1,
-        "q3": 2,
-        "iqr": 1,
-        "upper_fence": 3.5
+        "q3": 2.8,
+        "iqr": 1.8,
+        "upper_fence": 5.5
       }
     },
-    "rolling_window_alert": {
-      "triggered": true,
-      "drop_pct": 64.4,
-      "current_7d_sum": 21,
-      "prior_7d_sum": 59,
-      "rolled_out_peak_date": "2026-12-18",
-      "rolled_out_peak_value": 21,
-      "rolled_out_peak_tag": "聯合戰備警巡",
-      "message": "本週 7 日累計共機 21 架次，較前 7 日（59 架次）下降 64.4%，主因為 2026-12-18 之「聯合戰備警巡（21 架次）」滑出 7 日滾動視窗；同時共艦維持日均 6.7 艘次常態存在，切勿誤判為威脅驟降。"
-    },
-    "recent_7d_anomaly_count": 0,
-    "has_demo_seed_rows": true,
-    "demo_seed_count": 16,
+    "rolling_window_alert": null,
+    "recent_7d_anomaly_count": 2,
+    "has_demo_seed_rows": false,
+    "demo_seed_count": 0,
     "entries": [
       {
         "date": "2026-11-28",
         "interval": "11/27 06:00–11/28 06:00",
-        "aircraft": 7,
-        "ships": 6,
-        "official_vessels": 1,
-        "adiz_text": "逾越海峽中線及其延伸線進入西南空域 5 架次",
+        "aircraft": 33,
+        "ships": 8,
+        "official_vessels": 4,
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計27架次",
+        "raw_summary": "迄0600時止，偵獲共機33架次（逾越中線進入北部、中部、西南及東部空域計27架次）、共艦8艘及公務船4艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "例行海空動態",
-        "verification_status": "demo_seed",
-        "source_label": "歷史基線示範資料（待接官方歷史庫）",
-        "source_url": "https://www.mnd.gov.tw/",
-        "is_aircraft_anomaly": false,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88365",
+        "is_aircraft_anomaly": true,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-11-29",
         "interval": "11/28 06:00–11/29 06:00",
-        "aircraft": 4,
-        "ships": 7,
-        "official_vessels": 1,
-        "adiz_text": "進入西南空域 2 架次",
-        "event_tag": null,
-        "notes": "例行海空動態",
-        "verification_status": "demo_seed",
-        "source_label": "歷史基線示範資料（待接官方歷史庫）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "aircraft": 0,
+        "ships": 9,
+        "official_vessels": 4,
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦9艘及公務船4艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88367",
         "is_aircraft_anomaly": false,
-        "is_ship_anomaly": false
+        "is_ship_anomaly": true
       },
       {
         "date": "2026-11-30",
         "interval": "11/29 06:00–11/30 06:00",
-        "aircraft": 6,
+        "aircraft": 3,
         "ships": 7,
-        "official_vessels": 1,
-        "adiz_text": "依原台帳紀錄（11/30 區間）",
+        "official_vessels": 3,
+        "adiz_text": "進入北部空域2架次",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入北部空域2架次）、共艦7艘及公務船3艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "台帳早期區間紀錄",
-        "verification_status": "media_corroborated",
-        "source_label": "原靜態版 13 區間台帳參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88369",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-01",
         "interval": "11/30 06:00–12/01 06:00",
-        "aircraft": 8,
+        "aircraft": 6,
         "ships": 7,
         "official_vessels": 1,
-        "adiz_text": "依原台帳紀錄（12/01 區間）",
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計4架次",
+        "raw_summary": "迄0600時止，偵獲共機6架次（逾越中線進入北部、中部、西南及東部空域計4架次）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "常態巡弋",
-        "verification_status": "media_corroborated",
-        "source_label": "原靜態版 13 區間台帳參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88384",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-02",
         "interval": "12/01 06:00–12/02 06:00",
-        "aircraft": 5,
-        "ships": 7,
+        "aircraft": 7,
+        "ships": 8,
         "official_vessels": 1,
-        "adiz_text": "依原台帳紀錄（12/02 區間）",
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計6架次",
+        "raw_summary": "迄0600時止，偵獲共機7架次（逾越中線進入北部、中部、西南及東部空域計6架次）、共艦8艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "常態巡弋",
-        "verification_status": "media_corroborated",
-        "source_label": "原靜態版 13 區間台帳參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88388",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
@@ -5147,27 +3269,27 @@
         "aircraft": 7,
         "ships": 7,
         "official_vessels": 1,
-        "adiz_text": "依原台帳紀錄（12/03 區間）",
+        "adiz_text": "逾越中線進入北部、中部及西南空域計6架次",
+        "raw_summary": "迄0600時止，偵獲共機7架次（逾越中線進入北部、中部及西南空域計6架次）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "常態巡弋",
-        "verification_status": "media_corroborated",
-        "source_label": "原靜態版 13 區間台帳參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88392",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-04",
         "interval": "12/03 06:00–12/04 06:00",
-        "aircraft": 7,
-        "ships": 8,
+        "aircraft": 11,
+        "ships": 7,
         "official_vessels": 1,
-        "adiz_text": "依原台帳紀錄（12/04 區間）",
+        "adiz_text": "逾越中線進入北部、西南及東部空域計10架次",
+        "raw_summary": "迄0600時止，偵獲共機11架次（逾越中線進入北部、西南及東部空域計10架次）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "艦艇略增至 8 艘次",
-        "verification_status": "media_corroborated",
-        "source_label": "原靜態版 13 區間台帳參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88395",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
@@ -5177,57 +3299,57 @@
         "aircraft": 23,
         "ships": 9,
         "official_vessels": 1,
-        "adiz_text": "12/04 14:17 起執行「聯合戰備警巡」，多批次逾越中線",
-        "event_tag": "聯合戰備警巡",
-        "notes": "近月峰值（23 架次、9 艘次）",
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計18架次",
+        "raw_summary": "迄0600時止，偵獲共機23架次（逾越中線進入北部、中部、西南及東部空域計18架次）、共艦9艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
         "verification_status": "official_verified",
-        "source_label": "國防部即時軍事動態／原台帳峰值",
-        "source_url": "https://www.mnd.gov.tw/",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88398",
         "is_aircraft_anomaly": true,
         "is_ship_anomaly": true
       },
       {
         "date": "2026-12-06",
         "interval": "12/05 06:00–12/06 06:00",
-        "aircraft": 0,
+        "aircraft": 2,
         "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "未偵獲共機（明確公布為 0）",
-        "event_tag": "零架次日",
-        "notes": "明確公布無共機動態",
+        "official_vessels": 1,
+        "adiz_text": "進入北部空域計1架",
+        "raw_summary": "迄0600時止，偵獲共機2架次（進入北部空域計1架）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
         "verification_status": "official_verified",
-        "source_label": "國防部 0600 統計參考",
-        "source_url": "https://www.mnd.gov.tw/",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88400",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-07",
         "interval": "12/06 06:00–12/07 06:00",
-        "aircraft": 2,
+        "aircraft": 3,
         "ships": 6,
         "official_vessels": 2,
-        "adiz_text": "逾越中線進入空域（依公布原用語）",
+        "adiz_text": "逾越中線進入北部空域計2架次",
+        "raw_summary": "迄0600時止，偵獲共機3架次（逾越中線進入北部空域計2架次）、共艦6艘及公務船2艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "低架次、海域穩定",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88402",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-08",
         "interval": "12/07 06:00–12/08 06:00",
-        "aircraft": 0,
+        "aircraft": 3,
         "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "未偵獲共機（明確公布為 0）",
-        "event_tag": "零架次日",
-        "notes": "連續低空中活動",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "official_vessels": 3,
+        "adiz_text": "進入北部空域1架",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入北部空域1架）、共艦7艘及公務船3艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88428",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
@@ -5237,177 +3359,177 @@
         "aircraft": 8,
         "ships": 7,
         "official_vessels": 2,
-        "adiz_text": "單週最高 8 架次（依公布原用語）",
+        "adiz_text": "進入北部、西南及東部空域8架次",
+        "raw_summary": "迄0600時止，偵獲共機8架次（進入北部、西南及東部空域8架次）、共艦7艘及公務船2艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "該週單日最高架次",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88433",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-10",
         "interval": "12/09 06:00–12/10 06:00",
-        "aircraft": 3,
+        "aircraft": 0,
         "ships": 7,
         "official_vessels": 2,
-        "adiz_text": "依公布原用語（未合併異質口徑）",
-        "event_tag": null,
-        "notes": "常態活動",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦7艘及公務船2艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88450",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-11",
         "interval": "12/10 06:00–12/11 06:00",
-        "aircraft": 0,
+        "aircraft": 2,
         "ships": 6,
         "official_vessels": 2,
-        "adiz_text": "未偵獲共機（明確公布為 0）",
-        "event_tag": "零架次日",
-        "notes": "明確公布無共機",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "adiz_text": "進入西南及東南空域計2架次",
+        "raw_summary": "迄0600時止，偵獲共機2架次（進入西南及東南空域計2架次）、共艦6艘及公務船2艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88453",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-12",
         "interval": "12/11 06:00–12/12 06:00",
-        "aircraft": 2,
+        "aircraft": 0,
         "ships": 7,
         "official_vessels": 2,
-        "adiz_text": "依公布原用語",
-        "event_tag": null,
-        "notes": "海域維持 7 艘次",
-        "verification_status": "media_corroborated",
-        "source_label": "媒體報導交叉核對",
-        "source_url": "https://def.ltn.com.tw/",
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦7艘及公務船2艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88456",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-13",
         "interval": "12/12 06:00–12/13 06:00",
-        "aircraft": 1,
+        "aircraft": 0,
         "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "1 架次（依自由軍武 10:21 報導佐證，官網原頁待補）",
-        "event_tag": null,
-        "notes": "原 Muse 靜態頁最後快照日；本週累計 16 架次",
-        "verification_status": "pending_link",
-        "source_label": "自由軍武報導佐證（官網原頁待補）",
-        "source_url": "https://def.ltn.com.tw/",
+        "official_vessels": 1,
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88459",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-14",
         "interval": "12/13 06:00–12/14 06:00",
-        "aircraft": 5,
+        "aircraft": 3,
         "ships": 6,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：主輔戰機進入西南空域 3 架次",
+        "official_vessels": 1,
+        "adiz_text": "進入北部及西南空域計3架次",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入北部及西南空域計3架次）、共艦6艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間（請串接實時抓取取代）",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88461",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-15",
         "interval": "12/14 06:00–12/15 06:00",
-        "aircraft": 9,
+        "aircraft": 3,
         "ships": 7,
         "official_vessels": 1,
-        "adiz_text": "示範延續資料：逾越中線及西南空域 6 架次",
+        "adiz_text": "進入西南空域計1架",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入西南空域計1架）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88464",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-16",
         "interval": "12/15 06:00–12/16 06:00",
-        "aircraft": 6,
-        "ships": 6,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：西南空域 4 架次",
+        "aircraft": 2,
+        "ships": 7,
+        "official_vessels": 1,
+        "adiz_text": "進入西南空域計2架次",
+        "raw_summary": "迄0600時止，偵獲共機2架次（進入西南空域計2架次）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88489",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-17",
         "interval": "12/16 06:00–12/17 06:00",
-        "aircraft": 11,
+        "aircraft": 3,
         "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：逾越海峽中線 7 架次",
+        "official_vessels": 1,
+        "adiz_text": "進入西南空域計2架次",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入西南空域計2架次）、共艦7艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88495",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-18",
         "interval": "12/17 06:00–12/18 06:00",
-        "aircraft": 21,
-        "ships": 8,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：執行聯合戰備警巡，多批次逾越中線 15 架次",
-        "event_tag": "聯合戰備警巡",
-        "notes": "示範峰值（用來驗證滾動 7 日視窗效應自動偵測）",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
-        "is_aircraft_anomaly": true,
+        "aircraft": 3,
+        "ships": 6,
+        "official_vessels": 1,
+        "adiz_text": "進入北部、西南及東部空域計3架次",
+        "raw_summary": "迄0600時止，偵獲共機3架次（進入北部、西南及東部空域計3架次）、共艦6艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88498",
+        "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-19",
         "interval": "12/18 06:00–12/19 06:00",
-        "aircraft": 4,
-        "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：進入西南空域 2 架次",
+        "aircraft": 2,
+        "ships": 5,
+        "official_vessels": 1,
+        "adiz_text": "進入西南空域1架",
+        "raw_summary": "迄0600時止，偵獲共機2架次（進入西南空域1架）、共艦5艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88507",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-20",
         "interval": "12/19 06:00–12/20 06:00",
-        "aircraft": 3,
-        "ships": 6,
+        "aircraft": 0,
+        "ships": 5,
         "official_vessels": 1,
-        "adiz_text": "示範延續資料：西南空域 2 架次",
-        "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦5艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88510",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
@@ -5415,104 +3537,104 @@
         "date": "2026-12-21",
         "interval": "12/20 06:00–12/21 06:00",
         "aircraft": 0,
-        "ships": 6,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：未偵獲共機（明確公布為 0）",
-        "event_tag": "零架次日",
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "ships": 5,
+        "official_vessels": 1,
+        "adiz_text": "迄0600時止，偵獲共艦5艘及公務船1艘，持續在臺海周邊活動。",
+        "raw_summary": "迄0600時止，偵獲共艦5艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "空飄氣球",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88518",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-22",
         "interval": "12/21 06:00–12/22 06:00",
-        "aircraft": 5,
-        "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：進入西南空域 3 架次",
+        "aircraft": 9,
+        "ships": 6,
+        "official_vessels": 1,
+        "adiz_text": "進入西南及東部空域計7架次",
+        "raw_summary": "迄0600時止，偵獲共機9架次（進入西南及東部空域計7架次）、共艦6艘及公務船1艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88533",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-23",
         "interval": "12/22 06:00–12/23 06:00",
-        "aircraft": 4,
-        "ships": 7,
-        "official_vessels": 1,
-        "adiz_text": "示範延續資料：逾越中線 2 架次",
+        "aircraft": 17,
+        "ships": 6,
+        "official_vessels": 0,
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計14架次",
+        "raw_summary": "迄0600時止，偵獲共機17架次（逾越中線進入北部、中部、西南及東部空域計14架次）及共艦6艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
-        "is_aircraft_anomaly": false,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88536",
+        "is_aircraft_anomaly": true,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-24",
         "interval": "12/23 06:00–12/24 06:00",
-        "aircraft": 7,
-        "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：逾越中線及西南空域 5 架次",
+        "aircraft": 23,
+        "ships": 6,
+        "official_vessels": 5,
+        "adiz_text": "逾越中線進入北部、中部、西南及東部空域計19架次",
+        "raw_summary": "迄0600時止，偵獲共機23架次（逾越中線進入北部、中部、西南及東部空域計19架次）、共艦6艘及公務船5艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
-        "is_aircraft_anomaly": false,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88548",
+        "is_aircraft_anomaly": true,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-25",
         "interval": "12/24 06:00–12/25 06:00",
-        "aircraft": 2,
-        "ships": 6,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：西南空域 1 架次",
+        "aircraft": 7,
+        "ships": 8,
+        "official_vessels": 5,
+        "adiz_text": "逾越中線進入西南空域計7架次",
+        "raw_summary": "迄0600時止，偵獲共機7架次（逾越中線進入西南空域計7架次）、共艦8艘及公務船5艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
         "event_tag": null,
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88573",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-26",
         "interval": "12/25 06:00–12/26 06:00",
-        "aircraft": 0,
-        "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：未偵獲共機（明確公布為 0）",
-        "event_tag": "零架次日",
-        "notes": "示範延續區間",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "aircraft": 1,
+        "ships": 5,
+        "official_vessels": 4,
+        "adiz_text": "偵獲共機 1 架次於臺海周邊活動",
+        "raw_summary": "迄0600時止，偵獲共機1架次、共艦5艘及公務船4艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": null,
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88576",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       },
       {
         "date": "2026-12-27",
         "interval": "12/26 06:00–12/27 06:00",
-        "aircraft": 3,
-        "ships": 7,
-        "official_vessels": 2,
-        "adiz_text": "示範延續資料：進入西南空域 2 架次",
-        "event_tag": null,
-        "notes": "示範延續區間（與今日即時氣象海象對齊）",
-        "verification_status": "demo_seed",
-        "source_label": "示範延續資料（待接每日自動抓取）",
-        "source_url": "https://www.mnd.gov.tw/",
+        "aircraft": 0,
+        "ships": 5,
+        "official_vessels": 3,
+        "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
+        "raw_summary": "迄0600時止，偵獲共艦5艘及公務船3艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+        "event_tag": "未偵獲共機",
+        "verification_status": "official_verified",
+        "source_label": "國防部即時軍事動態",
+        "source_url": "https://www.mnd.gov.tw/news/plaact/88578",
         "is_aircraft_anomaly": false,
         "is_ship_anomaly": false
       }
@@ -5521,134 +3643,134 @@
   "iw_indicators": [
     {
       "id": "iw_air_surge",
-      "code": "I&W-01",
+      "code": "指標-01",
       "category": "空中動態",
-      "title": "連續多日逾越中線／聯合戰備警巡頻率異常升高",
-      "trigger_rule": "7 日滾動敵機架次突破 30 日 IQR 上界，或單週發生 ≥ 2 次聯合戰備警巡",
-      "status": "normal",
-      "status_label": "常態",
-      "latest_observation": "近 7 日未出現連續突破 30 日 IQR 上界之態勢；先前 12/04–12/05 高峰屬單日聯合戰備警巡。",
-      "evidence_ref": "0600 統計台帳（30 日滾動基線）",
-      "data_tier": "assessment"
+      "title": "共機逾越中線或「聯合戰備警巡」頻率異常升高",
+      "trigger_rule": "近 7 日內有 2 天以上突破近 30 日異常警戒線，或單週發生 2 次以上聯合戰備警巡",
+      "status": "triggered",
+      "status_label": "異常升高",
+      "latest_observation": "依國防部近 7 日公告，共機累計 57 架次（單日最高 23 架次），逾近 30 日異常警戒線（>15.6 架次）共 2 天。",
+      "evidence_ref": "國防部「即時軍事動態」近 30 日統計",
+      "data_tier": "official_verified"
     },
     {
       "id": "iw_naval_amphib",
-      "code": "I&W-02",
+      "code": "指標-02",
       "category": "海上部署",
-      "title": "臺海周邊敵艦日均逾 10 艘次或兩棲登陸艦群／民用滾裝船異常集結",
-      "trigger_rule": "0600 公布艦艇持續 ≥ 10 艘次，或公開衛星／AIS 出現滾裝船（Ro-Ro）脫離常態航線集結",
-      "status": "watch",
-      "status_label": "持續觀察",
-      "latest_observation": "共艦維持每日 6–7 艘次穩定常態巡弋，公務船維持 1–2 艘次；尚無公開資訊顯示大規模兩棲／滾裝船異常集結。",
-      "evidence_ref": "國防部 0600 統計與公開海事動態",
-      "data_tier": "assessment"
+      "title": "臺海周邊共艦日均達 10 艘次以上，或兩棲登陸艦／滾裝船異常集結",
+      "trigger_rule": "國防部公布共艦日均 ≥ 10 艘次，或公開海事資訊顯示兩棲／民用滾裝船群異常集結",
+      "status": "normal",
+      "status_label": "常態",
+      "latest_observation": "依國防部近 7 日公告，共艦累計 41 艘次（日均 5.9 艘次、單日最高 8 艘次），維持臺海周邊常態存在。",
+      "evidence_ref": "國防部「即時軍事動態」共艦紀錄",
+      "data_tier": "official_verified"
+    },
+    {
+      "id": "iw_grayzone_coastguard",
+      "code": "指標-03",
+      "category": "灰色地帶襲擾",
+      "title": "中共海警／公務船高頻逼近限制水域，並與共艦協同活動",
+      "trigger_rule": "國防部公布公務船單日達 4 艘次以上且連續多日出現，或單日達 6 艘次以上",
+      "status": "triggered",
+      "status_label": "異常升高",
+      "latest_observation": "依國防部近 7 日公告，中共公務船累計 19 艘次（單日最高 5 艘次，達 4 艘次以上共 3 天），須留意灰色地帶海上協同動態。",
+      "evidence_ref": "國防部「即時軍事動態」公務船紀錄",
+      "data_tier": "official_verified"
     },
     {
       "id": "iw_notam_navwarn",
-      "code": "I&W-03",
+      "code": "指標-04",
       "category": "海空域管制",
-      "title": "當面沿岸發布大範圍禁航區、實彈射擊航行警告或異常 NOTAM",
-      "trigger_rule": "海事局於福建／浙江當面劃設多點聯動封控區，或民航大面積改航／取消",
+      "title": "中國大陸東南沿岸發布大範圍實彈禁航區或異常飛航管制（NOTAM）",
+      "trigger_rule": "當面福建、浙江海域同時劃設跨區禁航／封控區，造成民航大面積改航或停飛",
       "status": "normal",
       "status_label": "常態",
-      "latest_observation": "尚未見超出季節性例行演訓規模之跨省大範圍海空封鎖警告。",
-      "evidence_ref": "公開航行警告與飛航公告追蹤",
+      "latest_observation": "目前公開航行警告與飛航公告未見超出季節性演訓規模之大範圍封控。",
+      "evidence_ref": "公開航行警告與飛航公告",
       "data_tier": "public_research"
     },
     {
       "id": "iw_logistics_staging",
-      "code": "I&W-04",
+      "code": "指標-05",
       "category": "後勤與兵力集結",
-      "title": "東部戰區兩棲／空降部隊戰備轉進、鐵公路運載與血庫／油彈前推徵候",
-      "trigger_rule": "多源公開影像或官方通報證實跨戰區兵力調動與後勤前推",
+      "title": "共軍東部戰區兩棲／空降部隊戰備轉進與油彈血庫前推徵候",
+      "trigger_rule": "官方通報或公開研究證實跨戰區大規模兵力調動與渡海後勤前推",
       "status": "normal",
       "status_label": "常態",
-      "latest_observation": "未見公開戰略預警等級之後勤動員或跨戰區大規模轉進徵候。",
-      "evidence_ref": "公開研究與智庫監測",
+      "latest_observation": "未見公開戰略預警等級之後勤動員或大規模渡海集結徵候。",
+      "evidence_ref": "國防部與公開軍事研究監測",
       "data_tier": "public_research"
     },
     {
-      "id": "iw_grayzone_coastguard",
-      "code": "I&W-05",
-      "category": "灰色地帶協同",
-      "title": "海警／公務船編隊與軍艦同步逼近限制水域或關鍵海纜／離岸設施",
-      "trigger_rule": "公務船單日 ≥ 4 艘次且伴隨多向包夾或執法登檢演練",
-      "status": "watch",
-      "status_label": "持續觀察",
-      "latest_observation": "公務船維持每日 1–2 艘次常態存在，需持續注意是否與軍艦形成常態協同。",
-      "evidence_ref": "0600 統計台帳公務船欄位",
-      "data_tier": "assessment"
-    },
-    {
       "id": "iw_cognitive_cyber",
-      "code": "I&W-06",
-      "category": "輿論與網電異常",
-      "title": "官媒高強度戰備動員敘事搭配關鍵基礎設施網攻／GPS 干擾升高",
-      "trigger_rule": "官方宣稱具針對性懲戒演訓，且伴隨異常電信／海纜／導航干擾事件",
+      "code": "指標-06",
+      "category": "認知與網電異常",
+      "title": "對臺針對性懲戒演訓宣傳，伴隨關鍵基礎設施網攻或導航干擾升高",
+      "trigger_rule": "官方宣稱具針對性軍演並伴隨海纜、電信或 GPS 導航異常干擾事件",
       "status": "normal",
       "status_label": "常態",
-      "latest_observation": "維持例行性宣傳與低強度認知操作，未見戰前動員型敘事轉換。",
-      "evidence_ref": "公開媒體與資安通報",
+      "latest_observation": "目前維持例行性宣傳與低強度認知作戰，未見戰前動員型態轉換。",
+      "evidence_ref": "公開新聞與資安通報",
       "data_tier": "public_research"
     }
   ],
   "red_team": {
-    "disclaimer": "本區僅彙整公開學術研究與政府公開報告之兵力結構，嚴格排除任何可執行作戰路線、攻擊時程或戰術細節；所有檢核均以「防衛預警與環境窗口判讀」為唯一目的。",
+    "disclaimer": "本區僅彙整國防部公開刊物、國防安全研究院及各國公開軍力報告之兵力資訊，不涉及任何機敏資訊或可執行作戰路線；所有內容均以防衛預警與公開研究參考為唯一目的。",
     "orbat": [
       {
-        "unit": "東部戰區陸軍（第 71、72、73 集團軍）",
-        "role": "當面主力地面與兩棲突擊部隊",
-        "public_scale": "轄 4 個兩棲合成旅（全軍 6 個陸軍兩棲合成旅中佔 4 個，另 2 個屬南部戰區）",
+        "unit": "共軍東部戰區陸軍（第 71、72、73 集團軍）",
+        "role": "當面主力地面與兩棲登陸突擊部隊",
+        "public_scale": "轄 4 個兩棲合成旅（共軍陸軍 6 個兩棲合成旅中佔 4 個，另 2 個屬南部戰區）",
         "source": "國防部《陸軍學術雙月刊》、美國國防部中國軍力報告公開摘要",
         "tier": "public_research"
       },
       {
-        "unit": "海軍陸戰隊（東部戰區方向）",
-        "role": "跨海兩棲登陸與島嶼奪控",
+        "unit": "共軍海軍陸戰隊（東部戰區方向）",
+        "role": "跨海兩棲登陸與灘頭奪控",
         "public_scale": "公開研究指出第 3、第 4 陸戰旅常態配屬東部方向，搭配兩棲登陸艦支隊",
         "source": "國防安全研究院（INDSR）公開評析",
         "tier": "public_research"
       },
       {
-        "unit": "空軍空降兵軍",
-        "role": "戰役級空降與縱深關鍵節點突擊",
+        "unit": "共軍空軍空降兵軍",
+        "role": "戰役級空降與縱深要點突擊",
         "public_scale": "公開估計約 3 萬人，轄 6 個空降旅及特戰、運輸航空兵單位",
         "source": "美國國防部中國軍力報告公開摘要",
         "tier": "public_research"
       },
       {
-        "unit": "陸軍航空兵／空中突擊旅",
-        "role": "低空旋翼機跨海或近岸機降、灘頭縱深支援",
-        "public_scale": "東部戰區配屬陸航旅，高度受制於低空雲幕、側風、能見度與落山風",
+        "unit": "共軍陸軍航空兵／空中突擊旅",
+        "role": "低空旋翼機機降與灘頭縱深支援",
+        "public_scale": "東部戰區配屬陸航旅，起降與跨海高度受制於低雲、濃霧、能見度與強側風",
         "source": "公開軍事期刊與智庫報告",
         "tier": "public_research"
       }
     ],
     "defensive_checklist": [
       {
-        "dimension": "1. 既定能力（結構常數）",
-        "status": "具備但受限",
-        "summary": "東部戰區具備常態兩棲與空降編制，屬長期存在之結構性能力，並非每日浮動指標。"
+        "dimension": "1. 共軍既定兵力（長期常數）",
+        "status": "常態存在",
+        "summary": "東部戰區長期編配兩棲與空降部隊，屬於固定背景能力，不能單憑能力存在就判定即將進犯。"
       },
       {
-        "dimension": "2. 意圖與動員徵候（核心權重）",
-        "status": "未見迫切徵候",
-        "summary": "判斷是否升溫的決定性因素是兵力集結、兩棲運力調度與海空封控，而非單日天氣好壞。"
+        "dimension": "2. 動員與異常徵候（核心判斷依據）",
+        "status": "依國防部公告即時追蹤",
+        "summary": "研判局勢是否升溫的關鍵，在於共軍兵力集結、兩棲艦艇與滾裝船調度，以及海空封控，而非單日天氣轉晴。"
       },
       {
-        "dimension": "3. 環境作戰窗口（即時變動）",
-        "status": "見上方 48 小時熱力圖",
-        "summary": "系統以「物理硬門檻（浪高、陣風、能見度、低雲、潮汐）」逐 3 小時計算各點位是否具備開窗條件，並自動標示卡關因子。"
+        "dimension": "3. 北部自然環境開窗（即時變動）",
+        "status": "見「環境開窗與地圖」分頁",
+        "summary": "系統依浪高、陣風、能見度、低雲與潮位等作業安全上限，逐 3 小時檢核北部 5 點與北臺 21 段海岸是否具備開窗條件。"
       },
       {
         "dimension": "4. 跨海運力與後勤瓶頸",
-        "status": "高度敏感",
-        "summary": "大規模跨海投射須仰賴兩棲艦艇與民用滾裝船同步集結，極難在公開衛星與 AIS 監測下完全隱匿。"
+        "status": "極易暴露徵候",
+        "summary": "大規模渡海登陸須仰賴兩棲艦群與民用滾裝船同步集結，在現代衛星與海事監測下極難完全隱匿。"
       },
       {
-        "dimension": "5. 防衛反制與奪點風險（霍斯托梅爾教訓）",
-        "status": "高風險門檻",
-        "summary": "即便桃園機場或台地環境開窗，空降／機降若無法在數小時內建立防空安全區並與重裝主力會合，極易遭守軍反擊與跑道封鎖孤立。"
+        "dimension": "5. 國軍反登陸／反空機降反制（霍斯托梅爾教訓）",
+        "status": "高反制門檻",
+        "summary": "即便桃園機場或林口台地天候開窗，敵軍空機降若無法迅速建立防空保護並與重裝主力會師，將面臨守軍反擊與跑道封鎖孤立。"
       }
     ]
   }

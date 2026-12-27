@@ -9,8 +9,8 @@ interface OsintTrendChartProps {
 type MetricKey = 'aircraft' | 'ships' | 'official_vessels';
 
 const METRIC_META: Record<MetricKey, { label: string; unit: string; color: string }> = {
-  aircraft: { label: '敵機（架次）', unit: '架次', color: '#38bdf8' },
-  ships: { label: '敵艦（艘次）', unit: '艘次', color: '#34d399' },
+  aircraft: { label: '共機（架次）', unit: '架次', color: '#38bdf8' },
+  ships: { label: '共艦（艘次）', unit: '艘次', color: '#34d399' },
   official_vessels: { label: '公務船（艘次）', unit: '艘次', color: '#fbbf24' }
 };
 
@@ -44,33 +44,27 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
   const hovered = hoverIdx !== null ? entries[hoverIdx] : null;
 
   return (
-    <section
-      id="osint-trend"
-      className="app-widget scroll-mt-24 rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid"
-    >
+    <section className="app-widget rounded-xl bg-[#0a1324]/90 border border-slate-700/80 p-3.5 sm:p-4 space-y-3.5 print-surface print-break-avoid">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-sky-400" />
+            <BarChart3 className="w-4 h-4 text-sky-400 shrink-0" />
             <h2 className="text-sm sm:text-base font-bold text-white">
-              30 日臺海動態趨勢與 IQR 統計異常基線
+              近 30 日共軍動態趨勢（含平時常態區間與異常警戒線）
             </h2>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/35">
-              30 日中位數 ＋ Q1–Q3 常態帶 ＋ 異常上界
-            </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            改以 30 日四分位距（IQR）取代單純前後 7 日增減比較，並標記「聯合戰備警巡」與「零架次日」。
+            資料全數取自國防部每日 06:00 公告。以近 30 日中位數與常態區間當作基準，若單日紅柱衝破異常警戒線，代表顯著高於平時水準。
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-700 bg-[#0d1729] p-0.5 text-xs no-print self-start">
+        <div className="grid grid-cols-3 sm:inline-flex rounded-lg border border-slate-700 bg-[#0d1729] p-0.5 text-xs no-print w-full sm:w-auto shrink-0">
           {(Object.keys(METRIC_META) as MetricKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setMetric(key)}
-              className={`px-3 py-1 rounded-md font-semibold transition cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-md font-semibold transition cursor-pointer ${
                 metric === key ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -82,25 +76,25 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
         <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 print-subsurface">
-          <div className="text-slate-400">30 日中位數（Median）</div>
+          <div className="text-slate-400">30 日中位數</div>
           <div className="font-mono-num text-base font-bold text-sky-300 mt-0.5">
             {stats.median} {meta.unit}
           </div>
         </div>
         <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 print-subsurface">
-          <div className="text-slate-400">常態帶（Q1 – Q3）</div>
+          <div className="text-slate-400">平時常態區間</div>
           <div className="font-mono-num text-base font-bold text-slate-100 mt-0.5">
             {stats.q1} – {stats.q3} {meta.unit}
           </div>
         </div>
         <div className="rounded-lg bg-red-950/40 border border-red-500/35 px-3 py-2 print-subsurface">
-          <div className="text-red-300">異常上界（Q3 + 1.5×IQR）</div>
+          <div className="text-red-300">異常偏高警戒線</div>
           <div className="font-mono-num text-base font-bold text-red-400 mt-0.5">
             &gt; {stats.upper_fence} {meta.unit}
           </div>
         </div>
         <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 print-subsurface">
-          <div className="text-slate-400">近 7 日總計 vs. 前 7 日</div>
+          <div className="text-slate-400">近 7 日 vs. 前 7 日</div>
           <div className="font-mono-num text-base font-bold text-slate-100 mt-0.5">
             {metric === 'aircraft'
               ? `${snapshot.ledger.current_7d.aircraft_sum} vs ${snapshot.ledger.prior_7d.aircraft_sum}`
@@ -111,7 +105,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
         </div>
       </div>
 
-      {/* 手機直式專用（< 768px）：100% 滿寬近 14 日趨勢圖（免橫向滑動、絕不超出邊界） */}
+      {/* 手機直式專用（< 768px）：100% 滿寬近 14 日趨勢圖 */}
       <div className="block md:hidden w-full max-w-full overflow-hidden">
         {(() => {
           const mEntries = entries.slice(-14);
@@ -143,7 +137,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
                 {stats.upper_fence}
               </text>
               <text x={mW - mPadR} y={mY(stats.upper_fence) - 4} textAnchor="end" fontSize="8.5" fill="#f87171">
-                異常上界（近14日）
+                異常警戒線（近14日）
               </text>
               {mEntries.map((entry, idx) => {
                 const val = entry[metric];
@@ -152,7 +146,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
                 const h = Math.max(2, mPadT + mPlotH - y);
                 const isAnom = val > stats.upper_fence;
                 return (
-                  <g key={entry.date} onClick={() => setHoverIdx(entries.length - 14 + idx)} className="cursor-pointer">
+                  <g key={entry.date} onClick={() => setHoverIdx(entries.length - mEntries.length + idx)} className="cursor-pointer">
                     <rect x={x} y={y} width={mBarW} height={h} fill={isAnom ? '#ef4444' : meta.color} rx="2" />
                     {val > 0 && (
                       <text x={x + mBarW / 2} y={y - 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={isAnom ? '#fca5a5' : '#e2e8f0'} fontFamily="JetBrains Mono">
@@ -172,44 +166,21 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
         })()}
       </div>
 
-      {/* 電腦／平板版專用（>= 768px）：完整 30 日趨勢圖 */}
+      {/* 電腦版專用（>= 768px）：完整 30 日趨勢圖 */}
       <div className="hidden md:block w-full overflow-x-auto">
         <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full min-w-[680px] h-auto">
-          <rect
-            x={padL}
-            y={q3Y}
-            width={plotW}
-            height={Math.max(2, q1Y - q3Y)}
-            fill="#334155"
-            fillOpacity="0.45"
-          />
+          <rect x={padL} y={q3Y} width={plotW} height={Math.max(2, q1Y - q3Y)} fill="#334155" fillOpacity="0.45" />
           <line x1={padL} y1={padT + plotH} x2={svgW - padR} y2={padT + plotH} stroke="#475569" strokeWidth="1" />
-          <line
-            x1={padL}
-            y1={medY}
-            x2={svgW - padR}
-            y2={medY}
-            stroke="#38bdf8"
-            strokeWidth="1.4"
-            strokeDasharray="5 4"
-          />
+          <line x1={padL} y1={medY} x2={svgW - padR} y2={medY} stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="5 4" />
           <text x={padL - 6} y={medY + 3} textAnchor="end" fontSize="10" fill="#38bdf8" fontFamily="JetBrains Mono">
             {stats.median}
           </text>
-          <line
-            x1={padL}
-            y1={fenceY}
-            x2={svgW - padR}
-            y2={fenceY}
-            stroke="#f87171"
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
-          />
+          <line x1={padL} y1={fenceY} x2={svgW - padR} y2={fenceY} stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 3" />
           <text x={padL - 6} y={fenceY + 3} textAnchor="end" fontSize="10" fill="#f87171" fontFamily="JetBrains Mono">
             {stats.upper_fence}
           </text>
           <text x={svgW - padR} y={fenceY - 5} textAnchor="end" fontSize="9.5" fill="#f87171" fontWeight="600">
-            30 日 IQR 異常上界 ({stats.upper_fence})
+            異常偏高警戒線 ({stats.upper_fence})
           </text>
 
           {entries.length >= 7 && (
@@ -233,7 +204,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
             const y = yPos(val);
             const h = Math.max(2, padT + plotH - y);
             const isAnom = val > stats.upper_fence;
-            const isJoint = entry.event_tag === '聯合戰備警巡';
+            const isJoint = Boolean(entry.event_tag?.includes('聯合戰備警巡'));
             const fill = isAnom ? '#ef4444' : meta.color;
 
             return (
@@ -243,49 +214,19 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
                 onMouseLeave={() => setHoverIdx(null)}
                 className="cursor-pointer"
               >
-                <rect
-                  x={x}
-                  y={y}
-                  width={barW}
-                  height={h}
-                  fill={fill}
-                  rx="2.5"
-                  opacity={hoverIdx === null || hoverIdx === idx ? (entry.verification_status === 'demo_seed' ? 0.78 : 1) : 0.35}
-                />
+                <rect x={x} y={y} width={barW} height={h} fill={fill} rx="2.5" opacity={hoverIdx === null || hoverIdx === idx ? 1 : 0.38} />
                 {val > 0 && (isAnom || idx >= entries.length - 7 || hoverIdx === idx) && (
-                  <text
-                    x={x + barW / 2}
-                    y={y - 4}
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill={isAnom ? '#fca5a5' : '#e2e8f0'}
-                    fontFamily="JetBrains Mono"
-                  >
+                  <text x={x + barW / 2} y={y - 4} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={isAnom ? '#fca5a5' : '#e2e8f0'} fontFamily="JetBrains Mono">
                     {val}
                   </text>
                 )}
                 {isJoint && metric === 'aircraft' && (
-                  <text
-                    x={x + barW / 2}
-                    y={Math.max(11, y - 15)}
-                    textAnchor="middle"
-                    fontSize="9"
-                    fontWeight="700"
-                    fill="#fca5a5"
-                  >
+                  <text x={x + barW / 2} y={Math.max(11, y - 15)} textAnchor="middle" fontSize="9" fontWeight="700" fill="#fca5a5">
                     ★警巡
                   </text>
                 )}
                 {(idx % 3 === 0 || idx === entries.length - 1) && (
-                  <text
-                    x={x + barW / 2}
-                    y={svgH - 12}
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fill="#94a3b8"
-                    fontFamily="JetBrains Mono"
-                  >
+                  <text x={x + barW / 2} y={svgH - 12} textAnchor="middle" fontSize="9.5" fill="#94a3b8" fontFamily="JetBrains Mono">
                     {entry.date.slice(5)}
                   </text>
                 )}
@@ -295,12 +236,12 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
         </svg>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#0d182d] border border-slate-700/70 rounded-lg px-3.5 py-2 print-subsurface">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#0d182d] border border-slate-700/70 rounded-lg px-3 py-2 print-subsurface">
         {hovered ? (
-          <div className="flex flex-wrap items-center gap-3 text-slate-200">
+          <div className="flex flex-wrap items-center gap-2.5 text-slate-200">
             <span className="font-mono-num font-bold text-sky-300">{hovered.interval}</span>
             <span>
-              敵機 <strong>{hovered.aircraft}</strong> ｜ 敵艦 <strong>{hovered.ships}</strong> ｜ 公務船{' '}
+              共機 <strong>{hovered.aircraft}</strong> ｜ 共艦 <strong>{hovered.ships}</strong> ｜ 公務船{' '}
               <strong>{hovered.official_vessels}</strong>
             </span>
             {hovered.event_tag && (
@@ -313,7 +254,7 @@ export const OsintTrendChart: React.FC<OsintTrendChartProps> = ({ snapshot }) =>
         ) : (
           <div className="flex items-center gap-2 text-slate-400">
             <Info className="w-4 h-4 text-sky-400 shrink-0" />
-            <span>黃色虛線框為最近 7 日視窗；灰帶為 30 日常態區間（Q1–Q3）。滑鼠移至長條可檢視當日空域原文。</span>
+            <span>灰帶為平時常態區間，紅虛線為異常偏高警戒線；點選或移至任一長條可看國防部當日空域原文。</span>
           </div>
         )}
       </div>
