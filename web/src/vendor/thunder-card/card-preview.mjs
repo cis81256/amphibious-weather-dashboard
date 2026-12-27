@@ -8,7 +8,7 @@ export async function loadThunderCard() {
   }
   if (!window.ThunderCard) await import('./thunder-card.js');
   const api = window.ThunderCard;
-  if (!api || api.version !== '1.0.0' || !api.render || !api.encode || !api.nameFor) {
+  if (!api || api.version !== '1.1.0' || !api.render || !api.encode || !api.nameFor) {
     throw new Error('圖卡程式版本衝突，請確認只載入一份 thunder-card.js。');
   }
   return api;

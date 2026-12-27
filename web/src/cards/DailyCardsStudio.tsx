@@ -22,7 +22,6 @@ import type {
   NewsItem,
   PlaAnalysisCardData
 } from './types';
-import { WeatherCardTemplate } from './WeatherCardTemplate';
 import { IntlNewsCardTemplate } from './IntlNewsCardTemplate';
 import { PlaAnalysisCardTemplate } from './PlaAnalysisCardTemplate';
 import { ThunderCardPanel } from './ThunderCardPanel';
@@ -42,7 +41,7 @@ export const DailyCardsStudio: React.FC = () => {
   const [snapshot, setSnapshot] = useState<DailyCardsSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeCard, setActiveCard] = useState<CardKind>(readInitialCard);
-  const [weatherMode, setWeatherMode] = useState<'thunder_canvas' | 'warroom_html'>('thunder_canvas');
+  const [weatherResetSignal, setWeatherResetSignal] = useState(0);
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
@@ -120,6 +119,7 @@ export const DailyCardsStudio: React.FC = () => {
     setPlaData(structuredClone(snapshot.pla_analysis));
     setFooterText(snapshot.default_footer || '迅雷部隊關心您');
     setShowFooter(true);
+    setWeatherResetSignal((n) => n + 1);
   };
 
   // 清理前一次匯出建立的 ObjectURL，避免記憶體累積
@@ -311,7 +311,7 @@ export const DailyCardsStudio: React.FC = () => {
       ? [...snapshot.candidate_pools.pla_cn, ...snapshot.candidate_pools.strait].slice(0, 12)
       : snapshot.candidate_pools[candidateBucket] || [];
 
-  const isThunderCanvasActive = activeCard === 'weather' && weatherMode === 'thunder_canvas';
+  const isThunderCanvasActive = activeCard === 'weather';
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#060b14]">
@@ -396,29 +396,6 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            {activeCard === 'weather' && (
-              <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="氣象圖卡輸出風格">
-                <button
-                  type="button"
-                  onClick={() => setWeatherMode('thunder_canvas')}
-                  className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                    weatherMode === 'thunder_canvas' ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  新風格（迅雷 Canvas）
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWeatherMode('warroom_html')}
-                  className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                    weatherMode === 'warroom_html' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  戰情室舊版（HTML）
-                </button>
-              </div>
-            )}
-
             <div className="inline-flex items-center gap-1.5 bg-[#081221] border border-[#2A4B7C] rounded-lg px-2.5 py-1.5">
               <button
                 type="button"
@@ -445,7 +422,7 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
         </section>
 
-        {/* 新風格：迅雷氣象 Canvas 引擎（預設深藍完整版 1x，支援白底／速覽／2x 與單一 Blob 下載） */}
+        {/* 每日天氣資訊圖卡：統一採用迅雷 Canvas 1.1.0 六款風格引擎 */}
         {isThunderCanvasActive ? (
           <ThunderCardPanel
             snapshot={snapshot}
@@ -454,9 +431,10 @@ export const DailyCardsStudio: React.FC = () => {
             loadError={error}
             footerText={footerText}
             showFooter={showFooter}
+            resetSignal={weatherResetSignal}
           />
         ) : (
-        /* 左側 1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
+        /* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
           <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs text-slate-300 mb-3">
@@ -479,13 +457,6 @@ export const DailyCardsStudio: React.FC = () => {
                 }}
               >
                 <div ref={exportNodeRef} data-card-export-root="true" style={{ width: `${CARD_WIDTH}px` }}>
-                  {activeCard === 'weather' && (
-                    <WeatherCardTemplate
-                      data={weatherData}
-                      footerText={footerText}
-                      showFooter={showFooter}
-                    />
-                  )}
                   {activeCard === 'intl_news' && (
                     <IntlNewsCardTemplate
                       data={intlData}
@@ -508,63 +479,6 @@ export const DailyCardsStudio: React.FC = () => {
           </section>
 
           <div className="xl:col-span-5 space-y-3.5 min-w-0">
-            {activeCard === 'weather' && (
-              <section className="app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-4 space-y-3 text-xs">
-                <h2 className="text-sm font-bold text-white">氣象圖卡文字微調（數值與重疊時段已自動計算）</h2>
-                <div className="grid grid-cols-3 gap-2">
-                  <label className="space-y-1">
-                    <span className="text-slate-400">地點</span>
-                    <input
-                      value={weatherData.location}
-                      onChange={(e) => setWeatherData({ ...weatherData, location: e.target.value })}
-                      className="w-full rounded bg-[#081221] border border-[#2A4B7C] px-2 py-1.5 text-white"
-                    />
-                  </label>
-                  <label className="space-y-1">
-                    <span className="text-slate-400">天氣型態</span>
-                    <input
-                      value={weatherData.condition}
-                      onChange={(e) => setWeatherData({ ...weatherData, condition: e.target.value })}
-                      className="w-full rounded bg-[#081221] border border-[#2A4B7C] px-2 py-1.5 text-white"
-                    />
-                  </label>
-                  <label className="space-y-1">
-                    <span className="text-slate-400">風向風力</span>
-                    <input
-                      value={weatherData.wind_text}
-                      onChange={(e) => setWeatherData({ ...weatherData, wind_text: e.target.value })}
-                      className="w-full rounded bg-[#081221] border border-[#2A4B7C] px-2 py-1.5 text-white"
-                    />
-                  </label>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="text-slate-300 font-bold">綜合分析與判斷</div>
-                  {weatherData.analysis_points.map((pt, idx) => (
-                    <textarea
-                      key={idx}
-                      rows={2}
-                      value={pt}
-                      onChange={(e) => {
-                        const next = [...weatherData.analysis_points];
-                        next[idx] = e.target.value;
-                        setWeatherData({ ...weatherData, analysis_points: next });
-                      }}
-                      className="w-full rounded bg-[#081221] border border-[#2A4B7C] px-2.5 py-1.5 text-slate-100 leading-relaxed"
-                    />
-                  ))}
-                </div>
-
-                <label className="block space-y-1">
-                  <span className="text-slate-300 font-bold">底部高亮結論條（#FFC72C）</span>
-                  <input
-                    value={weatherData.headline_tip}
-                    onChange={(e) => setWeatherData({ ...weatherData, headline_tip: e.target.value })}
-                    className="w-full rounded bg-[#081221] border border-[#FFC72C]/70 px-2.5 py-1.5 text-[#FFC72C] font-bold"
-                  />
-                </label>
-              </section>
-            )}
 
             {activeCard === 'intl_news' && (
               <section className="app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-4 space-y-3 text-xs">
@@ -698,8 +612,7 @@ export const DailyCardsStudio: React.FC = () => {
               </section>
             )}
 
-            {activeCard !== 'weather' && (
-              <section className="app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-4 space-y-2.5 text-xs">
+            <section className="app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-4 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-white">今日即時公開新聞候選池（點按鈕替換上卡）</h2>
                   {activeCard === 'intl_news' && (
@@ -765,9 +678,8 @@ export const DailyCardsStudio: React.FC = () => {
                       </div>
                     </div>
                   ))}
-                </div>
-              </section>
-            )}
+              </div>
+            </section>
           </div>
         </div>
         )}

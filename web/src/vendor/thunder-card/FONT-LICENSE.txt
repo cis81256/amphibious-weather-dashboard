@@ -1,3 +1,4 @@
+Subset of Noto Serif CJK TC Bold, © 2017–2022 Adobe (http://www.adobe.com/).
 Subset of Noto Sans CJK TC Bold, © 2014–2021 Adobe (http://www.adobe.com/).
 Subset of Inter Bold
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)

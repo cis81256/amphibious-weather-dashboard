@@ -33,7 +33,7 @@ export interface WeatherCard extends ForecastDay {
 }
 export interface CardOptions {
   layout?: 'brief'|'full';
-  theme?: 'navy'|'paper';
+  theme?: 'navy'|'paper'|'field'|'coast'|'press'|'night';
   scale?: 1|2;
   filename?: string;
 }
@@ -47,6 +47,7 @@ export type DataSource = WeatherCard | (() => WeatherCard | Promise<WeatherCard>
 export type Rendered = {width:number;height:number;filename:string;blob:Blob};
 export interface ThunderCardAPI {
   version: string;
+  readonly themes: Readonly<Record<NonNullable<CardOptions['theme']>,string>>;
   tokens: Record<string,unknown>;
   ready(): Promise<HTMLImageElement>;
   render(data: WeatherCard, opts?:CardOptions):Promise<HTMLCanvasElement>;

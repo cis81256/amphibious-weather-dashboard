@@ -26,7 +26,7 @@ sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.runInNewContext(engineSrc, sandbox);
 const ThunderCard = sandbox.ThunderCard;
-assert.ok(ThunderCard && ThunderCard.version === '1.0.0', '原站 vendor/thunder-card/thunder-card.js 載入失敗');
+assert.ok(ThunderCard && ThunderCard.version === '1.1.0', '原站 vendor/thunder-card/thunder-card.js 須為 1.1.0');
 
 let passed = 0;
 function test(name, fn) {
@@ -136,6 +136,36 @@ test('7. 科長手動修改研判與一句提醒優先保留', () => {
   });
   assert.deepEqual(card.notes, ['第一條自訂研判', '第二條自訂研判']);
   assert.equal(card.takeaway, '全體官兵注意防寒保暖');
+});
+
+test('8. 1.1.0 六款風格清單、中文風格檔名後綴與自訂檔名保留', () => {
+  const expectedThemes = {
+    navy: '深藍',
+    paper: '白底',
+    field: '陸軍野戰',
+    coast: '海岸晨光',
+    press: '氣象公報',
+    night: '夜間儀表'
+  };
+  for (const [key, label] of Object.entries(expectedThemes)) {
+    assert.equal(ThunderCard.themes[key], label, `主題 ${key} 標籤不符`);
+  }
+
+  const card = toWeatherCard(liveSnapshot);
+  for (const [key, zhSuffix] of [
+    ['field', '陸軍野戰'],
+    ['coast', '海岸晨光'],
+    ['press', '氣象公報'],
+    ['night', '夜間儀表']
+  ]) {
+    const fullName = ThunderCard.nameFor(card, { theme: key, layout: 'full', scale: 1 });
+    const briefName = ThunderCard.nameFor(card, { theme: key, layout: 'brief', scale: 2 });
+    assert.ok(fullName.includes(zhSuffix), `fullName 缺少中文風格後綴: ${fullName}`);
+    assert.ok(briefName.includes(zhSuffix), `briefName 缺少中文風格後綴: ${briefName}`);
+  }
+
+  const custom = ThunderCard.nameFor(card, { theme: 'field', filename: '自訂檔名.png' });
+  assert.equal(custom, '自訂檔名.png');
 });
 
 console.log(`✅ 原站 ThunderCard 轉接層與邊界測試（${passed}/${passed}）全數通過！`);

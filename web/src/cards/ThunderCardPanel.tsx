@@ -11,6 +11,37 @@ import {
   type ThunderCardMapAttachment
 } from './thunderCardAdapter';
 
+export type WeatherCardTheme = NonNullable<CardOptions['theme']>;
+
+export const CARD_THEMES: ReadonlyArray<{
+  key: WeatherCardTheme;
+  label: string;
+  activeClass: string;
+}> = [
+  { key: 'navy', label: '深藍', activeClass: 'bg-[#081F33] text-[#FFD05C] border-[#FFD05C]' },
+  { key: 'paper', label: '白底', activeClass: 'bg-white text-[#08243B] border-[#08243B]' },
+  { key: 'field', label: '陸軍野戰', activeClass: 'bg-[#283623] text-[#F0D57A] border-[#F0D57A]' },
+  { key: 'coast', label: '海岸晨光', activeClass: 'bg-[#F4EFE6] text-[#174A6B] border-[#174A6B]' },
+  { key: 'press', label: '氣象公報', activeClass: 'bg-[#FBF8F1] text-[#8B2323] border-[#8B2323]' },
+  { key: 'night', label: '夜間儀表', activeClass: 'bg-[#0B1026] text-[#56DEC8] border-[#56DEC8]' }
+];
+
+const THEME_STORAGE_KEY = 'xunlei_weather_card_theme';
+
+function isCardTheme(value: unknown): value is WeatherCardTheme {
+  return typeof value === 'string' && CARD_THEMES.some((item) => item.key === value);
+}
+
+function readSavedTheme(): WeatherCardTheme {
+  if (typeof window === 'undefined') return 'navy';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return isCardTheme(saved) ? saved : 'navy';
+  } catch {
+    return 'navy';
+  }
+}
+
 interface ThunderCardPanelProps {
   snapshot: DailyCardsSnapshot | null;
   weatherData: HukouWeatherCardData | null;
@@ -18,6 +49,7 @@ interface ThunderCardPanelProps {
   loadError?: string | null;
   footerText: string;
   showFooter: boolean;
+  resetSignal?: number;
 }
 
 type PreviewInstance = ReturnType<typeof createThunderPreview>;
@@ -28,15 +60,16 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
   loading = false,
   loadError = null,
   footerText,
-  showFooter
+  showFooter,
+  resetSignal = 0
 }) => {
-  // 預設：深藍完整版、1 倍
-  const [theme, setTheme] = useState<'navy' | 'paper'>('navy');
+  // 預設深藍完整版、1 倍；若使用者曾選擇過合法風格則保留偏好
+  const [theme, setTheme] = useState<WeatherCardTheme>(readSavedTheme);
   const [layout, setLayout] = useState<'full' | 'brief'>('full');
   const [scale, setScale] = useState<1 | 2>(1);
   const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0);
 
-  // 科長手動覆寫狀態（切換日期或地點時自動清空；切換完整版／速覽版時保留）
+  // 科長手動覆寫狀態（切換日期或地點時自動清空；切換風格或速覽版時完整保留）
   const [hasManualNotes, setHasManualNotes] = useState(false);
   const [notesText, setNotesText] = useState('');
   const [hasManualTakeaway, setHasManualTakeaway] = useState(false);
@@ -60,6 +93,34 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
 
   const trendDays = useMemo(() => weatherData?.trend_6d ?? [], [weatherData]);
   const locationKey = weatherData?.location ?? '';
+
+  // 持久化合法風格選擇，不影響資料或表單
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // 略過無痕／受限環境儲存錯誤
+    }
+  }, [theme]);
+
+  // 頂欄「恢復自動內容」觸發時：只恢復文字與附圖為自動抓取結果，不重設已選風格
+  const prevResetSignalRef = useRef(resetSignal);
+  useEffect(() => {
+    if (resetSignal !== prevResetSignalRef.current) {
+      prevResetSignalRef.current = resetSignal;
+      setHasManualNotes(false);
+      setHasManualTakeaway(false);
+      setSelectedDayIndex(0);
+      if (weatherData) {
+        setNotesText((weatherData.analysis_points || []).join('\n'));
+        setTakeawayText(weatherData.headline_tip || '');
+      } else {
+        setNotesText('');
+        setTakeawayText('');
+      }
+      setMaps([]);
+    }
+  }, [resetSignal, weatherData]);
 
   // 當日期或地點變更時，重置上一天的手動研判與一句提醒，避免混入前一日內容
   const prevContextRef = useRef<string>('');
@@ -110,7 +171,7 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
     };
   }, []);
 
-  // 任何資料、選項、編輯內容或附圖變更時重繪；等待防抖或載入中時立即停用舊圖下載
+  // 任何資料、風格、選項、編輯內容或附圖變更時重繪；不重抓 API，切換中與出錯停用舊圖下載
   useEffect(() => {
     const preview = previewRef.current;
     if (!preview) return;
@@ -137,7 +198,7 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
 
     setLastRendered(null);
     setRenderError(null);
-    preview.reset('圖卡準備重繪中…');
+    preview.reset('圖卡重繪中…');
 
     let cancelled = false;
     const timer = window.setTimeout(async () => {
@@ -170,7 +231,7 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
           setRenderError(err instanceof Error ? err.message : '圖卡產製失敗，請檢查欄位或附圖。');
         }
       }
-    }, 220);
+    }, 180);
 
     return () => {
       cancelled = true;
@@ -265,12 +326,12 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start w-full max-w-full min-w-0">
-      {/* 左側：迅雷氣象圖卡 Canvas 預覽與單次下載（預覽圖與下載連結共用同一份 PNG Blob） */}
+      {/* 左側：迅雷氣象圖卡 1.1.0 Canvas 預覽與單次下載（預覽圖與下載連結共用同一份 PNG Blob） */}
       <section className="xl:col-span-7 min-w-0 w-full max-w-full app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-black text-white">
-              迅雷氣象圖卡預覽（原版 Canvas 引擎）
+              迅雷每日天氣資訊圖卡（六款風格・Canvas 1.1.0）
             </h2>
             <p
               ref={statusRef}
@@ -283,7 +344,7 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {canShareFiles && (
               <button
                 type="button"
@@ -297,8 +358,6 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
             <a
               ref={linkRef}
               id="tc-png"
-              aria-disabled="true"
-              tabIndex={-1}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFC72C] hover:bg-amber-300 text-[#0A1628] font-black text-xs sm:text-sm transition"
             >
               <Download className="w-4 h-4" />
@@ -307,88 +366,95 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
           </div>
         </div>
 
-        {/* 風格／版型／倍率／日期控制條 */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2A4B7C]/70 text-xs">
-          <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="配色主題">
-            <button
-              type="button"
-              onClick={() => setTheme('navy')}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                theme === 'navy' ? 'bg-[#C81E2B] text-white' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              深藍版
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme('paper')}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                theme === 'paper' ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              白底版
-            </button>
+        {/* 六款風格選單（手機 3×2 可換行，只重繪不重抓 API、不清除手動研判） */}
+        <div className="space-y-2 pt-2 border-t border-[#2A4B7C]/70 text-xs">
+          <div className="card-themes" role="group" aria-label="圖卡風格選擇">
+            {CARD_THEMES.map((item) => {
+              const selected = theme === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setTheme(item.key)}
+                  className={`px-2 py-1.5 rounded-lg border font-bold text-xs transition cursor-pointer ${
+                    selected
+                      ? item.activeClass
+                      : 'bg-[#081221] text-slate-300 border-[#2A4B7C] hover:text-white hover:bg-[#162A4A]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="圖卡版型">
-            <button
-              type="button"
-              onClick={() => setLayout('full')}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                layout === 'full' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              完整版 (9:16)
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayout('brief')}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                layout === 'brief' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              速覽版 (4:5)
-            </button>
-          </div>
-
-          <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="輸出倍率">
-            <button
-              type="button"
-              onClick={() => setScale(1)}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                scale === 1 ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              1 倍
-            </button>
-            <button
-              type="button"
-              onClick={() => setScale(2)}
-              className={`px-2.5 py-1 rounded font-bold cursor-pointer ${
-                scale === 2 ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              2 倍
-            </button>
-          </div>
-
-          {trendDays.length > 1 && (
-            <label className="inline-flex items-center gap-1.5 bg-[#081221] border border-[#2A4B7C] rounded-lg px-2 py-1 text-slate-300">
-              <span>報表日期：</span>
-              <select
-                aria-label="選擇報表日期"
-                value={selectedDayIndex}
-                onChange={(e) => setSelectedDayIndex(Number(e.target.value))}
-                className="bg-transparent text-white font-mono-num font-bold focus:outline-none cursor-pointer"
+          {/* 版型／倍率／報表日期 */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="圖卡版型">
+              <button
+                type="button"
+                aria-pressed={layout === 'full'}
+                onClick={() => setLayout('full')}
+                className={`px-2.5 py-1.5 rounded font-bold cursor-pointer ${
+                  layout === 'full' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                }`}
               >
-                {trendDays.map((d, idx) => (
-                  <option key={d.date} value={idx} className="bg-[#0A1628] text-white">
-                    {d.date} ({d.weekday}){idx === 0 ? ' 今日' : ''}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
+                完整版 (9:16)
+              </button>
+              <button
+                type="button"
+                aria-pressed={layout === 'brief'}
+                onClick={() => setLayout('brief')}
+                className={`px-2.5 py-1.5 rounded font-bold cursor-pointer ${
+                  layout === 'brief' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                速覽版 (4:5)
+              </button>
+            </div>
+
+            <div className="inline-flex rounded-lg border border-[#2A4B7C] bg-[#081221] p-0.5" role="group" aria-label="輸出倍率">
+              <button
+                type="button"
+                aria-pressed={scale === 1}
+                onClick={() => setScale(1)}
+                className={`px-2.5 py-1.5 rounded font-bold cursor-pointer ${
+                  scale === 1 ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                1 倍
+              </button>
+              <button
+                type="button"
+                aria-pressed={scale === 2}
+                onClick={() => setScale(2)}
+                className={`px-2.5 py-1.5 rounded font-bold cursor-pointer ${
+                  scale === 2 ? 'bg-[#FFC72C] text-[#0A1628]' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                2 倍
+              </button>
+            </div>
+
+            {trendDays.length > 1 && (
+              <label className="inline-flex items-center gap-1.5 bg-[#081221] border border-[#2A4B7C] rounded-lg px-2.5 py-1.5 text-slate-300">
+                <span>報表日期：</span>
+                <select
+                  aria-label="選擇報表日期"
+                  value={selectedDayIndex}
+                  onChange={(e) => setSelectedDayIndex(Number(e.target.value))}
+                  className="bg-transparent text-white font-mono-num font-bold focus:outline-none cursor-pointer"
+                >
+                  {trendDays.map((d, idx) => (
+                    <option key={d.date} value={idx} className="bg-[#0A1628] text-white">
+                      {d.date} ({d.weekday}){idx === 0 ? ' 今日' : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
         </div>
 
         {renderError && (
@@ -409,12 +475,11 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
           <img
             ref={imgRef}
             id="tc-image"
-            hidden
             alt="每日氣象圖卡"
             className="w-full max-w-full sm:max-w-[540px] h-auto rounded-lg shadow-lg"
           />
           {!lastRendered && !renderError && (
-            <div className="py-16 text-xs text-slate-400">正在使用 Canvas 引擎繪製最新氣象圖卡…</div>
+            <div className="py-16 text-xs text-slate-400">正在使用 Canvas 1.1.0 引擎繪製氣象圖卡…</div>
           )}
           {lastRendered && (
             <div className="mt-2 text-[11px] text-slate-400 text-center break-all w-full">
@@ -454,10 +519,10 @@ export const ThunderCardPanel: React.FC<ThunderCardPanelProps> = ({
           </label>
 
           <label className="block space-y-1">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-slate-300 font-bold">綜合分析與判斷（每行一條，留空自動摘要）</span>
               {layout === 'brief' && (
-                <span className="text-[11px] text-amber-300">速覽版省略此區，切回完整版保留內容</span>
+                <span className="text-[11px] text-amber-300 shrink-0">速覽版省略此區，切回完整版保留</span>
               )}
             </div>
             <textarea
