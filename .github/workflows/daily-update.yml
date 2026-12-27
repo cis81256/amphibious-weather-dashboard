@@ -28,14 +28,19 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/update_assessment.mjs
 
-      - name: Commit updated daily snapshot
+      - name: Run island-wide OSINT 48h Hard-Gate & METAR/TAF sync
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+        run: node scripts/update_osint.mjs
+
+      - name: Commit updated daily snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data/latest.json
+          git add web/public/data/latest.json web/public/data/osint_snapshot.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: daily 06:00 weather landing assessment update"
+            git commit -m "chore: daily 06:00 weather & OSINT assessment update"
             git push
           fi

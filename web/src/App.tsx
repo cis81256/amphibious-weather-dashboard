@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Globe2, Radar } from 'lucide-react';
 import type {
   BeachAssessment,
   DailySnapshot,
@@ -19,8 +19,19 @@ import { TypewriterIntelPanel } from './components/TypewriterIntelPanel';
 import { ForecastHeatmap } from './components/ForecastHeatmap';
 import { InteractiveControlsBar } from './components/InteractiveControlsBar';
 import { RulesModal } from './components/RulesModal';
+import { OsintDashboardView } from './osint/OsintDashboardView';
+
+type PrimaryPerspective = 'osint' | 'amphibious';
+
+function readInitialPerspective(): PrimaryPerspective {
+  if (typeof window !== 'undefined' && window.location.hash === '#amphibious') {
+    return 'amphibious';
+  }
+  return 'osint';
+}
 
 export default function App() {
+  const [perspective, setPerspective] = useState<PrimaryPerspective>(readInitialPerspective);
   const [snapshot, setSnapshot] = useState<DailySnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [autoRefreshMsg, setAutoRefreshMsg] = useState<string | null>(null);
@@ -200,6 +211,34 @@ export default function App() {
     mapHandleRef.current?.flyToBeach(beach);
   }, []);
 
+  const handleChangePerspective = useCallback((next: PrimaryPerspective) => {
+    setPerspective(next);
+    if (typeof window !== 'undefined') {
+      const targetHash = next === 'osint' ? '#osint' : '#amphibious';
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleJumpToBeach3D = useCallback((beachId: string) => {
+    setPerspective('amphibious');
+    setViewMode('interactive');
+    setTimeRange('today');
+    setSelectedDayIndex(0);
+    setSelectedBeachId(beachId);
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      next.add(beachId);
+      return next;
+    });
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', '#amphibious');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const handleCopyBrief = useCallback(async () => {
     if (!activeDay) return;
     const text = buildCopyableIntelBrief(
@@ -233,13 +272,72 @@ export default function App() {
     }
   }, [snapshot, activeDay]);
 
+  const topCommandBar = (
+    <div
+      className="sticky top-0 z-40 border-b border-sky-500/30 bg-[#050a14]/95 backdrop-blur-md no-print"
+      data-export-ignore="true"
+    >
+      <div className="max-w-[1680px] mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-black tracking-wider text-sky-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            TAIWAN OSINT × AMPHIBIOUS WAR ROOM
+          </span>
+          <span className="hidden md:inline text-slate-500">|</span>
+          <span className="hidden md:inline text-slate-400">
+            公開資料分析・每日 06:00 自動同步
+          </span>
+        </div>
+
+        <div className="inline-flex items-center rounded-lg bg-[#0d1729] p-0.5 border border-slate-700/90">
+          <button
+            type="button"
+            onClick={() => handleChangePerspective('osint')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+              perspective === 'osint'
+                ? 'bg-sky-500 text-slate-950 shadow-sm'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Globe2 className="w-3.5 h-3.5" />
+            全區 OSINT 研判
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChangePerspective('amphibious')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs sm:text-sm font-bold transition cursor-pointer ${
+              perspective === 'amphibious'
+                ? 'bg-sky-500 text-slate-950 shadow-sm'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Radar className="w-3.5 h-3.5" />
+            桃竹 3D 兩棲精算
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (perspective === 'osint') {
+    return (
+      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14]">
+        {topCommandBar}
+        <OsintDashboardView onJumpToBeach3D={handleJumpToBeach3D} />
+      </div>
+    );
+  }
+
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="max-w-md rounded-xl border border-red-500/40 bg-red-950/30 p-6 text-center">
-          <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-          <h2 className="text-xl font-bold text-white">無法載入評估資料</h2>
-          <p className="text-sm text-slate-300 mt-2">{error}</p>
+      <div className="min-h-screen flex flex-col bg-[#060b14]">
+        {topCommandBar}
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md rounded-xl border border-red-500/40 bg-red-950/30 p-6 text-center">
+            <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-3" />
+            <h2 className="text-xl font-bold text-white">無法載入評估資料</h2>
+            <p className="text-sm text-slate-300 mt-2">{error}</p>
+          </div>
         </div>
       </div>
     );
@@ -247,8 +345,11 @@ export default function App() {
 
   if (!snapshot || !activeDay) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-sky-300 text-lg font-medium">
-        正在載入海岸氣象戰情資料...
+      <div className="min-h-screen flex flex-col bg-[#060b14]">
+        {topCommandBar}
+        <div className="flex-1 flex items-center justify-center text-sky-300 text-lg font-medium">
+          正在載入海岸氣象戰情資料...
+        </div>
       </div>
     );
   }
@@ -257,6 +358,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip">
+      {topCommandBar}
       <div ref={dashboardRef} className="flex-1 bg-[#060b14] w-full max-w-full overflow-x-clip">
         <HeaderBar
           snapshot={snapshot}

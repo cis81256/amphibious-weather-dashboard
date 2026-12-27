@@ -1,0 +1,74 @@
+[
+  {
+    "id": "iw_air_surge",
+    "code": "I&W-01",
+    "category": "空中動態",
+    "title": "連續多日逾越中線／聯合戰備警巡頻率異常升高",
+    "trigger_rule": "7 日滾動敵機架次突破 30 日 IQR 上界，或單週發生 ≥ 2 次聯合戰備警巡",
+    "status": "normal",
+    "status_label": "常態",
+    "latest_observation": "近 7 日未出現連續突破 30 日 IQR 上界之態勢；先前 12/04–12/05 高峰屬單日聯合戰備警巡。",
+    "evidence_ref": "0600 統計台帳（30 日滾動基線）",
+    "data_tier": "assessment"
+  },
+  {
+    "id": "iw_naval_amphib",
+    "code": "I&W-02",
+    "category": "海上部署",
+    "title": "臺海周邊敵艦日均逾 10 艘次或兩棲登陸艦群／民用滾裝船異常集結",
+    "trigger_rule": "0600 公布艦艇持續 ≥ 10 艘次，或公開衛星／AIS 出現滾裝船（Ro-Ro）脫離常態航線集結",
+    "status": "watch",
+    "status_label": "持續觀察",
+    "latest_observation": "共艦維持每日 6–7 艘次穩定常態巡弋，公務船維持 1–2 艘次；尚無公開資訊顯示大規模兩棲／滾裝船異常集結。",
+    "evidence_ref": "國防部 0600 統計與公開海事動態",
+    "data_tier": "assessment"
+  },
+  {
+    "id": "iw_notam_navwarn",
+    "code": "I&W-03",
+    "category": "海空域管制",
+    "title": "當面沿岸發布大範圍禁航區、實彈射擊航行警告或異常 NOTAM",
+    "trigger_rule": "海事局於福建／浙江當面劃設多點聯動封控區，或民航大面積改航／取消",
+    "status": "normal",
+    "status_label": "常態",
+    "latest_observation": "尚未見超出季節性例行演訓規模之跨省大範圍海空封鎖警告。",
+    "evidence_ref": "公開航行警告與飛航公告追蹤",
+    "data_tier": "public_research"
+  },
+  {
+    "id": "iw_logistics_staging",
+    "code": "I&W-04",
+    "category": "後勤與兵力集結",
+    "title": "東部戰區兩棲／空降部隊戰備轉進、鐵公路運載與血庫／油彈前推徵候",
+    "trigger_rule": "多源公開影像或官方通報證實跨戰區兵力調動與後勤前推",
+    "status": "normal",
+    "status_label": "常態",
+    "latest_observation": "未見公開戰略預警等級之後勤動員或跨戰區大規模轉進徵候。",
+    "evidence_ref": "公開研究與智庫監測",
+    "data_tier": "public_research"
+  },
+  {
+    "id": "iw_grayzone_coastguard",
+    "code": "I&W-05",
+    "category": "灰色地帶協同",
+    "title": "海警／公務船編隊與軍艦同步逼近限制水域或關鍵海纜／離岸設施",
+    "trigger_rule": "公務船單日 ≥ 4 艘次且伴隨多向包夾或執法登檢演練",
+    "status": "watch",
+    "status_label": "持續觀察",
+    "latest_observation": "公務船維持每日 1–2 艘次常態存在，需持續注意是否與軍艦形成常態協同。",
+    "evidence_ref": "0600 統計台帳公務船欄位",
+    "data_tier": "assessment"
+  },
+  {
+    "id": "iw_cognitive_cyber",
+    "code": "I&W-06",
+    "category": "輿論與網電異常",
+    "title": "官媒高強度戰備動員敘事搭配關鍵基礎設施網攻／GPS 干擾升高",
+    "trigger_rule": "官方宣稱具針對性懲戒演訓，且伴隨異常電信／海纜／導航干擾事件",
+    "status": "normal",
+    "status_label": "常態",
+    "latest_observation": "維持例行性宣傳與低強度認知操作，未見戰前動員型敘事轉換。",
+    "evidence_ref": "公開媒體與資安通報",
+    "data_tier": "public_research"
+  }
+]
