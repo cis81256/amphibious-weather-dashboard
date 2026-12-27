@@ -40,7 +40,7 @@ const MAIN_TABS: Array<{
   Icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'overview', desktopLabel: '戰情總覽', mobileLabel: '總覽', Icon: Globe2 },
-  { id: 'windows', desktopLabel: '環境開窗與地圖', mobileLabel: '開窗地圖', Icon: CalendarClock },
+  { id: 'windows', desktopLabel: '防衛警戒時段', mobileLabel: '警戒地圖', Icon: CalendarClock },
   { id: 'ledger', desktopLabel: '共軍動態紀錄', mobileLabel: '動態紀錄', Icon: BarChart3 },
   { id: 'coast21', desktopLabel: '北臺 21 段精算', mobileLabel: '21段精算', Icon: Radar },
   { id: 'intel', desktopLabel: '兵力與判讀說明', mobileLabel: '判讀說明', Icon: BookOpenCheck }
@@ -415,7 +415,7 @@ export default function App() {
   // 分頁 1 / 2 / 3 / 5：由 OsintDashboardView 依目前分頁呈現對應模組
   if (activeTab !== 'coast21') {
     return (
-      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-6">
+      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] print:bg-white print:pb-0 pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-6">
         {topNavBar}
         <OsintDashboardView activeTab={activeTab} onJumpToBeach3D={handleJumpToBeach3D} />
         {mobileBottomBar}
@@ -455,9 +455,9 @@ export default function App() {
   const isSplitInteractive = viewMode === 'interactive' && selectedBeach !== null;
 
   return (
-    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip print:bg-white print:pb-0 pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-0">
       {topNavBar}
-      <div ref={dashboardRef} className="flex-1 bg-[#060b14] w-full max-w-full overflow-x-clip">
+      <div ref={dashboardRef} className="flex-1 bg-[#060b14] print:bg-white w-full max-w-full overflow-x-clip">
         <HeaderBar
           snapshot={snapshot}
           activeDateLabel={activeDay.label}

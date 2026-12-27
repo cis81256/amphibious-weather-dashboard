@@ -38,9 +38,9 @@ function statusBadgeCls(status: TimeSlot['status']): string {
 }
 
 function statusShortLabel(status: TimeSlot['status']): string {
-  if (status === 'go') return '適宜開窗';
-  if (status === 'marginal') return '勉可受限';
-  return '超限不宜';
+  if (status === 'go') return '高度警戒';
+  if (status === 'marginal') return '中度警戒';
+  return '低度警戒';
 }
 
 export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
@@ -76,11 +76,11 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <CalendarClock className="w-4 h-4 text-sky-400 shrink-0" />
             <h2 className="text-sm sm:text-base font-bold text-white">
-              北部 5 大要點 48 小時環境開窗（逐 3 小時 × 作業安全上限）
+              北部 5 大要點 48 小時防衛警戒時段（逐 3 小時 × 作業安全上限）
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            配色：<strong className="text-red-300">紅＝適宜登陸／開窗</strong>、<strong className="text-yellow-300">黃＝勉可</strong>、<strong className="text-blue-300">藍＝超限不宜（單項超標 ⊘）</strong>。點選任一色格即同步連動下方地圖與測站詳情。
+            配色：<strong className="text-red-300">紅＝高度警戒（適宜登陸）</strong>、<strong className="text-yellow-300">黃＝中度警戒（條件受限）</strong>、<strong className="text-blue-300">藍＝低度警戒（超限不宜 ⊘）</strong>。點選任一色格即同步連動下方地圖與測站詳情。
           </p>
         </div>
 
@@ -106,13 +106,13 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
         </div>
       </div>
 
-      {/* 北部同步開窗偵測條 */}
+      {/* 北部多點同步高警戒偵測條 */}
       <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 px-3 py-2 flex items-center justify-between gap-2 text-xs print-subsurface">
         <div className="text-slate-300 min-w-0">
-          <span className="font-bold text-white">北部多點同步開窗（同時 ≥ 2 處適宜）：</span>
+          <span className="font-bold text-white">北部多點同步高警戒時段（同時 ≥ 2 處達高度警戒）：</span>
           {northSyncCount > 0
             ? `未來 48 小時共 ${northSyncCount} 個時段（最早 ${snapshot.synchronized_windows.north_sync_go[0].label}：${snapshot.synchronized_windows.north_sync_go[0].sites.join('、')}）`
-            : '未來 48 小時無多點同時開窗時段'}
+            : '未來 48 小時無多點同步高警戒時段'}
         </div>
         <span
           className={`px-2 py-0.5 rounded font-mono-num font-bold shrink-0 ${
@@ -384,7 +384,7 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/45 font-medium"
                 >
                   <ShieldOff className="w-3.5 h-3.5 shrink-0" />
-                  超限不宜：{r}
+                  低度警戒（超限不宜）：{r}
                 </span>
               ))}
               {inspectedSlot.marginal_reasons.map((r) => (
@@ -393,13 +393,13 @@ export const OsintHeatmap: React.FC<OsintHeatmapProps> = ({
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-yellow-500/20 text-yellow-200 border border-yellow-400/45 font-medium"
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                  勉可受限：{r}
+                  中度警戒（條件受限）：{r}
                 </span>
               ))}
             </div>
           ) : (
             <div className="text-xs text-red-300 font-medium">
-              ⚠ 該時段自然環境適宜登陸／開窗（未逾作業安全上限，仍須配合縱軸軍事徵候獨立判讀）。
+              ⚠ 高度警戒：該時段海氣象條件適宜登陸／空機降（未逾作業安全上限，仍須配合縱軸軍事徵候獨立判讀）。
             </div>
           )}
         </div>

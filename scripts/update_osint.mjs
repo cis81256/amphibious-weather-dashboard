@@ -1,5 +1,5 @@
 /**
- * 北部公開情報與 48 小時環境開窗自動同步引擎（純 Node.js 22 ESM）
+ * 北部公開情報與 48 小時防衛警戒時段自動同步引擎（純 Node.js 22 ESM）
  * 100% 真實公開來源，零示範資料：
  * 1. 中華民國國防部官網（mnd.gov.tw）「即時軍事動態」近 30 日官方公告
  * 2. Open-Meteo Weather & Marine API（北部 5 大重點點位 48 小時氣象、浪高與潮位）
@@ -96,7 +96,7 @@ async function checkCwaStatus() {
     return {
       configured: false,
       active: false,
-      note: '北部 5 點 48 小時開窗分析採用 Open-Meteo 氣象／海象與 NOAA 桃園機場（RCTP）即時航空氣象；北臺 21 段精算於每日 06:00 排程連線中央氣象署開放資料平台。'
+      note: '北部 5 點 48 小時防衛警戒分析採用 Open-Meteo 氣象／海象與 NOAA 桃園機場（RCTP）即時航空氣象；北臺 21 段精算於每日 06:00 排程連線中央氣象署開放資料平台。'
     };
   }
   return {
@@ -370,15 +370,15 @@ function evaluateSite48h(site, weatherHourly, marineHourly, aviationInfo, baseHo
     let finalScore;
     if (vetoReasons.length) {
       status = 'no_go';
-      statusLabel = '超限不宜';
+      statusLabel = '低度警戒（超限不宜）';
       finalScore = Math.round(Math.min(rawScore, 25));
     } else if (marginalReasons.length || rawScore < 62) {
       status = 'marginal';
-      statusLabel = '勉可（條件受限）';
+      statusLabel = '中度警戒（條件受限）';
       finalScore = Math.round(Math.min(rawScore, 58));
     } else {
       status = 'go';
-      statusLabel = '適宜（環境開窗）';
+      statusLabel = '高度警戒（適宜登陸）';
       finalScore = Math.round(clamp(rawScore, 62, 95));
     }
 
@@ -619,13 +619,13 @@ function classify2dRisk(sites, ledgerAnalysis, iwIndicators) {
   const nogoRatio = totalNoGo / Math.max(1, totalSlots);
 
   let envLevel = 'marginal';
-  let envLabel = '局部勉可（點位分化）';
+  let envLabel = '中度警戒（點位分化）';
   if (goRatio >= 0.45 && nogoRatio < 0.25) {
     envLevel = 'favorable';
-    envLabel = '適宜（多點開窗）';
+    envLabel = '高度警戒（多點適宜登陸）';
   } else if (!(goRatio >= 0.15 || nogoRatio < 0.55)) {
     envLevel = 'unfavorable';
-    envLabel = '不宜（多數超限受阻）';
+    envLabel = '低度警戒（多數超限受阻）';
   }
 
   const triggered = iwIndicators.filter((i) => i.status === 'triggered').length;
@@ -662,7 +662,7 @@ function classify2dRisk(sites, ledgerAnalysis, iwIndicators) {
       watch_count: watch,
       recent_7d_anomalies: recentAnom
     },
-    executive_summary: `自然環境與軍事徵候採雙軸分開判讀：未來 24 小時北部 5 大重點點位共 ${totalSlots} 個時段中，適宜開窗 ${totalGo} 時段、超限不宜 ${totalNoGo} 時段，環境軸為「${envLabel}」；軍事徵候軸依國防部近 7 日官方公告，共機累計 ${ledgerAnalysis.current_7d.aircraft_sum} 架次、共艦 ${ledgerAnalysis.current_7d.ships_sum} 艘次、公務船 ${ledgerAnalysis.current_7d.official_vessels_sum} 艘次，${triggered} 項指標升高、${watch} 項持續關注，判定為「${iwLabel}」。兩軸絕不混算為單一分數。`
+    executive_summary: `自然環境警戒與軍事徵候採雙軸分開判讀：未來 24 小時北部 5 大要點共 ${totalSlots} 個時段中，高度警戒 ${totalGo} 時段、低度警戒（超限不宜）${totalNoGo} 時段，海氣象警戒軸判定為「${envLabel}」；軍事徵候軸依國防部近 7 日官方公告，共機累計 ${ledgerAnalysis.current_7d.aircraft_sum} 架次、共艦 ${ledgerAnalysis.current_7d.ships_sum} 艘次、公務船 ${ledgerAnalysis.current_7d.official_vessels_sum} 艘次，${triggered} 項指標升高、${watch} 項持續關注，判定為「${iwLabel}」。兩軸絕不混算為單一分數。`
   };
 }
 

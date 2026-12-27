@@ -11,22 +11,28 @@ interface OsintStrategicMapProps {
 }
 
 const VIEW_PRESETS = {
-  north: { center: [121.24, 25.095] as [number, number], zoom: 9.8, label: '北部 5 點聚焦' },
-  broad: { center: [121.35, 24.95] as [number, number], zoom: 8.4, label: '北臺全區視野' }
+  north: { center: [121.25, 25.115] as [number, number], zoom: 9.8, label: '北部 5 點聚焦' },
+  broad: { center: [121.35, 24.98] as [number, number], zoom: 8.4, label: '北臺全區視野' }
 };
 
 const LABEL_OFFSETS: Record<string, { dx: number; dy: number }> = {
   haihu_beach: { dx: 12, dy: -22 },
-  bali_coast: { dx: -74, dy: -22 },
-  guanyin_coast: { dx: 14, dy: 6 },
-  linkou_plateau: { dx: 14, dy: 4 },
-  taoyuan_airport: { dx: -26, dy: 16 }
+  bali_coast: { dx: -76, dy: -22 },
+  guanyin_coast: { dx: 14, dy: -8 },
+  linkou_plateau: { dx: 14, dy: -8 },
+  taoyuan_airport: { dx: -28, dy: 16 }
 };
 
 function statusHex(status: OsintSite['current']['status']): string {
   if (status === 'go') return '#ef4444';
   if (status === 'marginal') return '#facc15';
   return '#3b82f6';
+}
+
+function statusAlertLabel(status: OsintSite['current']['status']): string {
+  if (status === 'go') return '高度警戒';
+  if (status === 'marginal') return '中度警戒';
+  return '低度警戒';
 }
 
 export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
@@ -114,37 +120,39 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
       const offset = LABEL_OFFSETS[site.id] ?? { dx: 14, dy: -6 };
 
       const el = document.createElement('div');
-      el.style.position = 'relative';
       el.style.width = `${dotSize}px`;
       el.style.height = `${dotSize}px`;
       el.style.cursor = 'pointer';
       el.style.zIndex = isSel ? '20' : '10';
-      el.title = `${site.name}：${site.current.status_label}`;
+      el.title = `${site.name}：${statusAlertLabel(site.current.status)}`;
 
       el.innerHTML = `
-        <div style="
-          width:${dotSize}px;height:${dotSize}px;border-radius:9999px;
-          background:${color};
-          border:2.5px solid ${isSel ? '#38bdf8' : '#f8fafc'};
-          box-shadow:0 0 ${isSel ? 14 : 6}px ${isSel ? 'rgba(56,189,248,0.8)' : 'rgba(0,0,0,0.65)'};
-          display:flex;align-items:center;justify-content:center;
-          color:#ffffff;font-size:${showLabels ? 10 : 8}px;font-weight:700;
-          font-family:'JetBrains Mono',monospace;
-        ">
-          ${showLabels ? (site.current.veto_triggered ? '⊘' : site.current.index) : ''}
+        <div style="position:relative;width:${dotSize}px;height:${dotSize}px;">
+          <div style="
+            width:${dotSize}px;height:${dotSize}px;border-radius:9999px;
+            background:${color};
+            border:2.5px solid ${isSel ? '#38bdf8' : '#f8fafc'};
+            box-shadow:0 0 ${isSel ? 14 : 6}px ${isSel ? 'rgba(56,189,248,0.8)' : 'rgba(0,0,0,0.65)'};
+            display:flex;align-items:center;justify-content:center;
+            color:#ffffff;font-size:${showLabels ? 10 : 8}px;font-weight:700;
+            font-family:'JetBrains Mono',monospace;
+          ">
+            ${showLabels ? (site.current.veto_triggered ? '⊘' : site.current.index) : ''}
+          </div>
+          ${
+            showLabels
+              ? `<span style="
+                  position:absolute;left:${half + offset.dx}px;top:${half + offset.dy}px;
+                  background:${isSel ? '#0284c7' : 'rgba(8,16,30,0.92)'};
+                  color:#ffffff;
+                  border:1px solid ${isSel ? '#7dd3fc' : 'rgba(148,163,184,0.5)'};
+                  padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;
+                  white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.55);
+                  pointer-events:none;
+                ">${site.name}</span>`
+              : ''
+          }
         </div>
-        ${
-          showLabels
-            ? `<span style="
-                position:absolute;left:${half + offset.dx}px;top:${half + offset.dy}px;
-                background:${isSel ? '#0284c7' : 'rgba(8,16,30,0.92)'};
-                color:#ffffff;
-                border:1px solid ${isSel ? '#7dd3fc' : 'rgba(148,163,184,0.5)'};
-                padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;
-                white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.55);
-              ">${site.name}</span>`
-            : ''
-        }
       `;
 
       el.addEventListener('click', (ev) => {
@@ -204,7 +212,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
             <h2 className="text-sm sm:text-base font-bold text-white truncate">
-              北部重點區域衛星地圖與測站詳情
+              北部地區重點海灘、空(機)降登陸場警戒偵測
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
@@ -285,7 +293,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
                       : 'bg-blue-500/20 text-blue-200 border border-blue-400/50'
                 }`}
               >
-                當前：{selectedSite.current.status === 'go' ? '適宜開窗' : selectedSite.current.status === 'marginal' ? '勉可受限' : '超限不宜'}
+                當前：{statusAlertLabel(selectedSite.current.status)}
               </span>
             </div>
 
@@ -304,7 +312,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
               <div className="rounded-lg bg-blue-950/60 border border-blue-500/45 px-3 py-2 text-xs text-blue-200 flex items-start gap-2">
                 <ShieldOff className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                 <div className="min-w-0 break-words">
-                  <span className="font-bold">目前達作業安全上限（超限不宜）：</span>
+                  <span className="font-bold">低度警戒（已逾作業安全上限）：</span>
                   {selectedSite.current.veto_reasons.join('；')}
                 </div>
               </div>
@@ -402,7 +410,7 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
           </div>
 
           <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800 flex flex-wrap justify-between gap-2">
-            <span>24h 相對最佳時段：{selectedSite.best_24h_slot.label}（{selectedSite.best_24h_slot.status_label}）</span>
+            <span>24h 最高警戒時段：{selectedSite.best_24h_slot.label}（{selectedSite.best_24h_slot.status_label}）</span>
             <span>{selectedSite.provenance.weather_source}</span>
           </div>
         </div>

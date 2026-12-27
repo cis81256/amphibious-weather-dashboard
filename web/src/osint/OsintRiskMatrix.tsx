@@ -14,9 +14,9 @@ const IW_ROWS: Array<{ level: IWAxisLevel; label: string; sub: string }> = [
 ];
 
 const ENV_COLS: Array<{ level: EnvAxisLevel; label: string; sub: string }> = [
-  { level: 'unfavorable', label: '不宜登陸', sub: '多數超限受阻' },
-  { level: 'marginal', label: '局部勉可', sub: '點位條件分化' },
-  { level: 'favorable', label: '適宜開窗', sub: '多點同步開窗' }
+  { level: 'unfavorable', label: '低度警戒', sub: '不宜登陸／超限受阻' },
+  { level: 'marginal', label: '中度警戒', sub: '局部勉可／點位分化' },
+  { level: 'favorable', label: '高度警戒', sub: '多點同步適宜登陸' }
 ];
 
 function getCellTone(row: IWAxisLevel, col: EnvAxisLevel): string {
@@ -151,7 +151,7 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
           </div>
 
           <p className="text-xs text-slate-400 mb-3 leading-relaxed">
-            橫軸代表北部未來 24 小時海氣象開窗條件；縱軸代表共軍活動是否異常升高。兩軸分開呈現，避免把「好天氣但無異常集結」誤看成高危機。
+            橫軸代表北部未來 24 小時海氣象防衛警戒程度；縱軸代表共軍活動是否異常升高。兩軸分開呈現，避免把「好天氣但無異常集結」誤看成高危機。
           </p>
 
           <div className="w-full max-w-full">
@@ -159,7 +159,7 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
               <thead>
                 <tr>
                   <th className="w-[74px] sm:w-28 text-left text-[10px] sm:text-[11px] font-semibold text-slate-400 pb-1">
-                    徵候↑/環境→
+                    徵候↑/警戒→
                   </th>
                   {ENV_COLS.map((col) => (
                     <th key={col.level} className="text-center pb-1">
@@ -228,10 +228,10 @@ export const OsintRiskMatrix: React.FC<OsintRiskMatrixProps> = ({ snapshot }) =>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-3 print-subsurface min-w-0">
-                <div className="text-[11px] text-slate-400">橫軸・北部自然環境（未來 24h）</div>
+                <div className="text-[11px] text-slate-400">橫軸・北部海氣象警戒程度（未來 24h）</div>
                 <div className="text-sm font-bold text-sky-300 mt-0.5">{risk_matrix.env_axis.label}</div>
                 <div className="text-[11px] text-slate-300 mt-1 font-mono-num">
-                  適宜開窗 {risk_matrix.env_axis.go_slots_24h} / 超限不宜 {risk_matrix.env_axis.no_go_slots_24h}（共{' '}
+                  高度警戒 {risk_matrix.env_axis.go_slots_24h} / 低度警戒 {risk_matrix.env_axis.no_go_slots_24h}（共{' '}
                   {risk_matrix.env_axis.total_slots_24h} 時段）
                 </div>
               </div>

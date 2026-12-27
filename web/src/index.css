@@ -136,19 +136,28 @@
   background: #334155;
 }
 
-/* 列印 / A4 PDF 簡報模式：自動轉為高對比白底省墨簡報排版 */
+/* 螢幕瀏覽隱藏 A4 公務列印簡報，列印時自動切換純白簡報 */
+.official-print-doc {
+  display: none;
+}
+
+/* 列印 / A4 PDF 公務簡報模式（套用 official-briefing-pptx 規範：純白底、DFKai-SB + Arial、零黑色背景） */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 10mm 11mm;
   }
 
   html,
-  body {
+  body,
+  #root {
     background: #ffffff !important;
+    background-color: #ffffff !important;
     background-image: none !important;
-    color: #0f172a !important;
-    font-size: 11px !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -157,37 +166,210 @@
     display: none !important;
   }
 
+  .official-print-doc {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: "Arial", "DFKai-SB", "BiauKai", "標楷體", serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.38 !important;
+  }
+
+  .official-print-doc * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .ob-page {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0;
+  }
+
+  .ob-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .ob-header {
+    margin-bottom: 8pt;
+  }
+
+  .ob-classification {
+    text-align: center;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 4pt;
+    letter-spacing: 0.5pt;
+  }
+
+  .ob-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8pt;
+    margin-bottom: 4pt;
+  }
+
+  .ob-title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .ob-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 8.5pt;
+    color: #333333;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+
+  .ob-rule {
+    border-top: 1.5pt solid #111111;
+    width: 100%;
+  }
+
+  .ob-section {
+    margin-top: 9pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ob-section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 4pt 0;
+    line-height: 1.3;
+  }
+
+  .ob-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.4pt solid #111111;
+    background: #ffffff;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .ob-table th {
+    background-color: #d9e8f5 !important;
+    color: #111111 !important;
+    font-weight: 700;
+    text-align: left;
+    border: 0.75pt solid #222222;
+    padding: 4pt 5pt;
+    vertical-align: middle;
+  }
+
+  .ob-table td {
+    border: 0.75pt solid #333333;
+    padding: 3.5pt 5pt;
+    color: #111111;
+    vertical-align: top;
+  }
+
+  .ob-table-compact {
+    font-size: 8.5pt;
+  }
+
+  .ob-table-compact th,
+  .ob-table-compact td {
+    padding: 3pt 3.5pt;
+  }
+
+  .ob-bold {
+    font-weight: 700;
+  }
+
+  .ob-num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ob-center {
+    text-align: center;
+  }
+
+  .ob-mono {
+    font-family: "Arial", ui-monospace, monospace !important;
+    font-size: 8.5pt;
+    word-break: break-all;
+    background-color: #f5f6f8 !important;
+  }
+
+  .ob-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6pt;
+    font-size: 8.5pt;
+    margin-bottom: 4pt;
+    color: #111111;
+  }
+
+  .ob-legend-chip {
+    display: inline-block;
+    border: 0.75pt solid #333333;
+    padding: 1pt 5pt;
+    font-weight: 700;
+  }
+
+  .ob-note-box {
+    margin-top: 4.5pt;
+    padding: 4pt 6pt;
+    background-color: #fffbe6 !important;
+    border: 0.75pt solid #666666;
+    font-size: 8.8pt;
+    color: #111111;
+    line-height: 1.38;
+  }
+
+  .ob-summary-box {
+    margin-top: 5pt;
+    padding: 4.5pt 6pt;
+    background-color: #f5f6f8 !important;
+    border: 0.75pt solid #444444;
+    font-size: 8.8pt;
+    color: #111111;
+    line-height: 1.42;
+  }
+
+  .ob-footer {
+    margin-top: 8pt;
+    padding-top: 4pt;
+    border-top: 0.75pt solid #666666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.2pt;
+    color: #333333;
+  }
+
+  /* 保留給其他分頁（例如北臺 21 段精算）若使用者按 Ctrl+P 時亦不出現黑底 */
   .print-surface {
     background: #ffffff !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    border-color: #111111 !important;
+    color: #111111 !important;
     box-shadow: none !important;
   }
 
   .print-subsurface {
-    background: #f8fafc !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
-  }
-
-  .print-surface h1,
-  .print-surface h2,
-  .print-surface h3,
-  .print-surface strong,
-  .print-surface th,
-  .print-surface td,
-  .print-surface p,
-  .print-surface span {
-    color: #0f172a !important;
+    background: #f5f6f8 !important;
+    border-color: #444444 !important;
+    color: #111111 !important;
   }
 
   .print-break-avoid {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .print-break-before {
-    break-before: page;
-    page-break-before: always;
   }
 }

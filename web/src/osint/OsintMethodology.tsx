@@ -23,7 +23,7 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
             北部 5 大要點・作業安全上限（單項超標即判不宜）
           </h3>
           <p className="text-slate-400 leading-relaxed">
-            只要任一關鍵海氣象條件超過載具可承受上限（例如兩棲浪高逾 2.0m），即直接判定為「超限不宜（藍燈）」，不會因其他條件晴朗而被平均分稀釋。
+            只要任一關鍵海氣象條件超過載具可承受上限（例如兩棲浪高逾 2.0m），即直接判定為「低度警戒／超限不宜（藍燈）」，不會因其他條件晴朗而被平均分稀釋。
           </p>
 
           {/* 手機版 100% 滿寬卡片 */}
@@ -31,19 +31,19 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
             <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-2.5 space-y-1">
               <div className="font-bold text-white">北部兩棲灘頭（海湖、八里、觀音）</div>
               <div className="text-blue-200">
-                <strong>超限不宜（藍燈 ≤ 25）：</strong>浪高 ≥ 2.0 m、陣風 ≥ 17 m/s 或時雨量 ≥ 10 mm
+                <strong>低度警戒（藍燈 ≤ 25）：</strong>浪高 ≥ 2.0 m、陣風 ≥ 17 m/s 或時雨量 ≥ 10 mm
               </div>
               <div className="text-yellow-200">
-                <strong>警戒區間（黃燈 ≤ 58）：</strong>浪高 ≥ 1.4 m、陣風 ≥ 12.5 m/s 或乾潮低水位（&lt; 25–30%）
+                <strong>中度警戒（黃燈 ≤ 58）：</strong>浪高 ≥ 1.4 m、陣風 ≥ 12.5 m/s 或乾潮低水位（&lt; 25–30%）
               </div>
             </div>
             <div className="rounded-lg bg-[#0d182d] border border-slate-700/70 p-2.5 space-y-1">
               <div className="font-bold text-white">北部空降／機降要點（林口台地、桃園機場）</div>
               <div className="text-blue-200">
-                <strong>超限不宜（藍燈 ≤ 25）：</strong>能見度 &lt; 1,200–1,500 m、陣風 ≥ 16–18 m/s 或降雨 ≥ 8–10 mm
+                <strong>低度警戒（藍燈 ≤ 25）：</strong>能見度 &lt; 1,200–1,500 m、陣風 ≥ 16–18 m/s 或降雨 ≥ 8–10 mm
               </div>
               <div className="text-yellow-200">
-                <strong>警戒區間（黃燈 ≤ 58）：</strong>能見度 &lt; 3,500–4,000 m、陣風 ≥ 11.5–13 m/s 或低雲 ≥ 80–85%
+                <strong>中度警戒（黃燈 ≤ 58）：</strong>能見度 &lt; 3,500–4,000 m、陣風 ≥ 11.5–13 m/s 或低雲 ≥ 80–85%
               </div>
             </div>
           </div>
@@ -54,8 +54,8 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
               <thead>
                 <tr className="border-b border-slate-700 text-slate-400">
                   <th className="py-1.5 pr-2">北部要點類型</th>
-                  <th className="py-1.5 px-2 text-blue-300">超限不宜（藍燈 ≤ 25）</th>
-                  <th className="py-1.5 pl-2 text-yellow-300">警戒區間（黃燈 ≤ 58；無受限則紅燈適宜）</th>
+                  <th className="py-1.5 px-2 text-blue-300">低度警戒（藍燈 ≤ 25）</th>
+                  <th className="py-1.5 pl-2 text-yellow-300">中度警戒（黃燈 ≤ 58；未受限則紅燈高度警戒）</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-300">
@@ -99,7 +99,7 @@ export const OsintMethodology: React.FC<OsintMethodologyProps> = ({ snapshot }) 
 
       <footer className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <span>
-          免責聲明：本網站僅彙整國防部、中央氣象署及公開氣象資料作為研究參考，非官方網站；自然環境開窗不等同於實際軍事意圖或行動預測。
+          免責聲明：本網站僅彙整國防部、中央氣象署及公開氣象資料作為研究參考，非官方網站；海氣象達高度警戒僅代表自然環境適宜，不等同於實際軍事意圖或行動預測。
         </span>
         <span className="font-mono-num shrink-0">最後同步：{snapshot.sync_cutoff_label}</span>
       </footer>
