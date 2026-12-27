@@ -1,11 +1,11 @@
 {
   "schema_version": "2.1.0",
-  "generated_at": "2026-12-27T17:17:42+08:00",
-  "sync_cutoff_label": "2026-12-27 17:17 UTC+8",
+  "generated_at": "2026-12-27T17:22:41+08:00",
+  "sync_cutoff_label": "2026-12-27 17:22 UTC+8",
   "cwa_status": {
-    "configured": false,
-    "active": false,
-    "note": "本機未設 CWA_API_KEY，全區統一採用 Open-Meteo（氣象／海象）＋ NOAA AviationWeather（METAR/TAF）；GitHub Actions 排程將共用既有機密設定。"
+    "configured": true,
+    "active": true,
+    "note": "已偵測並驗證共用 CWA_API_KEY（桃竹 3D 戰情室採 CWA 實測，全區 48h 同步矩陣採 Open-Meteo＋NOAA 統一口徑）。"
   },
   "provenance_summary": {
     "weather_and_marine": {
@@ -319,7 +319,7 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -908,7 +908,7 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -1498,7 +1498,7 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -2051,7 +2051,7 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -2600,7 +2600,7 @@
         "icao": "RCTP",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -3180,7 +3180,7 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -3790,7 +3790,7 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -4409,7 +4409,7 @@
         "icao": "RCKH",
         "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
         "source_tier": "official_verified",
-        "fetched_at": "2026-12-27T17:17:42+08:00",
+        "fetched_at": "2026-12-27T17:22:41+08:00",
         "metar": {
           "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
           "report_time": "2026-12-27T09:00:00.000Z",
@@ -4933,7 +4933,7 @@
       "icao": "RCKH",
       "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
       "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:17:42+08:00",
+      "fetched_at": "2026-12-27T17:22:41+08:00",
       "metar": {
         "raw": "METAR RCKH 270900Z 01004KT 340V050 9999 FEW015 SCT045 BKN062 17/11 Q1022 NOSIG RMK A3019",
         "report_time": "2026-12-27T09:00:00.000Z",
@@ -4970,7 +4970,7 @@
       "icao": "RCTP",
       "source": "NOAA AviationWeather.gov (ICAO METAR/TAF)",
       "source_tier": "official_verified",
-      "fetched_at": "2026-12-27T17:17:42+08:00",
+      "fetched_at": "2026-12-27T17:22:41+08:00",
       "metar": {
         "raw": "METAR RCTP 270900Z 04013KT 9999 FEW015 BKN030 BKN050 12/07 Q1027 NOSIG RMK A3033",
         "report_time": "2026-12-27T09:00:00.000Z",
