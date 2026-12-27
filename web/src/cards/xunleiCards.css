@@ -1,0 +1,279 @@
+/* ============================================================================
+ * 迅雷戰情風格（深海戰情室視覺語彙）Design Tokens 與共用樣式
+ * 固定畫布寬度 1080px，供每日氣象、國際軍事新聞與敵情研析圖卡共用
+ * ============================================================================ */
+
+:root {
+  /* 全域畫布與網格 */
+  --xl-card-width: 1080px;
+  --xl-bg-start: #0a1628;
+  --xl-bg-mid: #0f2342;
+  --xl-bg-end: #081221;
+  --xl-grid-line: rgba(255, 255, 255, 0.03);
+  --xl-grid-size: 40px;
+
+  /* 卡片區塊語彙 */
+  --xl-panel-bg: rgba(22, 42, 74, 0.85);
+  --xl-panel-bg-deep: rgba(11, 24, 46, 0.92);
+  --xl-panel-border: #2a4b7c;
+  --xl-panel-radius: 8px;
+
+  /* 戰術功能色 */
+  --xl-alert-red: #c81e2b;
+  --xl-alert-red-dark: #991622;
+  --xl-accent-yellow: #ffc72c;
+  --xl-accent-yellow-ink: #0a1628;
+  --xl-safe-green: #10b981;
+  --xl-watch-amber: #f59e0b;
+  --xl-caution-orange: #ea580c;
+
+  /* 文字色階 */
+  --xl-text-primary: #f8fafc;
+  --xl-text-secondary: #cbd5e1;
+  --xl-text-muted: #94a3b8;
+
+  /* 字體設定 */
+  --xl-font-sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --xl-font-num: "Noto Sans TC", "JetBrains Mono", ui-monospace, sans-serif;
+}
+
+.xl-canvas {
+  width: var(--xl-card-width);
+  min-width: var(--xl-card-width);
+  max-width: var(--xl-card-width);
+  box-sizing: border-box;
+  font-family: var(--xl-font-sans);
+  color: var(--xl-text-primary);
+  background-color: var(--xl-bg-start);
+  background-image:
+    linear-gradient(to right, var(--xl-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--xl-grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, var(--xl-bg-start) 0%, var(--xl-bg-mid) 52%, var(--xl-bg-end) 100%);
+  background-size:
+    var(--xl-grid-size) var(--xl-grid-size),
+    var(--xl-grid-size) var(--xl-grid-size),
+    100% 100%;
+  border: 2px solid var(--xl-panel-border);
+  padding: 36px 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.xl-tabular {
+  font-family: var(--xl-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 共用 Header 標題列 ==================== */
+.xl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--xl-panel-border);
+  position: relative;
+}
+
+.xl-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 240px;
+  height: 3px;
+  background: var(--xl-alert-red);
+}
+
+.xl-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.xl-slashes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.xl-slash {
+  display: block;
+  width: 11px;
+  height: 46px;
+  background: var(--xl-alert-red);
+  transform: skewX(-18deg);
+}
+
+.xl-slash--sm {
+  width: 8px;
+  height: 26px;
+}
+
+.xl-title-group {
+  min-width: 0;
+}
+
+.xl-kicker {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--xl-accent-yellow);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.xl-title {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--xl-text-primary);
+  white-space: nowrap;
+}
+
+.xl-date-badge {
+  flex-shrink: 0;
+  min-width: 224px;
+  height: 60px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 22, 40, 0.94);
+  border: 2px solid var(--xl-accent-yellow);
+  border-left: 6px solid var(--xl-alert-red);
+  border-radius: 4px;
+  color: var(--xl-text-primary);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 共用 Panel 與左紅右斜切 Section Badge ==================== */
+.xl-panel {
+  background: var(--xl-panel-bg);
+  border: 1px solid var(--xl-panel-border);
+  border-radius: var(--xl-panel-radius);
+  overflow: hidden;
+}
+
+.xl-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(10, 22, 40, 0.58);
+  border-bottom: 1px solid var(--xl-panel-border);
+  padding-right: 26px;
+  min-height: 50px;
+}
+
+.xl-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--xl-alert-red);
+  color: var(--xl-text-primary);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 10px 48px 10px 24px;
+  clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.xl-panel-meta {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--xl-text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.xl-panel-body {
+  padding: 22px 26px;
+}
+
+/* ==================== 共用列表項目符號 ==================== */
+.xl-square-bullet {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background: var(--xl-accent-yellow);
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+/* ==================== 共用高亮結論條 ==================== */
+.xl-yellow-bar {
+  background: var(--xl-accent-yellow);
+  color: var(--xl-accent-yellow-ink);
+  border-radius: 6px;
+  padding: 14px 24px;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.xl-neutral-bar {
+  background: rgba(30, 53, 87, 0.9);
+  color: var(--xl-text-primary);
+  border: 1px solid #3f6397;
+  border-radius: 6px;
+  padding: 14px 24px;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* ==================== 共用 Footer 落款 ==================== */
+.xl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--xl-panel-border);
+}
+
+.xl-source-line {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--xl-text-muted);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.xl-brand-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.xl-brand-text {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--xl-text-primary);
+  white-space: nowrap;
+}

@@ -1,49 +1,56 @@
 import React from 'react';
 import { Cloud, CloudRain, Sun, Sunrise, Waves } from 'lucide-react';
-import type { CardTheme, HukouWeatherCardData } from './types';
+import type { HukouWeatherCardData } from './types';
+import { XunleiCardFooter, XunleiCardHeader, XunleiSectionPanel } from './CardChrome';
+import { formatRocDateBadge } from './newsUtils';
 
 interface WeatherCardTemplateProps {
   data: HukouWeatherCardData;
-  theme: CardTheme;
   footerText: string;
   showFooter: boolean;
 }
 
-function heatBadgeStyle(level: HukouWeatherCardData['heat_danger']['level']) {
-  if (level === 'danger') return { bg: '#dc2626', text: '#ffffff', border: '#991b1b' };
-  if (level === 'caution') return { bg: '#ea580c', text: '#ffffff', border: '#9a3412' };
-  if (level === 'watch') return { bg: '#facc15', text: '#111827', border: '#ca8a04' };
-  return { bg: '#16a34a', text: '#ffffff', border: '#166534' };
+function heatBadgeColors(level: HukouWeatherCardData['heat_danger']['level']) {
+  if (level === 'danger') {
+    return { bg: 'var(--xl-alert-red)', fg: '#F8FAFC', border: '#ef4444' };
+  }
+  if (level === 'caution') {
+    return { bg: 'var(--xl-caution-orange)', fg: '#F8FAFC', border: '#fb923c' };
+  }
+  if (level === 'watch') {
+    return { bg: 'var(--xl-watch-amber)', fg: 'var(--xl-accent-yellow-ink)', border: '#fcd34d' };
+  }
+  return { bg: 'var(--xl-safe-green)', fg: '#0A1628', border: '#34d399' };
 }
 
-function rainBarColor(prob: number, isLight: boolean): string {
-  if (prob >= 60) return isLight ? '#1d4ed8' : '#38bdf8';
-  if (prob >= 35) return isLight ? '#0284c7' : '#0ea5e9';
-  return isLight ? '#94a3b8' : '#334155';
+function rainBadgeColors(prob: number) {
+  if (prob >= 60) return { bg: '#0284c7', fg: '#F8FAFC' };
+  if (prob >= 35) return { bg: '#1d4ed8', fg: '#F8FAFC' };
+  return { bg: '#1e3557', fg: '#CBD5E1' };
 }
 
 export const WeatherCardTemplate: React.FC<WeatherCardTemplateProps> = ({
   data,
-  theme,
   footerText,
   showFooter
 }) => {
-  const isLight = theme === 'light';
-  const heatStyle = heatBadgeStyle(data.heat_danger.level);
+  const heat = heatBadgeColors(data.heat_danger.level);
+  const weekdayMatch = data.date_label.match(/\(([^)]+)\)/);
+  const dateBadge = formatRocDateBadge(data.roc_date, weekdayMatch?.[1]);
 
-  // 繪製北部 6 日氣溫折線 SVG
+  // 北部 6 日氣溫折線 SVG（專為 1080px 畫布設計）
   const days = data.trend_6d.slice(0, 6);
   const allTemps = days.flatMap((d) => [d.temp_min, d.temp_max]);
-  const tMinBound = Math.floor((Math.min(...allTemps, 10) - 2) / 2) * 2;
+  const tMinBound = Math.floor((Math.min(...allTemps, 8) - 2) / 2) * 2;
   const tMaxBound = Math.ceil((Math.max(...allTemps, 24) + 2) / 2) * 2;
   const tSpan = Math.max(6, tMaxBound - tMinBound);
 
-  const svgW = 476;
-  const svgH = 148;
-  const padL = 34;
-  const padR = 18;
-  const padT = 20;
-  const padB = 34;
+  const svgW = 948;
+  const svgH = 246;
+  const padL = 62;
+  const padR = 46;
+  const padT = 36;
+  const padB = 52;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
   const xAt = (i: number) => padL + (i / Math.max(1, days.length - 1)) * plotW;
@@ -51,217 +58,277 @@ export const WeatherCardTemplate: React.FC<WeatherCardTemplateProps> = ({
 
   const maxPts = days.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.temp_max).toFixed(1)}`).join(' ');
   const minPts = days.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.temp_min).toFixed(1)}`).join(' ');
-  const yTicks = [tMinBound, Math.round((tMinBound + tMaxBound) / 2), tMaxBound];
+  const midTick = Math.round((tMinBound + tMaxBound) / 2);
+  const yTicks = [tMinBound, midTick, tMaxBound];
 
   const isRainyToday = data.condition.includes('雨');
   const isSunnyToday = data.condition.includes('晴') && !data.condition.includes('多雲');
+  const hasOverlap = Boolean(data.guanyin_sun_tide.overlap_text && data.guanyin_sun_tide.overlap_text !== '無');
+  const rangeMeta = days.length ? `${days[0].label}～${days[days.length - 1].label}` : '';
 
   return (
-    <div
-      style={{
-        width: '540px',
-        fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif',
-        background: isLight
-          ? '#ffffff'
-          : 'linear-gradient(180deg, #07152b 0%, #0a1d3a 55%, #061124 100%)',
-        color: isLight ? '#0f172a' : '#f8fafc',
-        border: isLight ? '4px solid #1d4ed8' : '3px solid #38bdf8',
-        borderRadius: '14px',
-        padding: '16px 18px 14px',
-        boxSizing: 'border-box'
-      }}
-    >
-      {/* 頁首：民國日期 + 主標題 */}
-      <div className="flex items-start justify-between gap-2 pb-2" style={{ borderBottom: isLight ? '3px solid #1e3a8a' : '2px solid #dc2626' }}>
-        <div>
-          <div className="text-[11px] font-bold tracking-wider" style={{ color: isLight ? '#b91c1c' : '#38bdf8' }}>
-            每日氣象戰情圖卡・新竹湖口駐地基準
-          </div>
-          <h1
-            className="text-[26px] font-black leading-tight tracking-tight mt-0.5"
-            style={{ color: isLight ? '#0f172a' : '#ffffff' }}
-          >
-            {data.date_label} {data.location}天氣概述
-          </h1>
-        </div>
-        <div
-          className="font-mono-num text-[14px] font-black px-2.5 py-1 rounded shrink-0"
-          style={{
-            background: isLight ? '#eff6ff' : '#0f294d',
-            color: isLight ? '#1e3a8a' : '#e0f2fe',
-            border: isLight ? '1.5px solid #1d4ed8' : '1px solid #38bdf8'
-          }}
-        >
-          {data.roc_date}
-        </div>
-      </div>
+    <article className="xl-canvas">
+      <XunleiCardHeader
+        kicker="每日氣象戰情圖卡・新竹湖口駐地基準"
+        title={`${data.date_label} ${data.location}天氣概述`}
+        dateBadge={dateBadge}
+        titleFontSize={42}
+      />
 
       {/* 一、今日天氣 */}
-      <div
-        className="mt-3 rounded-xl overflow-hidden"
-        style={{
-          border: isLight ? '2px solid #1d4ed8' : '1.5px solid #38bdf8',
-          background: isLight ? '#f8fafc' : 'rgba(9, 24, 48, 0.85)'
-        }}
-      >
+      <XunleiSectionPanel badge={`一、今日天氣（${data.location}）`} meta={`風向 ${data.wind_text}`}>
         <div
-          className="px-3 py-1 text-[14px] font-black tracking-wide"
           style={{
-            background: isLight ? '#1e3a8a' : '#b91c1c',
-            color: '#ffffff'
+            display: 'grid',
+            gridTemplateColumns: '240px 1fr',
+            gap: '22px',
+            alignItems: 'stretch'
           }}
         >
-          一、今日天氣（{data.location}）
-        </div>
-        <div className="p-3 grid grid-cols-12 gap-2.5 items-center">
+          {/* 左側天氣狀態卡（確保「風速 8 m/s」單行不換行） */}
           <div
-            className="col-span-4 rounded-lg py-3 px-2 flex flex-col items-center justify-center text-center"
             style={{
-              background: isLight ? '#ffffff' : '#071426',
-              border: isLight ? '1.5px solid #cbd5e1' : '1px solid #1e3a5f'
+              background: 'var(--xl-panel-bg-deep)',
+              border: '1px solid var(--xl-panel-border)',
+              borderRadius: '8px',
+              padding: '22px 16px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              textAlign: 'center'
             }}
           >
             {isRainyToday ? (
-              <CloudRain className="w-11 h-11" style={{ color: isLight ? '#0284c7' : '#38bdf8' }} />
+              <CloudRain style={{ width: '82px', height: '82px', color: '#38bdf8' }} />
             ) : isSunnyToday ? (
-              <Sun className="w-11 h-11" style={{ color: '#f59e0b' }} />
+              <Sun style={{ width: '82px', height: '82px', color: 'var(--xl-accent-yellow)' }} />
             ) : (
-              <Cloud className="w-11 h-11" style={{ color: isLight ? '#2563eb' : '#93c5fd' }} />
+              <Cloud style={{ width: '82px', height: '82px', color: '#93c5fd' }} />
             )}
-            <div className="text-[20px] font-black mt-1.5" style={{ color: isLight ? '#0f172a' : '#ffffff' }}>
+            <div style={{ fontSize: '36px', fontWeight: 900, color: 'var(--xl-text-primary)', lineHeight: 1.15, whiteSpace: 'nowrap' }}>
               {data.condition}
             </div>
-            <div className="font-mono-num text-[12px] font-bold mt-0.5" style={{ color: isLight ? '#475569' : '#94a3b8' }}>
+            <div
+              className="xl-tabular"
+              style={{
+                fontSize: '22px',
+                fontWeight: 700,
+                color: 'var(--xl-text-secondary)',
+                whiteSpace: 'nowrap',
+                background: 'rgba(42, 75, 124, 0.35)',
+                padding: '6px 14px',
+                borderRadius: '6px',
+                border: '1px solid rgba(42, 75, 124, 0.7)'
+              }}
+            >
               風速 {data.wind_ms} m/s
             </div>
           </div>
 
-          <div className="col-span-8 space-y-1.5 text-[14px] font-bold">
-            <div className="grid grid-cols-2 gap-1.5">
-              <div className="px-2.5 py-1 rounded" style={{ background: isLight ? '#ffffff' : '#0d2240', border: isLight ? '1px solid #cbd5e1' : '1px solid #1e3a5f' }}>
-                <span className="text-[11px] block" style={{ color: isLight ? '#475569' : '#93c5fd' }}>氣溫</span>
-                <span className="font-mono-num text-[16px] font-black">{data.temp_min}～{data.temp_max}°C</span>
+          {/* 右側主要數據區（氣溫與體感溫度放大至 46px，單位縮小拉開主次） */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div
+                style={{
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '14px 20px'
+                }}
+              >
+                <div style={{ fontSize: '19px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>氣溫</div>
+                <div className="xl-tabular" style={{ marginTop: '4px', display: 'flex', alignItems: 'baseline', gap: '4px', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '46px', fontWeight: 900, lineHeight: 1.08, color: 'var(--xl-text-primary)' }}>
+                    {data.temp_min}～{data.temp_max}
+                  </span>
+                  <span style={{ fontSize: '22px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>°C</span>
+                </div>
               </div>
-              <div className="px-2.5 py-1 rounded" style={{ background: isLight ? '#ffffff' : '#0d2240', border: isLight ? '1px solid #cbd5e1' : '1px solid #1e3a5f' }}>
-                <span className="text-[11px] block" style={{ color: isLight ? '#475569' : '#93c5fd' }}>體感溫度</span>
-                <span className="font-mono-num text-[16px] font-black">{data.apparent_min}～{data.apparent_max}°C</span>
+
+              <div
+                style={{
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '14px 20px'
+                }}
+              >
+                <div style={{ fontSize: '19px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>體感溫度</div>
+                <div className="xl-tabular" style={{ marginTop: '4px', display: 'flex', alignItems: 'baseline', gap: '4px', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '46px', fontWeight: 900, lineHeight: 1.08, color: '#93c5fd' }}>
+                    {data.apparent_min}～{data.apparent_max}
+                  </span>
+                  <span style={{ fontSize: '22px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>°C</span>
+                </div>
               </div>
-              <div className="px-2.5 py-1 rounded" style={{ background: isLight ? '#ffffff' : '#0d2240', border: isLight ? '1px solid #cbd5e1' : '1px solid #1e3a5f' }}>
-                <span className="text-[11px] block" style={{ color: isLight ? '#475569' : '#93c5fd' }}>風向風力</span>
-                <span className="text-[15px] font-black">{data.wind_text}</span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.15fr', gap: '14px' }}>
+              <div
+                style={{
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '12px 16px'
+                }}
+              >
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-muted)' }}>風向風力</div>
+                <div style={{ fontSize: '26px', fontWeight: 900, marginTop: '4px', whiteSpace: 'nowrap' }}>
+                  {data.wind_text}
+                </div>
               </div>
-              <div className="px-2.5 py-1 rounded" style={{ background: isLight ? '#ffffff' : '#0d2240', border: isLight ? '1px solid #cbd5e1' : '1px solid #1e3a5f' }}>
-                <span className="text-[11px] block" style={{ color: isLight ? '#475569' : '#93c5fd' }}>降雨機率／濕度</span>
-                <span className="font-mono-num text-[15px] font-black">{data.rain_prob_pct}% ／ {data.humidity_pct}%</span>
+
+              <div
+                style={{
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '12px 16px'
+                }}
+              >
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-muted)' }}>降雨機率／濕度</div>
+                <div className="xl-tabular" style={{ fontSize: '26px', fontWeight: 900, marginTop: '4px', whiteSpace: 'nowrap' }}>
+                  {data.rain_prob_pct}% ／ {data.humidity_pct}%
+                </div>
+              </div>
+
+              <div
+                style={{
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '12px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-muted)' }}>中暑危險係數</div>
+                <div style={{ marginTop: '4px' }}>
+                  <span
+                    className="xl-tabular"
+                    style={{
+                      display: 'inline-block',
+                      background: heat.bg,
+                      color: heat.fg,
+                      border: `1.5px solid ${heat.border}`,
+                      borderRadius: '6px',
+                      padding: '3px 16px',
+                      fontSize: '24px',
+                      fontWeight: 900,
+                      lineHeight: 1.2,
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {data.heat_danger.index} {data.heat_danger.label}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </XunleiSectionPanel>
+
+      {/* 二、桃園觀音－日照與潮汐條件 */}
+      <XunleiSectionPanel badge="二、桃園觀音－日照與潮汐條件" meta="登陸潮汐重疊檢核">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div
+              style={{
+                background: 'var(--xl-panel-bg-deep)',
+                border: '1px solid var(--xl-panel-border)',
+                borderRadius: '8px',
+                padding: '14px 20px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '21px' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>
+                  <Sunrise style={{ width: '24px', height: '24px', color: 'var(--xl-accent-yellow)' }} /> 日出時間
+                </span>
+                <span className="xl-tabular" style={{ fontSize: '28px', fontWeight: 900, color: 'var(--xl-text-primary)' }}>
+                  {data.guanyin_sun_tide.sunrise}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '20px', borderTop: '1px solid rgba(42,75,124,0.55)', paddingTop: '8px' }}>
+                <span style={{ color: 'var(--xl-text-muted)', fontWeight: 700 }}>日出後 1～3 小時</span>
+                <span className="xl-tabular" style={{ fontSize: '24px', fontWeight: 900, color: '#93c5fd' }}>
+                  {data.guanyin_sun_tide.sunrise_window}
+                </span>
               </div>
             </div>
 
             <div
-              className="px-3 py-1.5 rounded flex items-center justify-between"
               style={{
-                background: isLight ? '#ffffff' : '#071426',
-                border: isLight ? '1.5px solid #cbd5e1' : '1px solid #1e3a5f'
+                background: 'var(--xl-panel-bg-deep)',
+                border: '1px solid var(--xl-panel-border)',
+                borderRadius: '8px',
+                padding: '14px 20px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
               }}
             >
-              <span className="text-[13px] font-extrabold" style={{ color: isLight ? '#1e293b' : '#cbd5e1' }}>
-                中暑危險係數
-              </span>
-              <span
-                className="font-mono-num px-3 py-0.5 rounded font-black text-[15px]"
-                style={{
-                  background: heatStyle.bg,
-                  color: heatStyle.text,
-                  border: `1.5px solid ${heatStyle.border}`
-                }}
-              >
-                {data.heat_danger.index} {data.heat_danger.label}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 二、桃園觀音－日照與潮汐條件 */}
-      <div
-        className="mt-3 rounded-xl overflow-hidden"
-        style={{
-          border: isLight ? '2px solid #b91c1c' : '1.5px solid #ef4444',
-          background: isLight ? '#ffffff' : 'rgba(9, 24, 48, 0.85)'
-        }}
-      >
-        <div
-          className="px-3 py-1 text-[14px] font-black tracking-wide"
-          style={{ background: '#b91c1c', color: '#ffffff' }}
-        >
-          二、桃園觀音－日照與潮汐條件
-        </div>
-        <div className="p-3 space-y-2 text-[14px]">
-          <div className="grid grid-cols-12 gap-y-1.5 items-center">
-            <div className="col-span-5 font-bold flex items-center gap-1.5" style={{ color: isLight ? '#1e3a8a' : '#93c5fd' }}>
-              <Sunrise className="w-4 h-4 shrink-0" style={{ color: '#f59e0b' }} /> 日出／日出後1～3小時
-            </div>
-            <div className="col-span-7 font-mono-num font-black text-right">
-              {data.guanyin_sun_tide.sunrise} ｜ {data.guanyin_sun_tide.sunrise_window}
-            </div>
-
-            <div className="col-span-5 font-bold flex items-center gap-1.5" style={{ color: isLight ? '#1e3a8a' : '#93c5fd' }}>
-              <Waves className="w-4 h-4 shrink-0" style={{ color: '#0ea5e9' }} /> 高潮時間
-            </div>
-            <div className="col-span-7 font-mono-num font-black text-right">
-              {data.guanyin_sun_tide.high_tides.length ? data.guanyin_sun_tide.high_tides.join('、') : '—'}
-            </div>
-
-            <div className="col-span-5 font-bold pl-5" style={{ color: isLight ? '#334155' : '#cbd5e1' }}>
-              高潮前 2～3 小時
-            </div>
-            <div className="col-span-7 font-mono-num font-black text-right">
-              {data.guanyin_sun_tide.high_tide_windows.length ? data.guanyin_sun_tide.high_tide_windows.join('、') : '—'}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '21px' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>
+                  <Waves style={{ width: '24px', height: '24px', color: '#38bdf8' }} /> 高潮時間
+                </span>
+                <span className="xl-tabular" style={{ fontSize: '28px', fontWeight: 900, color: 'var(--xl-text-primary)' }}>
+                  {data.guanyin_sun_tide.high_tides.length ? data.guanyin_sun_tide.high_tides.join('、') : '—'}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '20px', borderTop: '1px solid rgba(42,75,124,0.55)', paddingTop: '8px' }}>
+                <span style={{ color: 'var(--xl-text-muted)', fontWeight: 700 }}>高潮前 2～3 小時</span>
+                <span className="xl-tabular" style={{ fontSize: '24px', fontWeight: 900, color: '#93c5fd' }}>
+                  {data.guanyin_sun_tide.high_tide_windows.length ? data.guanyin_sun_tide.high_tide_windows.join('、') : '—'}
+                </span>
+              </div>
             </div>
           </div>
 
+          {/* 獨立滿版日照潮汐重疊時段高亮條 */}
           <div
-            className="rounded-lg px-3 py-1.5 flex items-center justify-between font-black"
+            className={hasOverlap ? 'xl-yellow-bar' : 'xl-neutral-bar'}
             style={{
-              background: data.guanyin_sun_tide.overlap_text !== '無' ? '#fef08a' : isLight ? '#eff6ff' : '#0d2240',
-              color: data.guanyin_sun_tide.overlap_text !== '無' ? '#991b1b' : isLight ? '#1e3a8a' : '#e0f2fe',
-              border: data.guanyin_sun_tide.overlap_text !== '無' ? '1.5px solid #ca8a04' : isLight ? '1px solid #93c5fd' : '1px solid #38bdf8'
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '14px 26px'
             }}
           >
-            <span className="text-[14px]">日照潮汐重疊時段</span>
-            <span className="font-mono-num text-[18px]">{data.guanyin_sun_tide.overlap_text}</span>
+            <span style={{ fontSize: '24px', fontWeight: 900 }}>
+              日照潮汐重疊時段（日出後 1–3h ∩ 高潮前 2–3h）
+            </span>
+            <span className="xl-tabular" style={{ fontSize: '32px', fontWeight: 900, whiteSpace: 'nowrap' }}>
+              {data.guanyin_sun_tide.overlap_text}
+            </span>
           </div>
         </div>
-      </div>
+      </XunleiSectionPanel>
 
-      {/* 三、北部一週氣溫與降雨趨勢（精準向量圖） */}
-      <div
-        className="mt-3 rounded-xl overflow-hidden"
-        style={{
-          border: isLight ? '2px solid #1d4ed8' : '1.5px solid #38bdf8',
-          background: isLight ? '#ffffff' : 'rgba(9, 24, 48, 0.85)'
-        }}
-      >
-        <div
-          className="px-3 py-1 text-[14px] font-black tracking-wide flex items-center justify-between"
-          style={{ background: isLight ? '#b91c1c' : '#b91c1c', color: '#ffffff' }}
-        >
-          <span>三、北部 6 日氣溫與降雨趨勢</span>
-          <span className="font-mono-num text-[11px] font-bold opacity-90">
-            {days[0]?.label}～{days[days.length - 1]?.label}
-          </span>
-        </div>
-
-        <div className="p-2.5 space-y-2">
-          {/* 6 日高低溫雙折線 SVG */}
-          <div className="rounded-lg p-1.5" style={{ background: isLight ? '#f8fafc' : '#071426' }}>
-            <div className="flex items-center justify-between px-1 text-[11px] font-bold mb-0.5">
-              <span style={{ color: isLight ? '#334155' : '#cbd5e1' }}>氣溫趨勢（°C）</span>
-              <span className="flex items-center gap-3">
-                <span style={{ color: '#ef4444' }}>● 最高溫</span>
-                <span style={{ color: isLight ? '#2563eb' : '#38bdf8' }}>● 最低溫</span>
+      {/* 三、北部 6 日氣溫與降雨趨勢（右上角日期範圍安全內縮絕不截斷） */}
+      <XunleiSectionPanel badge="三、北部 6 日氣溫與降雨趨勢" meta={rangeMeta}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div
+            style={{
+              background: 'var(--xl-panel-bg-deep)',
+              border: '1px solid var(--xl-panel-border)',
+              borderRadius: '8px',
+              padding: '14px 16px 10px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 8px 6px', fontSize: '19px', fontWeight: 700 }}>
+              <span style={{ color: 'var(--xl-text-secondary)' }}>日最高／最低氣溫走勢（°C）</span>
+              <span style={{ display: 'inline-flex', gap: '24px' }}>
+                <span style={{ color: '#f87171' }}>● 最高溫</span>
+                <span style={{ color: '#38bdf8' }}>● 最低溫</span>
               </span>
             </div>
-            <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto block">
+            <svg viewBox={`0 0 ${svgW} ${svgH}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
               {yTicks.map((t) => (
                 <g key={t}>
                   <line
@@ -269,65 +336,66 @@ export const WeatherCardTemplate: React.FC<WeatherCardTemplateProps> = ({
                     y1={yAt(t)}
                     x2={svgW - padR}
                     y2={yAt(t)}
-                    stroke={isLight ? '#cbd5e1' : '#1e3a5f'}
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
+                    stroke="#2A4B7C"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.2"
+                    strokeDasharray="5 4"
                   />
                   <text
-                    x={padL - 5}
-                    y={yAt(t) + 3.5}
+                    x={padL - 12}
+                    y={yAt(t) + 6}
                     textAnchor="end"
-                    fontSize="10"
+                    fontSize="18"
                     fontWeight="700"
-                    fill={isLight ? '#475569' : '#94a3b8'}
-                    fontFamily="Arial, sans-serif"
+                    fill="#94A3B8"
+                    fontFamily="Noto Sans TC, Arial, sans-serif"
                   >
                     {t}°
                   </text>
                 </g>
               ))}
-              <polyline fill="none" stroke="#ef4444" strokeWidth="2.8" points={maxPts} />
-              <polyline fill="none" stroke={isLight ? '#2563eb' : '#38bdf8'} strokeWidth="2.5" points={minPts} />
+              <polyline fill="none" stroke="#ef4444" strokeWidth="4.5" points={maxPts} />
+              <polyline fill="none" stroke="#38bdf8" strokeWidth="4" points={minPts} />
               {days.map((d, i) => {
                 const x = xAt(i);
                 const yHi = yAt(d.temp_max);
                 const yLo = yAt(d.temp_min);
                 return (
                   <g key={d.date}>
-                    <circle cx={x} cy={yHi} r="4" fill="#ef4444" stroke="#ffffff" strokeWidth="1.2" />
+                    <circle cx={x} cy={yHi} r="7" fill="#ef4444" stroke="#F8FAFC" strokeWidth="2.2" />
                     <text
                       x={x}
-                      y={yHi - 7}
+                      y={yHi - 14}
                       textAnchor="middle"
-                      fontSize="10.5"
-                      fontWeight="800"
-                      fill={isLight ? '#b91c1c' : '#fca5a5'}
-                      fontFamily="Arial, sans-serif"
+                      fontSize="20"
+                      fontWeight="900"
+                      fill="#fca5a5"
+                      fontFamily="Noto Sans TC, Arial, sans-serif"
                     >
                       {d.temp_max}°
                     </text>
-                    <circle cx={x} cy={yLo} r="3.5" fill={isLight ? '#2563eb' : '#38bdf8'} stroke="#ffffff" strokeWidth="1.2" />
+                    <circle cx={x} cy={yLo} r="6.5" fill="#38bdf8" stroke="#F8FAFC" strokeWidth="2.2" />
                     <text
                       x={x}
-                      y={yLo + 13}
+                      y={yLo + 25}
                       textAnchor="middle"
-                      fontSize="10"
-                      fontWeight="700"
-                      fill={isLight ? '#1d4ed8' : '#7dd3fc'}
-                      fontFamily="Arial, sans-serif"
+                      fontSize="19"
+                      fontWeight="800"
+                      fill="#7dd3fc"
+                      fontFamily="Noto Sans TC, Arial, sans-serif"
                     >
                       {d.temp_min}°
                     </text>
                     <text
                       x={x}
-                      y={svgH - 6}
+                      y={svgH - 10}
                       textAnchor="middle"
-                      fontSize="10.5"
+                      fontSize="20"
                       fontWeight="800"
-                      fill={isLight ? '#0f172a' : '#e2e8f0'}
-                      fontFamily="Arial, Noto Sans TC, sans-serif"
+                      fill="#F8FAFC"
+                      fontFamily="Noto Sans TC, Arial, sans-serif"
                     >
-                      {d.label}({d.weekday})
+                      {d.label} ({d.weekday})
                     </text>
                   </g>
                 );
@@ -335,94 +403,69 @@ export const WeatherCardTemplate: React.FC<WeatherCardTemplateProps> = ({
             </svg>
           </div>
 
-          {/* 未來 6 日降雨機率色塊條 */}
-          <div className="grid grid-cols-6 gap-1.5 text-center">
-            {days.map((d) => (
-              <div
-                key={d.date}
-                className="rounded-md py-1.5 px-1"
-                style={{
-                  background: isLight ? '#f1f5f9' : '#0d2240',
-                  border: isLight ? '1px solid #cbd5e1' : '1px solid #1e3a5f'
-                }}
-              >
-                <div className="font-mono-num text-[10px] font-bold" style={{ color: isLight ? '#334155' : '#93c5fd' }}>
-                  {d.label}
-                </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '12px' }}>
+            {days.map((d) => {
+              const rb = rainBadgeColors(d.rain_prob);
+              return (
                 <div
-                  className="font-mono-num text-[13px] font-black mt-0.5 rounded py-0.5"
+                  key={d.date}
                   style={{
-                    background: rainBarColor(d.rain_prob, isLight),
-                    color: '#ffffff'
+                    background: 'var(--xl-panel-bg-deep)',
+                    border: '1px solid var(--xl-panel-border)',
+                    borderRadius: '8px',
+                    padding: '10px 8px',
+                    textAlign: 'center'
                   }}
                 >
-                  {d.rain_prob}%
+                  <div className="xl-tabular" style={{ fontSize: '18px', fontWeight: 800, color: 'var(--xl-text-secondary)' }}>
+                    {d.label}({d.weekday})
+                  </div>
+                  <div
+                    className="xl-tabular"
+                    style={{
+                      marginTop: '6px',
+                      background: rb.bg,
+                      color: rb.fg,
+                      borderRadius: '5px',
+                      padding: '4px 0',
+                      fontSize: '23px',
+                      fontWeight: 900
+                    }}
+                  >
+                    {d.rain_prob}%
+                  </div>
+                  <div style={{ marginTop: '6px', fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {d.weather_label}
+                  </div>
                 </div>
-                <div className="text-[10px] font-bold mt-0.5 truncate" style={{ color: isLight ? '#0f172a' : '#e2e8f0' }}>
-                  {d.weather_label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
-      </div>
+      </XunleiSectionPanel>
 
       {/* 四、綜合分析與判斷 */}
-      <div
-        className="mt-3 rounded-xl overflow-hidden"
-        style={{
-          border: isLight ? '2px solid #b91c1c' : '1.5px solid #ef4444',
-          background: isLight ? '#ffffff' : 'rgba(9, 24, 48, 0.9)'
-        }}
-      >
-        <div
-          className="px-3 py-1 text-[14px] font-black tracking-wide"
-          style={{ background: '#b91c1c', color: '#ffffff' }}
-        >
-          四、綜合分析與判斷
-        </div>
-        <div className="p-3 space-y-1.5">
+      <XunleiSectionPanel badge="四、綜合分析與判斷">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {data.analysis_points.map((pt, idx) => (
-            <div key={idx} className="flex items-start gap-2 text-[13.5px] font-bold leading-snug">
-              <span
-                className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0"
-                style={{ background: isLight ? '#1d4ed8' : '#facc15' }}
-              />
+            <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', fontSize: '23px', fontWeight: 700, lineHeight: 1.48, color: 'var(--xl-text-primary)' }}>
+              <span className="xl-square-bullet" />
               <span>{pt}</span>
             </div>
           ))}
           {data.headline_tip && (
-            <div
-              className="mt-2 rounded-lg px-3 py-1.5 text-center text-[15px] font-black tracking-wide"
-              style={{
-                background: isLight ? '#fef08a' : '#facc15',
-                color: '#0f172a'
-              }}
-            >
+            <div className="xl-yellow-bar" style={{ marginTop: '4px' }}>
               {data.headline_tip}
             </div>
           )}
         </div>
-      </div>
+      </XunleiSectionPanel>
 
-      {/* 頁尾來源與落款 */}
-      <div className="mt-2.5 flex items-center justify-between gap-2">
-        <div className="text-[10px] font-medium leading-tight" style={{ color: isLight ? '#475569' : '#94a3b8' }}>
-          {data.source_note}
-        </div>
-        {showFooter && footerText.trim() && (
-          <div
-            className="text-[15px] font-black italic tracking-wide shrink-0 px-2.5 py-0.5 rounded"
-            style={{
-              color: isLight ? '#b91c1c' : '#ffffff',
-              background: isLight ? 'transparent' : '#1e3a8a',
-              border: isLight ? 'none' : '1px solid #38bdf8'
-            }}
-          >
-            {footerText}
-          </div>
-        )}
-      </div>
-    </div>
+      <XunleiCardFooter
+        sourceText="資料來源：Open-Meteo（新竹湖口／桃園觀音實測預報）、中央氣象署公開基準"
+        footerText={footerText}
+        showFooter={showFooter}
+      />
+    </article>
   );
 };

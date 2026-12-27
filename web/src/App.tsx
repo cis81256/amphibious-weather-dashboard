@@ -5,7 +5,6 @@ import {
   BookOpenCheck,
   CalendarClock,
   Globe2,
-  ImageDown,
   Monitor,
   Radar,
   Smartphone
@@ -31,9 +30,8 @@ import { ForecastHeatmap } from './components/ForecastHeatmap';
 import { InteractiveControlsBar } from './components/InteractiveControlsBar';
 import { RulesModal } from './components/RulesModal';
 import { OsintDashboardView, type OsintTab } from './osint/OsintDashboardView';
-import { DailyCardsStudio } from './cards/DailyCardsStudio';
 
-type MainTab = OsintTab | 'coast21' | 'cards';
+type MainTab = OsintTab | 'coast21';
 
 const MAIN_TABS: Array<{
   id: MainTab;
@@ -45,7 +43,6 @@ const MAIN_TABS: Array<{
   { id: 'windows', desktopLabel: '防衛警戒時段', mobileLabel: '警戒地圖', Icon: CalendarClock },
   { id: 'ledger', desktopLabel: '共軍動態紀錄', mobileLabel: '動態紀錄', Icon: BarChart3 },
   { id: 'coast21', desktopLabel: '北臺 21 段精算', mobileLabel: '21段精算', Icon: Radar },
-  { id: 'cards', desktopLabel: '每日圖卡', mobileLabel: '每日圖卡', Icon: ImageDown },
   { id: 'intel', desktopLabel: '兵力與判讀說明', mobileLabel: '判讀說明', Icon: BookOpenCheck }
 ];
 
@@ -71,7 +68,7 @@ function readInitialTab(): MainTab {
   if (typeof window === 'undefined') return 'overview';
   const hash = window.location.hash.replace('#', '');
   if (hash === 'amphibious' || hash === 'coast21') return 'coast21';
-  if (hash === 'windows' || hash === 'ledger' || hash === 'cards' || hash === 'intel') return hash;
+  if (hash === 'windows' || hash === 'ledger' || hash === 'intel') return hash;
   return 'overview';
 }
 
@@ -393,7 +390,7 @@ export default function App() {
       data-export-ignore="true"
       aria-label="手機 App 分頁導覽"
     >
-      <div className="grid grid-cols-6 gap-0.5 text-[10px] font-bold">
+      <div className="grid grid-cols-5 gap-1 text-[11px] font-bold">
         {MAIN_TABS.map(({ id, mobileLabel, Icon }) => {
           const active = activeTab === id;
           return (
@@ -415,18 +412,7 @@ export default function App() {
     </nav>
   );
 
-  // 分頁 5：每日圖卡產製中心（新竹湖口天氣／國際軍事新聞／共情敵情研析）
-  if (activeTab === 'cards') {
-    return (
-      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] print:bg-white print:pb-0 pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-6">
-        {topNavBar}
-        <DailyCardsStudio />
-        {mobileBottomBar}
-      </div>
-    );
-  }
-
-  // 分頁 1 / 2 / 3 / 6：由 OsintDashboardView 依目前分頁呈現對應模組
+  // 分頁 1 / 2 / 3 / 5：由 OsintDashboardView 依目前分頁呈現對應模組
   if (activeTab !== 'coast21') {
     return (
       <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-clip bg-[#060b14] print:bg-white print:pb-0 pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:pb-6">

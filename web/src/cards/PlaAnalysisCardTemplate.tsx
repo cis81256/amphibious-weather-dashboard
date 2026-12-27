@@ -1,259 +1,189 @@
 import React from 'react';
-import { AlertTriangle, FileSearch, Newspaper, Shield } from 'lucide-react';
-import type { CardTheme, PlaAnalysisCardData } from './types';
+import type { CandidateNewsItem, PlaAnalysisCardData } from './types';
+import { XunleiCardFooter, XunleiCardHeader, XunleiSectionPanel } from './CardChrome';
+import { dedupeAndFillNews, formatRocDateBadge } from './newsUtils';
 
 interface PlaAnalysisCardTemplateProps {
   data: PlaAnalysisCardData;
-  theme: CardTheme;
+  candidatePool?: CandidateNewsItem[];
   footerText: string;
   showFooter: boolean;
 }
 
 export const PlaAnalysisCardTemplate: React.FC<PlaAnalysisCardTemplateProps> = ({
   data,
-  theme,
+  candidatePool,
   footerText,
   showFooter
 }) => {
-  const isLight = theme === 'light';
   const latest = data.latest_mnd;
-
-  const boxStyle: React.CSSProperties = {
-    border: isLight ? '2px solid #991b1b' : '1.5px solid #ef4444',
-    background: isLight ? '#ffffff' : 'rgba(13, 21, 38, 0.92)'
-  };
-
-  const headBarStyle: React.CSSProperties = {
-    background: isLight ? '#991b1b' : '#b91c1c',
-    color: '#ffffff'
-  };
+  const wdMatch = data.topic_subtitle.match(/\(([^)]+)\)/);
+  const dateBadge = formatRocDateBadge(data.roc_date, wdMatch?.[1]);
+  const publicNews = dedupeAndFillNews(data.public_news, candidatePool || [], 3, []);
 
   return (
-    <div
-      style={{
-        width: '540px',
-        fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif',
-        background: isLight
-          ? '#ffffff'
-          : 'linear-gradient(180deg, #090e1c 0%, #12182d 55%, #070b15 100%)',
-        color: isLight ? '#0f172a' : '#f8fafc',
-        border: isLight ? '4px solid #991b1b' : '3px solid #ef4444',
-        borderRadius: '14px',
-        padding: '15px 17px 14px',
-        boxSizing: 'border-box'
-      }}
-    >
-      {/* 頁首：敵情研究 ＋ 民國日期 ＋ 專題主副標 */}
-      <div className="pb-2" style={{ borderBottom: isLight ? '3px solid #991b1b' : '2px solid #ef4444' }}>
-        <div className="flex items-center justify-between text-[13px] font-black">
-          <span
-            className="px-2 py-0.5 rounded"
-            style={{
-              background: isLight ? '#fef2f2' : '#7f1d1d',
-              color: isLight ? '#991b1b' : '#fecaca',
-              border: '1px solid #dc2626'
-            }}
-          >
-            敵情研究・公開共情研析
-          </span>
-          <span className="font-mono-num" style={{ color: isLight ? '#1e293b' : '#e2e8f0' }}>
-            {data.roc_date}
-          </span>
-        </div>
-        <h1
-          className="text-[26px] font-black text-center leading-tight mt-2"
-          style={{ color: isLight ? '#7f1d1d' : '#ffffff' }}
-        >
-          {data.topic_title}
-        </h1>
-        <div
-          className="text-[13px] font-bold text-center mt-0.5"
-          style={{ color: isLight ? '#334155' : '#fca5a5' }}
-        >
-          {data.topic_subtitle}
-        </div>
-      </div>
+    <article className="xl-canvas">
+      <XunleiCardHeader
+        kicker={`敵情研究專題・${data.topic_subtitle}`}
+        title={data.topic_title}
+        dateBadge={dateBadge}
+        titleFontSize={44}
+      />
 
       {/* 一、國防部公布最新動態（已確認事實 ＋ 大字數據卡） */}
-      <div className="mt-3 rounded-xl overflow-hidden" style={boxStyle}>
-        <div className="px-3 py-1 text-[14px] font-black flex items-center gap-1.5" style={headBarStyle}>
-          <Shield className="w-4 h-4 shrink-0" /> 國防部公布最新動態（已確認公開事實）
-        </div>
-        <div className="p-2.5 grid grid-cols-12 gap-2.5 items-center">
-          <div className="col-span-7 space-y-1.5 text-[12.5px] font-medium leading-snug">
-            {data.facts.map((f, idx) => (
-              <div key={idx} className="flex items-start gap-1.5">
-                <span
-                  className="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                  style={{ background: isLight ? '#1d4ed8' : '#38bdf8' }}
-                />
-                <span>{f}</span>
+      <XunleiSectionPanel badge="一、國防部公布最新動態" meta="已確認公開事實">
+        <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: '22px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>
+            {data.facts.map((fact, idx) => (
+              <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '21px', lineHeight: 1.46, color: 'var(--xl-text-primary)' }}>
+                <span className="xl-square-bullet" />
+                <span>{fact}</span>
               </div>
             ))}
           </div>
 
-          <div className="col-span-5 space-y-1.5 text-center">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', textAlign: 'center' }}>
             <div
-              className="rounded-lg py-1.5 px-2"
               style={{
-                background: isLight ? '#fef2f2' : '#450a0a',
-                border: '1.5px solid #dc2626'
+                background: 'rgba(200, 30, 43, 0.2)',
+                border: '2px solid var(--xl-alert-red)',
+                borderRadius: '8px',
+                padding: '16px 14px'
               }}
             >
-              <div className="font-mono-num text-[26px] font-black leading-none" style={{ color: isLight ? '#991b1b' : '#fca5a5' }}>
-                {latest?.aircraft ?? 0}<span className="text-[13px] ml-0.5">架次</span>
+              <div className="xl-tabular" style={{ display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: '6px' }}>
+                <span style={{ fontSize: '54px', fontWeight: 900, lineHeight: 1, color: 'var(--xl-accent-yellow)' }}>
+                  {latest?.aircraft ?? 0}
+                </span>
+                <span style={{ fontSize: '24px', fontWeight: 800, color: '#F8FAFC' }}>架次</span>
               </div>
-              <div className="text-[11px] font-bold mt-0.5" style={{ color: isLight ? '#7f1d1d' : '#fecaca' }}>
-                最新 06:00 共機（近7日 {data.cur7.aircraft_sum}）
+              <div className="xl-tabular" style={{ fontSize: '18px', fontWeight: 700, color: '#fecaca', marginTop: '6px' }}>
+                最新 06:00 共機（近 7 日累計 {data.cur7.aircraft_sum}）
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div
-                className="rounded-lg py-1.5 px-1"
                 style={{
-                  background: isLight ? '#eff6ff' : '#0f294d',
-                  border: isLight ? '1.5px solid #2563eb' : '1px solid #38bdf8'
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '12px 10px'
                 }}
               >
-                <div className="font-mono-num text-[20px] font-black leading-none" style={{ color: isLight ? '#1e3a8a' : '#7dd3fc' }}>
+                <div className="xl-tabular" style={{ fontSize: '38px', fontWeight: 900, lineHeight: 1.05, color: '#38bdf8' }}>
                   {latest?.ships ?? 0}
                 </div>
-                <div className="text-[10px] font-bold mt-0.5">共艦（艘次）</div>
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-secondary)', marginTop: '4px' }}>
+                  共艦（艘次）
+                </div>
               </div>
               <div
-                className="rounded-lg py-1.5 px-1"
                 style={{
-                  background: isLight ? '#fffbeb' : '#3b2406',
-                  border: isLight ? '1.5px solid #d97706' : '1px solid #f59e0b'
+                  background: 'var(--xl-panel-bg-deep)',
+                  border: '1px solid var(--xl-panel-border)',
+                  borderRadius: '8px',
+                  padding: '12px 10px'
                 }}
               >
-                <div className="font-mono-num text-[20px] font-black leading-none" style={{ color: isLight ? '#92400e' : '#fde047' }}>
+                <div className="xl-tabular" style={{ fontSize: '38px', fontWeight: 900, lineHeight: 1.05, color: 'var(--xl-accent-yellow)' }}>
                   {latest?.official_vessels ?? 0}
                 </div>
-                <div className="text-[10px] font-bold mt-0.5">公務船（艘次）</div>
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--xl-text-secondary)', marginTop: '4px' }}>
+                  公務船（艘次）
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </XunleiSectionPanel>
 
-      {/* 二、近期高架次／專案動態比較表 */}
-      <div className="mt-2.5 rounded-xl overflow-hidden" style={boxStyle}>
-        <div className="px-3 py-1 text-[14px] font-black flex items-center justify-between" style={headBarStyle}>
-          <span className="flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4 shrink-0" /> 近 30 日重點通報比較（警戒線 &gt;{data.air_upper_fence} 架次）
-          </span>
-        </div>
-        <div className="p-2.5">
-          <table className="w-full text-[12px] border-collapse">
-            <thead>
-              <tr
-                style={{
-                  background: isLight ? '#fee2e2' : '#450a0a',
-                  color: isLight ? '#7f1d1d' : '#fecaca'
-                }}
-              >
-                <th className="py-1 px-1.5 border font-black text-center" style={{ borderColor: isLight ? '#fca5a5' : '#991b1b' }}>日期</th>
-                <th className="py-1 px-1.5 border font-black text-center" style={{ borderColor: isLight ? '#fca5a5' : '#991b1b' }}>共機</th>
-                <th className="py-1 px-1.5 border font-black text-center" style={{ borderColor: isLight ? '#fca5a5' : '#991b1b' }}>共艦／公務</th>
-                <th className="py-1 px-1.5 border font-black text-left" style={{ borderColor: isLight ? '#fca5a5' : '#991b1b' }}>性質與空域摘要</th>
+      {/* 二、近 30 日重點通報比較 */}
+      <XunleiSectionPanel badge="二、近 30 日重點通報比較" meta={`30 日警戒線 > ${data.air_upper_fence} 架次`}>
+        <table
+          className="xl-tabular"
+          style={{
+            width: '100%',
+            borderCollapse: 'collapse',
+            border: '1.5px solid var(--xl-panel-border)',
+            background: 'var(--xl-panel-bg-deep)',
+            fontSize: '20px'
+          }}
+        >
+          <thead>
+            <tr style={{ background: 'rgba(42, 75, 124, 0.55)', color: 'var(--xl-text-primary)' }}>
+              <th style={{ padding: '10px 12px', border: '1px solid var(--xl-panel-border)', fontWeight: 900, width: '11%' }}>日期</th>
+              <th style={{ padding: '10px 12px', border: '1px solid var(--xl-panel-border)', fontWeight: 900, width: '11%' }}>共機</th>
+              <th style={{ padding: '10px 12px', border: '1px solid var(--xl-panel-border)', fontWeight: 900, width: '16%' }}>共艦／公務</th>
+              <th style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 900, textAlign: 'left' }}>性質與空域摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.notable_table.slice(0, 4).map((row) => (
+              <tr key={row.date}>
+                <td style={{ padding: '10px 12px', border: '1px solid var(--xl-panel-border)', textAlign: 'center', fontWeight: 700, color: 'var(--xl-text-secondary)', whiteSpace: 'nowrap' }}>
+                  {row.date}
+                </td>
+                <td
+                  style={{
+                    padding: '10px 12px',
+                    border: '1px solid var(--xl-panel-border)',
+                    textAlign: 'center',
+                    fontWeight: 900,
+                    color: row.aircraft > data.air_upper_fence ? '#f87171' : 'var(--xl-text-primary)',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {row.aircraft}
+                </td>
+                <td style={{ padding: '10px 12px', border: '1px solid var(--xl-panel-border)', textAlign: 'center', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  {row.ships}／{row.official_vessels}
+                </td>
+                <td style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontSize: '19px', lineHeight: 1.4, color: 'var(--xl-text-secondary)' }}>
+                  <strong style={{ color: 'var(--xl-accent-yellow)' }}>[{row.tag}]</strong> {row.adiz_short}
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {data.notable_table.slice(0, 4).map((row) => (
-                <tr key={row.date} style={{ background: isLight ? '#ffffff' : '#0b1426' }}>
-                  <td className="py-1 px-1.5 border font-mono-num font-bold text-center whitespace-nowrap" style={{ borderColor: isLight ? '#fecaca' : '#334155' }}>
-                    {row.date}
-                  </td>
-                  <td
-                    className="py-1 px-1.5 border font-mono-num font-black text-center whitespace-nowrap"
-                    style={{
-                      borderColor: isLight ? '#fecaca' : '#334155',
-                      color: row.aircraft > data.air_upper_fence ? '#dc2626' : undefined
-                    }}
-                  >
-                    {row.aircraft}
-                  </td>
-                  <td className="py-1 px-1.5 border font-mono-num font-bold text-center whitespace-nowrap" style={{ borderColor: isLight ? '#fecaca' : '#334155' }}>
-                    {row.ships}／{row.official_vessels}
-                  </td>
-                  <td className="py-1 px-1.5 border text-[11px] leading-tight" style={{ borderColor: isLight ? '#fecaca' : '#334155' }}>
-                    <strong style={{ color: isLight ? '#991b1b' : '#fca5a5' }}>[{row.tag}]</strong> {row.adiz_short}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+            ))}
+          </tbody>
+        </table>
+      </XunleiSectionPanel>
 
-      {/* 三、近期解放軍公開新聞動態 */}
-      <div className="mt-2.5 rounded-xl overflow-hidden" style={boxStyle}>
-        <div className="px-3 py-1 text-[14px] font-black flex items-center gap-1.5" style={headBarStyle}>
-          <Newspaper className="w-4 h-4 shrink-0" /> 解放軍近期公開新聞動態（公開來源彙整）
-        </div>
-        <div className="p-2.5 space-y-1.5">
-          {data.public_news.slice(0, 3).map((item, idx) => (
-            <div key={idx} className="flex items-start gap-1.5 leading-snug">
-              <span
-                className="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                style={{ background: isLight ? '#991b1b' : '#f87171' }}
-              />
-              <div className="min-w-0">
-                <div className="text-[13px] font-black" style={{ color: isLight ? '#7f1d1d' : '#fde047' }}>
+      {/* 三、解放軍近期公開新聞動態 */}
+      <XunleiSectionPanel badge="三、解放軍近期公開動態" meta="公開來源彙整">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+          {publicNews.map((item, idx) => (
+            <div key={`${item.title}-${idx}`} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+              <span className="xl-square-bullet" />
+              <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, lineHeight: 1.32, color: 'var(--xl-accent-yellow)' }}>
                   {item.title}
                 </div>
-                <div className="text-[12px] font-medium" style={{ color: isLight ? '#1e293b' : '#e2e8f0' }}>
+                <div style={{ fontSize: '20px', fontWeight: 500, lineHeight: 1.46, color: 'var(--xl-text-secondary)', marginTop: '4px' }}>
                   {item.body}
                 </div>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </XunleiSectionPanel>
 
       {/* 四、情報研析｜與已確認事實分列 */}
-      <div className="mt-2.5 rounded-xl overflow-hidden" style={boxStyle}>
-        <div className="px-3 py-1 text-[14px] font-black flex items-center gap-1.5" style={headBarStyle}>
-          <FileSearch className="w-4 h-4 shrink-0" /> 情報研析｜與已確認事實分列
-        </div>
-        <div className="p-2.5 space-y-1.5 text-[12.5px] font-medium leading-snug">
+      <XunleiSectionPanel badge="四、情報研析" meta="與已確認事實分列">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>
           {data.analysis.map((line, idx) => (
-            <div key={idx} className="flex items-start gap-1.5">
-              <span
-                className="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                style={{ background: isLight ? '#1d4ed8' : '#facc15' }}
-              />
+            <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', fontSize: '21px', fontWeight: 500, lineHeight: 1.48, color: 'var(--xl-text-primary)' }}>
+              <span className="xl-square-bullet" />
               <span>{line}</span>
             </div>
           ))}
         </div>
-      </div>
+      </XunleiSectionPanel>
 
-      {/* 頁尾公開來源清單與落款 */}
-      <div
-        className="mt-2.5 pt-2 flex items-end justify-between gap-2"
-        style={{ borderTop: isLight ? '1.5px solid #fca5a5' : '1px solid #475569' }}
-      >
-        <div className="text-[10px] leading-snug space-y-0.5" style={{ color: isLight ? '#475569' : '#94a3b8' }}>
-          {data.sources_list.map((src, i) => (
-            <div key={i}>• {src}</div>
-          ))}
-        </div>
-        {showFooter && footerText.trim() && (
-          <div
-            className="text-[15px] font-black italic tracking-wide shrink-0 px-2.5 py-0.5 rounded"
-            style={{
-              color: isLight ? '#991b1b' : '#ffffff',
-              background: isLight ? '#fef2f2' : '#991b1b',
-              border: '1px solid #dc2626'
-            }}
-          >
-            {footerText}
-          </div>
-        )}
-      </div>
-    </div>
+      <XunleiCardFooter
+        sourceText="公開來源：中華民國國防部官網、解放軍及印太防務公開新聞彙整（非機密情資）"
+        footerText={footerText}
+        showFooter={showFooter}
+      />
+    </article>
   );
 };
