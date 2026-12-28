@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T02:07:09+08:00",
-  "display_time": "2026-12-28 02:07 UTC+8",
+  "generated_at": "2026-12-28T09:36:23+08:00",
+  "display_time": "2026-12-28 09:36 UTC+8",
   "roc_date": "115.12.28.",
   "roc_date_with_day": "115.12.28.(一)",
   "month_day_label": "12月28日(一)",
@@ -14,11 +14,11 @@
     "condition": "陰天",
     "temp_min": 11,
     "temp_max": 20,
-    "apparent_min": 6,
+    "apparent_min": 7,
     "apparent_max": 18,
     "wind_text": "東北 4級",
-    "wind_ms": 6,
-    "rain_prob_pct": 2,
+    "wind_ms": 6.4,
+    "rain_prob_pct": 6,
     "humidity_pct": 64,
     "heat_danger": {
       "index": 26,
@@ -45,7 +45,7 @@
         "weekday": "一",
         "temp_min": 11,
         "temp_max": 20,
-        "rain_prob": 2,
+        "rain_prob": 6,
         "rain_mm": 0,
         "weather_label": "陰天"
       },
@@ -53,20 +53,20 @@
         "date": "2026-12-29",
         "label": "12/29",
         "weekday": "二",
-        "temp_min": 13,
-        "temp_max": 20,
-        "rain_prob": 53,
-        "rain_mm": 2.3,
-        "weather_label": "毛毛雨"
+        "temp_min": 14,
+        "temp_max": 21,
+        "rain_prob": 75,
+        "rain_mm": 5.6,
+        "weather_label": "陣毛毛雨"
       },
       {
         "date": "2026-12-30",
         "label": "12/30",
         "weekday": "三",
-        "temp_min": 17,
+        "temp_min": 16,
         "temp_max": 22,
-        "rain_prob": 29,
-        "rain_mm": 0.4,
+        "rain_prob": 41,
+        "rain_mm": 0.2,
         "weather_label": "微毛毛雨"
       },
       {
@@ -74,10 +74,10 @@
         "label": "12/31",
         "weekday": "四",
         "temp_min": 16,
-        "temp_max": 22,
-        "rain_prob": 59,
-        "rain_mm": 2.4,
-        "weather_label": "毛毛雨"
+        "temp_max": 23,
+        "rain_prob": 50,
+        "rain_mm": 0,
+        "weather_label": "有霧"
       },
       {
         "date": "2027-01-01",
@@ -85,24 +85,24 @@
         "weekday": "五",
         "temp_min": 13,
         "temp_max": 18,
-        "rain_prob": 60,
-        "rain_mm": 0.9,
-        "weather_label": "微毛毛雨"
+        "rain_prob": 42,
+        "rain_mm": 0,
+        "weather_label": "陰天"
       },
       {
         "date": "2027-01-02",
         "label": "1/2",
         "weekday": "六",
         "temp_min": 13,
-        "temp_max": 17,
-        "rain_prob": 18,
-        "rain_mm": 0,
-        "weather_label": "陰天"
+        "temp_max": 18,
+        "rain_prob": 39,
+        "rain_mm": 0.6,
+        "weather_label": "微毛毛雨"
       }
     ],
     "analysis_points": [
-      "今（28）日新竹湖口地區陰天，氣溫 11～20°C（體感 6～18°C），日夜溫差偏大，早晚請注意保暖。",
-      "未來一週以 12/29(二)、12/31(四)、1/1(五) 水氣偏多、降雨機率較高（最高 60%），戶外訓練請預作防雨準備。",
+      "今（28）日新竹湖口地區陰天，氣溫 11～20°C（體感 7～18°C），日夜溫差偏大，早晚請注意保暖。",
+      "未來一週以 12/29(二)、12/31(四) 水氣偏多、降雨機率較高（最高 75%），戶外訓練請預作防雨準備。",
       "受冷空氣影響，12/28(一)前後清晨低溫下探 11°C；本日桃園觀音日照潮汐重疊時段為「無」。"
     ],
     "headline_tip": "早晚注意保暖｜12/28前後低溫下探 11°C",
@@ -113,22 +113,22 @@
     "date_range_label": "新聞彙整截至 12月28日(一)",
     "intl_items": [
       {
-        "title": "俄烏持續互襲 烏鄰國通報領空遭無人機入侵",
-        "body": "12/27 俄烏持續互襲 烏鄰國通報領空遭無人機入侵。（來源：大紀元）",
-        "source": "大紀元",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Yb1FVaFZ0cjYycERNelgtZlFmUUd3M0dQNjJSeUtjbHp2OENoUnBlaEt6d2VlVFh0aXhqS2VXU2V2dnd5eEJFYzNJcVpxWG5na3hIbXYtaHVWeVRsblQwOUtB0gFnQVVfeXFMTjlRUzNFZEVpTFJyVDhVSElmR2d4cktia1JLY0xvZUVsZkhrNXlHT3FpTC1LVlY5SUk1SEwzWDNMMEhHOU1Cc1BXN05WYjRKSWpobTVSNi1MN3FwNkwxdmNoV3dId3JRcw?oc=5"
+        "title": "烏克蘭首度全採國造飛彈越境打擊 重創俄…",
+        "body": "12/28 烏克蘭首度全採國造飛彈越境打擊 重創俄羅斯軍工電子廠 - 商傳媒。（來源：商傳媒 - SUN MEDIA）",
+        "source": "商傳媒 - SUN MEDIA",
+        "url": "https://news.google.com/rss/articles/CBMikwNBVV95cUxPbFgzUUxpYVQ2SUd5RllfWDdpVUt3STBOTFU3TlltRWdXeUIwaGV2NDVEN0dxU2JiZHQ3N2YzakRoYUwwNXFhWlFhaHJPMjNja2oydWx3cllYN0JENS1kdE1sUFE5Z3VISjFyWHBWbV90M3N5Umdvbmp0cVQydk5BVHNLQnZoQXYzanBGaDlza19uWXUxSDZRZzI1NW93alVfQkcyd1AtMFAwNjZoVEZfQTI3YTZWbENoR0tLdFRVc0c5ZUUzNldxWDlSeVh2ZEkxcFFrRTMwcU5XN1pJY2FNSEJXZVBBSm55VzVWWUpIckFqY2dlUUZieDFTRkdYcmtCVlMzaFl4RC1HcWZ4VHd1UnBRSGFlZmR3QUwyWFMzUE80YlBfYlYzY3c3X2VYMXczOTBHTm9TUENfUW9kUm1jelE1OFFHLWEzQ0VyX1dkdDRGOFhvaVU2UGtGZEFUWGVTeDlRWkdOVVIzOEVVS2V4VVZ4NVpYNFBnWDZZaHZFTE5RX25TelpRTXd4R3ZSUU9nUXJV?oc=5"
       },
       {
-        "title": "耶誕停火結束1小時...俄飛彈襲烏克蘭…",
-        "body": "12/27 耶誕停火結束1小時...俄飛彈襲烏克蘭基輔釀1死。（來源：華視新聞網）",
-        "source": "華視新聞網",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ObUZMcTVqci1fcWpBcm5BMzFEV1Y5OTBmQTQxMGprSURQTUtFaHk5Zl81YnZSUnVWallyYWNpOE5NM2ptd013dzVOdkZDNHlLeUhyTzZHSUJZaWRNblIxVHRzNlpGcnoxcnVjQWdsOEJRRFEwQWJKaw?oc=5"
+        "title": "烏克蘭首度全動用國產彈道飛彈襲俄境 命…",
+        "body": "12/28 烏克蘭首度全動用國產彈道飛彈襲俄境 命中飛彈零件廠 免受盟邦限制。（來源：自由時報）",
+        "source": "自由時報",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9IVW5IX2ROeFFZcVJhNnQzdUlUSjVTdmlfc0xnQ2tUQVdOUVd3aVlJMVBmcnY1S3JNT1BTbnRnUk5INHZ6M3k3Y19TMjJSSWNuZUIwNkdpOTF2ek1WamhWQzh3VVo5UdIBa0FVX3lxTE5qeUU5TDRTa1FpckZTaUJPc2Q1VHM2VXl4TmtyN2puVjA5U3VzSjVPM3lEN190SmpSNGdrM19nUUpXc0Q2Rk1XWVhFNmdPNmFrbW9xalZxSXZHTlhTSGl0NGlOTjcxY2lfVHZv?oc=5"
       },
       {
-        "title": "烏克蘭首度全用國產飛彈 深入俄境內轟炸…",
-        "body": "12/27 烏克蘭首度全用國產飛彈 深入俄境內轟炸軍工廠。（來源：民視新聞網）",
-        "source": "民視新聞網",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0zdzd6c0s3UVFfeXE2eE5tVzNwMlM0OTFvV19RN0o5SDQwczhsTklBWkZ3cGEtdnBLSjFOVEhkMzRkZkdxalhoMVNQWjNLQlpvZVFYZjNvN09odUw2NlNQOA?oc=5"
+        "title": "烏克蘭首度動用自製彈道飛彈深入俄境攻擊…",
+        "body": "12/28 烏克蘭首度動用自製彈道飛彈深入俄境攻擊 FP-7射程200公里更難攔截。（來源：上報Up Media）",
+        "source": "上報Up Media",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tazl4TlZvMFZ4V1A4b1A1ZU5ZQ0FsaDRQQ0dNOFRSend5b1lJWWFYemNlM2lhOXkwaDhtZHpxajNLbzRpVVZ5VHV4QU1FQndDYUdFWno4YmZLclNBVWlHSlZCS19acUE?oc=5"
       }
     ],
     "indopac_items": [
@@ -139,16 +139,16 @@
         "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOQ2t4U3BCUk9XeVBJeU4tc212RTgzQW5nZXd1d3N3LWFKM3ZGQlI3NzRtd1lDREdrN1ZsTVFZa3Z2X2xEZjZfVDRhRHZEQjlfbWVxWU9kWllpT1dLdnFha2F6SDZYYUFrWnVaYXdMNXk2Tl9NTEdyWDNJVHlWUG9fNzZLOFgwM0ZYS1VlNEZHbFA1cllXdXNGOUpnUlBZUUduSmFveWZ5c3RVN0pvVDlydldGUGlYd2N6V1d5ZEItYzFETzZZQlNEY1ByX0VqYWw2elNFYmhVYlZyTkZWSjdjeTd5dVVNb3Y1Vi1FbzhUVFJQdGVxQVBKZS1qVTBJNXV2ZUs0NEFLWmNQUWpCaFZmbHV0cDF5a1gwRU9sb3lXRjlGNE0zeW9UWHE5WkNwYW15STlCRTNja0YxbFQ0clRDLXFCSGI2RlhFdjQtUFl6dTlGdE0?oc=5"
       },
       {
-        "title": "從送便當到抬棺材！大陸無人機玩出新高度…",
-        "body": "12/27 從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶。（來源：Yahoo新聞）",
-        "source": "Yahoo新聞",
-        "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPUGpEMll0NXNqZC1MZW9Kc2R3RmMxblVkUmZFbWN2bFJzQXJyMzJIYkZKUDM4TERkX1l0Ull1M0hsbmNnMElqVDJCdG1wTnBUNDZKYkFSanVQa2tyNUt1TDZ6YUVuUXV6Q1d1U2ZqNDNVMmhjcFlxTlpuYU5kR1NNYUcwcjNZalBITDVoRVhTNTJxTkV2Ml9vNUY5T09sWC1SbmxEX2M0UkhXaTR1U1E2c3IzTUs1cjRrVTYwTkppZzBHT2EwU2dEOFAwbXJldDN5aHBGVkNCVENXdnNOdi15bUpqRkJ0Ml9ZRkF5eU9GVThZT3otbTRWVng3R1g4ai1oY2ttYVBacjBQTUhDSEwwbnhaUXR3UnFfbU5iVW5QS0Q2M0otY3lVREZRZ0Z2ejFZT29IeExqZExPeE8yTmVkQnpNRlcwd1JlRVZfOUk4UE10YkxPdU9VUFJFeXo1dm5rNTVod01TYnFpb0JGd0oxc25SZldyYlFIeWVYcFczZ3A5cnNyR25jQUtWdjdMTm9ZWHhYajhOcmkzR3VzZjJPbEtITVFvcWZOdnE0cEo2amFSUQ?oc=5"
-      },
-      {
         "title": "WSJ：解放軍穿越日本諸島海域10年暴…",
         "body": "12/27 WSJ：解放軍穿越日本諸島海域10年暴增7倍 拒止第二島鏈美軍成常態演練 | 太報。（來源：LINE TODAY）",
         "source": "LINE TODAY",
         "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE02cnRJOE10MF9nd3RIR1ZXZjJpSzBrWWMxOEpUNUJVY05xaEJlRUplWEpobjliNmd0VFlmMWE1Uk9sek1MNUlDR0w3aW9LUXR3NklmYzdyZFpfWU5QWjJ0TGJVRUVUYjQyajloWEozalE?oc=5"
+      },
+      {
+        "title": "從送便當到抬棺材！大陸無人機玩出新高度…",
+        "body": "12/27 從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶。（來源：Yahoo新聞）",
+        "source": "Yahoo新聞",
+        "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPUGpEMll0NXNqZC1MZW9Kc2R3RmMxblVkUmZFbWN2bFJzQXJyMzJIYkZKUDM4TERkX1l0Ull1M0hsbmNnMElqVDJCdG1wTnBUNDZKYkFSanVQa2tyNUt1TDZ6YUVuUXV6Q1d1U2ZqNDNVMmhjcFlxTlpuYU5kR1NNYUcwcjNZalBITDVoRVhTNTJxTkV2Ml9vNUY5T09sWC1SbmxEX2M0UkhXaTR1U1E2c3IzTUs1cjRrVTYwTkppZzBHT2EwU2dEOFAwbXJldDN5aHBGVkNCVENXdnNOdi15bUpqRkJ0Ml9ZRkF5eU9GVThZT3otbTRWVng3R1g4ai1oY2ttYVBacjBQTUhDSEwwbnhaUXR3UnFfbU5iVW5QS0Q2M0otY3lVREZRZ0Z2ejFZT29IeExqZExPeE8yTmVkQnpNRlcwd1JlRVZfOUk4UE10YkxPdU9VUFJFeXo1dm5rNTVod01TYnFpb0JGd0oxc25SZldyYlFIeWVYcFczZ3A5cnNyR25jQUtWdjdMTm9ZWHhYajhOcmkzR3VzZjJPbEtITVFvcWZOdnE0cEo2amFSUQ?oc=5"
       }
     ],
     "strait_items": [
@@ -167,6 +167,14 @@
     ],
     "mnd_recent_3d": [
       {
+        "date": "12/28",
+        "interval": "12/27 06:00–12/28 06:00",
+        "aircraft": 0,
+        "ships": 6,
+        "official_vessels": 0,
+        "tag": "未偵獲共機"
+      },
+      {
         "date": "12/27",
         "interval": "12/26 06:00–12/27 06:00",
         "aircraft": 0,
@@ -181,14 +189,6 @@
         "ships": 5,
         "official_vessels": 4,
         "tag": ""
-      },
-      {
-        "date": "12/25",
-        "interval": "12/24 06:00–12/25 06:00",
-        "aircraft": 7,
-        "ships": 8,
-        "official_vessels": 5,
-        "tag": ""
       }
     ],
     "analysis": [
@@ -202,7 +202,7 @@
       },
       {
         "region": "臺海局勢",
-        "text": "國防部近 7 日累計偵獲共機 57 架次、共艦 41 艘次、公務船 19 艘次；須持續關注活動頻率，但單日數字尚不足以判定即將衝突。"
+        "text": "國防部近 7 日累計偵獲共機 57 架次、共艦 42 艘次、公務船 18 艘次；須持續關注活動頻率，但單日數字尚不足以判定即將衝突。"
       }
     ],
     "judgment": "國際安全局勢持續緊繃，臺海應密切關注共軍活動頻率及區域安全政策變化。",
@@ -213,17 +213,17 @@
     "topic_title": "共軍近期動態與公開共情研析",
     "topic_subtitle": "國防部公告 × 解放軍公開新聞彙整（截至 12月28日(一)）",
     "latest_mnd": {
-      "date": "2026-12-27",
-      "interval": "12/26 06:00–12/27 06:00",
+      "date": "2026-12-28",
+      "interval": "12/27 06:00–12/28 06:00",
       "aircraft": 0,
-      "ships": 5,
-      "official_vessels": 3,
+      "ships": 6,
+      "official_vessels": 0,
       "adiz_text": "未偵獲共機（國防部明確公布為 0 架次，無航跡圖）",
-      "raw_summary": "迄0600時止，偵獲共艦5艘及公務船3艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
+      "raw_summary": "迄0600時止，偵獲共艦6艘，持續在臺海周邊活動。國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處。",
       "event_tag": "未偵獲共機",
       "verification_status": "official_verified",
       "source_label": "國防部即時軍事動態",
-      "source_url": "https://www.mnd.gov.tw/news/plaact/88578",
+      "source_url": "https://www.mnd.gov.tw/news/plaact/88580",
       "is_aircraft_anomaly": false,
       "is_ship_anomaly": false
     },
@@ -231,14 +231,14 @@
       "days": 7,
       "aircraft_sum": 57,
       "aircraft_avg": 8.1,
-      "ships_sum": 41,
-      "ships_avg": 5.9,
-      "official_vessels_sum": 19,
-      "official_vessels_avg": 2.7,
+      "ships_sum": 42,
+      "ships_avg": 6,
+      "official_vessels_sum": 18,
+      "official_vessels_avg": 2.6,
       "zero_aircraft_days": 2,
       "max_single_day_aircraft": 23
     },
-    "air_upper_fence": 15.6,
+    "air_upper_fence": 17.1,
     "notable_table": [
       {
         "date": "12/24",
@@ -253,7 +253,7 @@
         "aircraft": 17,
         "ships": 6,
         "official_vessels": 0,
-        "tag": "逾警戒線",
+        "tag": "高架次",
         "adiz_short": "逾越中線進入北部、中部、西南及東部空域計14架次"
       },
       {
@@ -263,39 +263,31 @@
         "official_vessels": 1,
         "tag": "逾警戒線",
         "adiz_short": "逾越中線進入北部、中部、西南及東部空域計18架次"
-      },
-      {
-        "date": "11/28",
-        "aircraft": 33,
-        "ships": 8,
-        "official_vessels": 4,
-        "tag": "逾警戒線",
-        "adiz_short": "逾越中線進入北部、中部、西南及東部空域計27架次"
       }
     ],
     "public_news": [
       {
-        "title": "回望2026：解放軍“智慧聯勤”建設跑…",
-        "body": "12/24 回望2026：解放軍“智慧聯勤”建設跑出加速度。（來源：中國評論新聞）",
+        "title": "解放軍構建數據聯合治理模式賦能實戰化訓練",
+        "body": "12/28 解放軍構建數據聯合治理模式賦能實戰化訓練。（來源：中國評論新聞）",
         "source": "中國評論新聞",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1uUDZXUEFXaXNwdnBWRXZ5UVZZRGo2andmM2ZlRVdFd1JmMXhndmhNR1FYVzdtdHhnYnprWGRQel9uZjJYUTVVa1FEdHNnZk91dk8xTTk3OHdGc2p0MFBZMDRn?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1DODREcGlYZXRIUjRsYkpVTThQQ3BmbkZ3ZXhLM1hSOElTQV83alBOSnZ3TUYwWDBHelNMMHZGZE5sQWliRjRqVmwyTHFGaVBNLUszVzNQaDRpamsyUGF5bmZB?oc=5"
+      },
+      {
+        "title": "台海若開戰…解放軍這款武器成攻台先鋒！…",
+        "body": "12/27 台海若開戰…解放軍這款武器成攻台先鋒！外媒點出：共軍上岸最大考驗。（來源：Yahoo新聞）",
+        "source": "Yahoo新聞",
+        "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxQdTktd001TnQ5ZVEwMHkyUEh1Qmh0Q0FmaU1OVzNNWVN2RWoyS3RYd1RscTBoVzliaWo1R2RJMlBEa2JqbGNIekhmTDh1N2pGcDNGQ20zSHc1cmdLbE5FWEZaeklRNGhLUEZVYnE0X0RkUjlqUExWdkxzaTlma3J5VEgyQTNCSW1ZR2k1NmFqTFI2eXFzUVFLeThCd2podHFoc3UxWG1xZWk1N1ltX2hLaTVTeHlObDdKU3hXeVhfNFh3bjJkT0JoTTRBYWtTVk5SbmdHM1g3UnNUenBtczJLX3JYbUdqYTlDSjRSSHAtWndPZzRTOS0zanRvS1RMWHJ0Y0pSQmFJdGFVUFdBbV9YVWNLbVl1bmZLa2lZbjhFRE56WE15YnFhMUM4WUhzd05oSFJiaDNPQ2NDSHIzNU9KOWdfVkFySVlYMUpxNjlNbDlZZ0RQY0x2b205LXFueGJrSEEzTG9GSmYwTnAwTUNOa0N2U3U1SWVfRFNpUm9JRUZlTXFfdTdKLU9FbkdiTU80WjBLQnNyR1dYZ1Jmc1JsVmE0R3pUVFBPT2owNi1ZVWFKZzQ?oc=5"
       },
       {
         "title": "空軍刊：共軍由登轉封 快打快收壓縮預警",
         "body": "12/22 空軍刊：共軍由登轉封 快打快收壓縮預警。（來源：蕃新聞）",
         "source": "蕃新聞",
         "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1kR0VyS0FGMnpOQjhFY0VNYjNhbFYybW1IVGtJSkl1OXI2X0pweW05RWluSWZrekhOc3pvbklSUFlXREZTODBITTJIckg0MjhvOUE?oc=5"
-      },
-      {
-        "title": "遼寧艦68天遠海操兵返港 專家分析日方…",
-        "body": "12/22 遼寧艦68天遠海操兵返港 專家分析日方「延遲發布」背後政治與戰略盤算。（來源：鉅聞天下）",
-        "source": "鉅聞天下",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9TcVJZT01IZk43OTA4R3FjTzdVSmliLVNzNjdxUG85WGNqUWR4aWE5SmF5QWdDVzJubnNHNS1CbDZxVWNvUUxHRC1GV2dqcFB0azg3enQxTmFvWXhyWGc?oc=5"
       }
     ],
     "facts": [
-      "國防部最新公告（12/26 06:00–12/27 06:00）：偵獲共機 0 架次、共艦 5 艘次、公務船 3 艘次。",
-      "近 7 日累計共機 57 架次（30 日異常警戒線為 >15.6 架次），共艦日均 5.9 艘次維持常態巡弋。",
+      "國防部最新公告（12/27 06:00–12/28 06:00）：偵獲共機 0 架次、共艦 6 艘次、公務船 0 艘次。",
+      "近 7 日累計共機 57 架次（30 日異常警戒線為 >17.1 架次），共艦日均 6 艘次維持常態巡弋。",
       "國軍運用任務機、艦及岸置飛彈系統嚴密監控與應處；共艦與公務船屬每日累計艘次，非去重艦數。"
     ],
     "analysis": [
@@ -304,7 +296,7 @@
       "僅憑公開新聞敘述、警巡名稱或單日架次波動，尚不足以判定即將發動攻擊或完成封鎖部署，仍須併同後勤與海氣象條件綜合研判。"
     ],
     "sources_list": [
-      "中華民國國防部官網「即時軍事動態」（截至 2026-12-27 06:00）",
+      "中華民國國防部官網「即時軍事動態」（截至 2026-12-28 06:00）",
       "中國國防部／軍媒及印太防務公開新聞彙整（自動每日檢索）",
       "本卡整理已查得公開資料，非即時航跡或機密情資"
     ]
@@ -312,12 +304,84 @@
   "candidate_pools": {
     "intl": [
       {
+        "title": "烏克蘭首度全採國造飛彈越境打擊 重創俄羅斯軍工電子廠 - 商傳媒",
+        "summary": "烏克蘭首度全採國造飛彈越境打擊 重創俄羅斯軍工電子廠 &nbsp;&nbsp; 商傳媒 - SUN MEDIA",
+        "source": "商傳媒 - SUN MEDIA",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMikwNBVV95cUxPbFgzUUxpYVQ2SUd5RllfWDdpVUt3STBOTFU3TlltRWdXeUIwaGV2NDVEN0dxU2JiZHQ3N2YzakRoYUwwNXFhWlFhaHJPMjNja2oydWx3cllYN0JENS1kdE1sUFE5Z3VISjFyWHBWbV90M3N5Umdvbmp0cVQydk5BVHNLQnZoQXYzanBGaDlza19uWXUxSDZRZzI1NW93alVfQkcyd1AtMFAwNjZoVEZfQTI3YTZWbENoR0tLdFRVc0c5ZUUzNldxWDlSeVh2ZEkxcFFrRTMwcU5XN1pJY2FNSEJXZVBBSm55VzVWWUpIckFqY2dlUUZieDFTRkdYcmtCVlMzaFl4RC1HcWZ4VHd1UnBRSGFlZmR3QUwyWFMzUE80YlBfYlYzY3c3X2VYMXczOTBHTm9TUENfUW9kUm1jelE1OFFHLWEzQ0VyX1dkdDRGOFhvaVU2UGtGZEFUWGVTeDlRWkdOVVIzOEVVS2V4VVZ4NVpYNFBnWDZZaHZFTE5RX25TelpRTXd4R3ZSUU9nUXJV?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "烏克蘭首度全動用國產彈道飛彈襲俄境 命中飛彈零件廠 免受盟邦限制",
+        "summary": "烏克蘭首度全動用國產彈道飛彈襲俄境 命中飛彈零件廠 免受盟邦限制 &nbsp;&nbsp; 自由時報",
+        "source": "自由時報",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9IVW5IX2ROeFFZcVJhNnQzdUlUSjVTdmlfc0xnQ2tUQVdOUVd3aVlJMVBmcnY1S3JNT1BTbnRnUk5INHZ6M3k3Y19TMjJSSWNuZUIwNkdpOTF2ek1WamhWQzh3VVo5UdIBa0FVX3lxTE5qeUU5TDRTa1FpckZTaUJPc2Q1VHM2VXl4TmtyN2puVjA5U3VzSjVPM3lEN190SmpSNGdrM19nUUpXc0Q2Rk1XWVhFNmdPNmFrbW9xalZxSXZHTlhTSGl0NGlOTjcxY2lfVHZv?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "烏克蘭首度動用自製彈道飛彈深入俄境攻擊 FP-7射程200公里更難攔截",
+        "summary": "烏克蘭首度動用自製彈道飛彈深入俄境攻擊 FP-7射程200公里更難攔截 &nbsp;&nbsp; 上報Up Media",
+        "source": "上報Up Media",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tazl4TlZvMFZ4V1A4b1A1ZU5ZQ0FsaDRQQ0dNOFRSend5b1lJWWFYemNlM2lhOXkwaDhtZHpxajNLbzRpVVZ5VHV4QU1FQndDYUdFWno4YmZLclNBVWlHSlZCS19acUE?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "烏克蘭首度全用自製飛彈襲擊俄國 炸布良斯克伊斯坎德零件廠、俄軍空襲釀13死",
+        "summary": "烏克蘭首度全用自製飛彈襲擊俄國 炸布良斯克伊斯坎德零件廠、俄軍空襲釀13死 &nbsp;&nbsp; 品傳媒",
+        "source": "品傳媒",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9SXzc2OUoyWU1UMTFPV0laX0s2Q3NpNjdCdzJuQTRwTExrVWptYk84TmEtVmJ0OGdGMUFHSk8zYmVKbG11X1dDRXpLdVdxcW8?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "俄軍空襲烏克蘭釀12死！芬蘭、波蘭及摩爾多瓦領空接連遭入侵 | 國際 | CTWANT",
+        "summary": "俄軍空襲烏克蘭釀12死！芬蘭、波蘭及摩爾多瓦領空接連遭入侵 | 國際 | CTWANT &nbsp;&nbsp; CTWANT",
+        "source": "CTWANT",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE00VTNnNGJjX1Mxd0MyUTR6Q1o2SlBRSzB3N0puOTlxMVJEOWhwMGxsWXVuLUFXTjdCb25VcGplTmRvWU9fY1pydjlaV2pMVFHSAVRBVV95cUxNRTBaYmpEZFkwaU9qZVV1dTVWN3VSSk5WZk11UWZJdk1kVC1taGpWMFU0T3VuTGI2dHBEQ21mREFYNVJTZG43aUJiOE1qRklWNTJrQ0c?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "澤倫斯基：烏克蘭首度用全國產飛彈 成功打擊俄境內目標",
+        "summary": "澤倫斯基：烏克蘭首度用全國產飛彈 成功打擊俄境內目標 &nbsp;&nbsp; Yahoo新聞",
+        "source": "Yahoo新聞",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxQX3JPSFRnd2tkT2F4RkVfZ1FsMzFWSVZtZ0E5U2JzUGJVZXROWFNJZFFZUmpGRV9oYTRITUxuS1A5OV9ORlRTZ19iRnJaNkxQM1NFSi1tWm5peGFDNHZwVXQyaFhPV0E5NUY4VzNYV3NjZzRwY3V1X0JDNWtEZThkSW5rOFBTNW5TUXF5eTFUbXdjS21ZYlJ4aUV6TTJETzRGN1lKT3VHSGlQY3NuUXlIR0ZzNFpOaTNUVE5JcDExaFVMWmJDMW5IWThvUXZDMWFlWUNPRWx3UzAxellkVWJtcWE1bjBkeWYwdF9uZzVhc21CbTJFRnBBRXNESEVYRFZ4YUlRU3RQZjRRUXhtMWY2eEVEZnBJQ2xTZ3lJazd5N0VDMGdqZW12bklNRWYydE9mYlo4Wm5NZy1CcHoyR05ZYk9xNHJKNWtTNklFU0VxMHJmZ2p0WXJ4X1dpMWhPTFNqQk1pZWNhRjRBc2Vsc1BlT3BGV2Y0dw?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "俄羅斯無人機連環轟炸烏克蘭 基輔與多地釀5死數十人傷",
+        "summary": "俄羅斯無人機連環轟炸烏克蘭 基輔與多地釀5死數十人傷 &nbsp;&nbsp; 民視新聞網",
+        "source": "民視新聞網",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZLUQ4MDExbDlESmZwZnNleEQwVGN0ZHFnRXVDMkpLUE96X1duYmpXU2toVlk1N25jTnR3b3F3T2U3Y0dDeXVXMVl1WTJnT3VoNUtrLS1hdVZtV3NTUkQtWA?oc=5",
+        "lang": "zh-TW"
+      },
+      {
         "title": "俄烏持續互襲 烏鄰國通報領空遭無人機入侵",
         "summary": "俄烏持續互襲 烏鄰國通報領空遭無人機入侵 &nbsp;&nbsp; 大紀元",
         "source": "大紀元",
         "date_iso": "2026-12-27",
         "date_short": "12/27",
         "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Yb1FVaFZ0cjYycERNelgtZlFmUUd3M0dQNjJSeUtjbHp2OENoUnBlaEt6d2VlVFh0aXhqS2VXU2V2dnd5eEJFYzNJcVpxWG5na3hIbXYtaHVWeVRsblQwOUtB0gFnQVVfeXFMTjlRUzNFZEVpTFJyVDhVSElmR2d4cktia1JLY0xvZUVsZkhrNXlHT3FpTC1LVlY5SUk1SEwzWDNMMEhHOU1Cc1BXN05WYjRKSWpobTVSNi1MN3FwNkwxdmNoV3dId3JRcw?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "真主黨證實其參謀長周六在以色列空襲中喪生 誓言繼續對抗",
+        "summary": "真主黨證實其參謀長周六在以色列空襲中喪生 誓言繼續對抗 &nbsp;&nbsp; RFI",
+        "source": "RFI",
+        "date_iso": "2026-12-27",
+        "date_short": "12/27",
+        "url": "https://news.google.com/rss/articles/CBMimANBVV95cUxNZWswT1gwRzA2ZzM5aUtUOEhwMzV3TGt4bG5oVUZLTmtfOV9CT1ROV0JmYUFjLU9rTUxwcGNKNVlEME53Mks2YVpnTmZ4N1lYdEV2dmNqYWZEczRlR0Y4T0NhdW1fS3JCWU1vdllTOWJFV3lLdnlEU0dNY0gzUkRiUHlHRWRhOUdtWTNKR1hwNmJYMkZfNllZYlpva1N4VkFPTEwyekJDLTd4OGJZSERMZ1lzVklLM25ESTRIR3d1Q1RncDJEdC1GMnN1ejltX0R6a3o5WXQ5M3htQzJYRHFzTXV1bnpYdVFMbzM5dlU2eTdSQm5tQm1RZVN2NG1sSnNFWVFlZ0RhaFlQdlZNdnFaZkhnc3hLMkJjY1VsZmhWQ1lZRHJQWEthaUJoWnNUX0liUVhVbVhDZ29PZnBzYURHUTQ1a0ZTa241WlhkYkx6X3BUdnZMb3I5NnpNSG1zVzh4SnZxYktLMFVUNzFVekpYUUk3TmNrZExSbEJHWmNKenZyTHRMcjRtbVhjMnhkbU9keUxZV3JtMWo?oc=5",
         "lang": "zh-TW"
       },
       {
@@ -330,84 +394,12 @@
         "lang": "zh-TW"
       },
       {
-        "title": "烏克蘭首度全用國產飛彈 深入俄境內轟炸軍工廠",
-        "summary": "烏克蘭首度全用國產飛彈 深入俄境內轟炸軍工廠 &nbsp;&nbsp; 民視新聞網",
-        "source": "民視新聞網",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0zdzd6c0s3UVFfeXE2eE5tVzNwMlM0OTFvV19RN0o5SDQwczhsTklBWkZ3cGEtdnBLSjFOVEhkMzRkZkdxalhoMVNQWjNLQlpvZVFYZjNvN09odUw2NlNQOA?oc=5",
-        "lang": "zh-TW"
-      },
-      {
         "title": "耶誕停火結束70分鐘！俄軍飛彈無人機狂轟烏克蘭10地 元旦前恐大空襲",
         "summary": "耶誕停火結束70分鐘！俄軍飛彈無人機狂轟烏克蘭10地 元旦前恐大空襲 &nbsp;&nbsp; 經濟日報",
         "source": "經濟日報",
         "date_iso": "2026-12-27",
         "date_short": "12/27",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NdVVpMWRUU0RSTzh2T0ZDNm9kT1FDYmNBT1ZrSDhiWldNVVY2VkdBUmZLR2xaNmVObWxwc25VaFpqU1RhaFdiZEZtd1FwU18xY0tKQnNWZkZNd9IBX0FVX3lxTE85R2VCT1dZTzE4TmxwV0o2dlJQRXZzeFJLdWNMc01oM3diMEJLdElOM2dYMENCbEFqTFp2Q09KZGJpN3VpNVJudjN1Nk9xZ0F5ZEI3b2FmVWNvWnpoQ0lj?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "俄羅斯無人機侵犯波蘭領空墜落境內 繼芬蘭事件後北約東翼安全警報再響",
-        "summary": "俄羅斯無人機侵犯波蘭領空墜落境內 繼芬蘭事件後北約東翼安全警報再響 &nbsp;&nbsp; 放言Fount Media",
-        "source": "放言Fount Media",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE54ZE92Vy1saHpCZzh0QXI4MGtDRDZ4bzBuLVNqV3FuRFU2a3RyTndFLUxjMWIyRjFvak1qSU9hWE1LVlFDVXppckpwRGg2cVMxYXc?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "遇空襲仍如期登台！烏克蘭國家歌劇院台北獻唱《歡樂頌》",
-        "summary": "遇空襲仍如期登台！烏克蘭國家歌劇院台北獻唱《歡樂頌》 &nbsp;&nbsp; www.wownews.tw",
-        "source": "www.wownews.tw",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1jWG16NWVvY0M5Q3NhRzRFQjBSX3BzdENyRDltNTd0Rm0xM2xxbEEtNTAxanZjTnVWNmtMMFlFSEFYdDJqZGlyVnBpTkVqUU1YQWJGbVV0aEF4Q2FM?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "波蘭稱俄羅斯無人機入侵領空 北約：持續監控中",
-        "summary": "波蘭稱俄羅斯無人機入侵領空 北約：持續監控中 &nbsp;&nbsp; Rti 中央廣播電臺",
-        "source": "Rti 中央廣播電臺",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5zZEoxY00yRnNBc2pmQ3M0N3dNYWRad1hSNVNTSjB3UzVvdFV5S1BSNllPOUdSUTN3SHZFeUtsRHhTZEVxYkxrYWRMSHpoa1o0d0VWOU1BNWo?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "俄無人機闖波蘭空域 北約東翼遭入侵事件頻傳",
-        "summary": "俄無人機闖波蘭空域 北約東翼遭入侵事件頻傳 &nbsp;&nbsp; 自由時報",
-        "source": "自由時報",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Cb1FHYTBTb2JoSlplV0RnZE9ESmxNd3hRVHFVREd0eHc2ZXNJb3FGdUJjUlJXNVdLU2EzN2hDVWEyblV2bk5rQW5maGZfUlBSN1d2c0NiNkM5VXBMS2tmNDlRdUVud9IBa0FVX3lxTE1mZC01aTJGMElwNWhvSE96bjR1dHBzU1ZtZnpYZnRQU2VuQnBWZlk4Zm1GQ3B5TTNzVDB1Q0hObmlDS21wNGdaOTJObTVyT2V3ZnNrUnIzeVRqOWpRT29wLXloWmdjbTRfcFBB?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "烏克蘭首度動用自製彈道飛彈 精準打擊俄境內軍工廠",
-        "summary": "烏克蘭首度動用自製彈道飛彈 精準打擊俄境內軍工廠 &nbsp;&nbsp; 民視新聞網",
-        "source": "民視新聞網",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nckgtLTJYZzRLTVNOVE9KQ0FQRnNaOWJEQjlidWRUUklMWkx6SUZIY0xGSWlfYUx2MFZiSU0xZXY5Qm5pQUZIMGR3RHRnNWtEbHc1VXVmTW1VdDJMQlc4YQ?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "聖誕停火剛結束俄猛轟烏克蘭10地釀4死數千公寓斷暖| 國際焦點| 全球",
-        "summary": "聖誕停火剛結束俄猛轟烏克蘭10地釀4死數千公寓斷暖| 國際焦點| 全球 &nbsp;&nbsp; UDN",
-        "source": "UDN",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4tZUVvMWVIbG1YQnh4US04VU50OHhwWVg2RzNNcVFzQUZMRkdTdFA2cnptZ3VxUjh5UmFNWmhHNGNhZ21KS1BqdTh6UC0tcHBW?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "俄羅斯日間空襲基輔釀1死 澤倫斯基痛批聖誕停火後猛攻 | 民視新聞網",
-        "summary": "俄羅斯日間空襲基輔釀1死 澤倫斯基痛批聖誕停火後猛攻 | 民視新聞網 &nbsp;&nbsp; LINE TODAY",
-        "source": "LINE TODAY",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5YUlVpYTNBdGVuLWR4ZC1XQXRCMzljMlQ2UE4xS09oY29tYzNQRFlaTzNiUjRzeUVRUjhTZ0V6NVBTUGpaQ3FiYl9aSkFyMDZ0U3pZSVln?oc=5",
         "lang": "zh-TW"
       },
       {
@@ -431,21 +423,21 @@
         "lang": "zh-TW"
       },
       {
-        "title": "從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶",
-        "summary": "從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶 &nbsp;&nbsp; Yahoo新聞",
-        "source": "Yahoo新聞",
-        "date_iso": "2026-12-27",
-        "date_short": "12/27",
-        "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPUGpEMll0NXNqZC1MZW9Kc2R3RmMxblVkUmZFbWN2bFJzQXJyMzJIYkZKUDM4TERkX1l0Ull1M0hsbmNnMElqVDJCdG1wTnBUNDZKYkFSanVQa2tyNUt1TDZ6YUVuUXV6Q1d1U2ZqNDNVMmhjcFlxTlpuYU5kR1NNYUcwcjNZalBITDVoRVhTNTJxTkV2Ml9vNUY5T09sWC1SbmxEX2M0UkhXaTR1U1E2c3IzTUs1cjRrVTYwTkppZzBHT2EwU2dEOFAwbXJldDN5aHBGVkNCVENXdnNOdi15bUpqRkJ0Ml9ZRkF5eU9GVThZT3otbTRWVng3R1g4ai1oY2ttYVBacjBQTUhDSEwwbnhaUXR3UnFfbU5iVW5QS0Q2M0otY3lVREZRZ0Z2ejFZT29IeExqZExPeE8yTmVkQnpNRlcwd1JlRVZfOUk4UE10YkxPdU9VUFJFeXo1dm5rNTVod01TYnFpb0JGd0oxc25SZldyYlFIeWVYcFczZ3A5cnNyR25jQUtWdjdMTm9ZWHhYajhOcmkzR3VzZjJPbEtITVFvcWZOdnE0cEo2amFSUQ?oc=5",
-        "lang": "zh-TW"
-      },
-      {
         "title": "WSJ：解放軍穿越日本諸島海域10年暴增7倍 拒止第二島鏈美軍成常態演練 | 太報",
         "summary": "WSJ：解放軍穿越日本諸島海域10年暴增7倍 拒止第二島鏈美軍成常態演練 | 太報 &nbsp;&nbsp; LINE TODAY",
         "source": "LINE TODAY",
         "date_iso": "2026-12-27",
         "date_short": "12/27",
         "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE02cnRJOE10MF9nd3RIR1ZXZjJpSzBrWWMxOEpUNUJVY05xaEJlRUplWEpobjliNmd0VFlmMWE1Uk9sek1MNUlDR0w3aW9LUXR3NklmYzdyZFpfWU5QWjJ0TGJVRUVUYjQyajloWEozalE?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶",
+        "summary": "從送便當到抬棺材！大陸無人機玩出新高度 神祕戰機讓美軍怕押錯寶 &nbsp;&nbsp; Yahoo新聞",
+        "source": "Yahoo新聞",
+        "date_iso": "2026-12-27",
+        "date_short": "12/27",
+        "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPUGpEMll0NXNqZC1MZW9Kc2R3RmMxblVkUmZFbWN2bFJzQXJyMzJIYkZKUDM4TERkX1l0Ull1M0hsbmNnMElqVDJCdG1wTnBUNDZKYkFSanVQa2tyNUt1TDZ6YUVuUXV6Q1d1U2ZqNDNVMmhjcFlxTlpuYU5kR1NNYUcwcjNZalBITDVoRVhTNTJxTkV2Ml9vNUY5T09sWC1SbmxEX2M0UkhXaTR1U1E2c3IzTUs1cjRrVTYwTkppZzBHT2EwU2dEOFAwbXJldDN5aHBGVkNCVENXdnNOdi15bUpqRkJ0Ml9ZRkF5eU9GVThZT3otbTRWVng3R1g4ai1oY2ttYVBacjBQTUhDSEwwbnhaUXR3UnFfbU5iVW5QS0Q2M0otY3lVREZRZ0Z2ejFZT29IeExqZExPeE8yTmVkQnpNRlcwd1JlRVZfOUk4UE10YkxPdU9VUFJFeXo1dm5rNTVod01TYnFpb0JGd0oxc25SZldyYlFIeWVYcFczZ3A5cnNyR25jQUtWdjdMTm9ZWHhYajhOcmkzR3VzZjJPbEtITVFvcWZOdnE0cEo2amFSUQ?oc=5",
         "lang": "zh-TW"
       },
       {
@@ -512,12 +504,12 @@
         "lang": "zh-TW"
       },
       {
-        "title": "可長程巡弋南海 陸殲-20戰機進駐廣西 距越南僅100公里",
-        "summary": "可長程巡弋南海 陸殲-20戰機進駐廣西 距越南僅100公里 &nbsp;&nbsp; 中時新聞網",
-        "source": "中時新聞網",
-        "date_iso": "2026-12-25",
-        "date_short": "12/25",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9pd1IxbmF0OVFvbTk3WHM2TEZ3Z2g2M1RBam5Ga0dqamY3RE1BOEthYVNSVTN2N2Q2OFFwZnJ2NWgyZzdJUHNUVTljRi1OLWoyMUgzSUJLM0VXekNTT3JFUTNQZlNxOU5Zd1Rxd09B?oc=5",
+        "title": "加將領證實：美軍兩場低階軍演未邀加國參與",
+        "summary": "加將領證實：美軍兩場低階軍演未邀加國參與 &nbsp;&nbsp; 大紀元",
+        "source": "大紀元",
+        "date_iso": "2026-12-24",
+        "date_short": "12/24",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBMWgyc2JyMzhZRDdPV2lCUWtKbHV1WWtOSnctYl8waUt1QXpmd05ON05hZVVydmwzUDlsUkxhVWZ0MEdZeWlGRjU5LUFpTlkwM2h6YVZXZEdScmhiMnpFWkln0gFnQVVfeXFMTmNNMTg2ZWtpQzNOdE1DSDRMTFRzdTFrU3U4UnZYa2VMRWlTbTdOOXE2TEJXNkx2R2JCeG1xSW9Fc1NPX0NoOG00Z1JyVjNncjNPN3FtQ0dqSl9ENnZJNTNMN3FJejBZbw?oc=5",
         "lang": "zh-TW"
       },
       {
@@ -642,12 +634,21 @@
     ],
     "pla_cn": [
       {
-        "title": "回望2026：解放軍“智慧聯勤”建設跑出加速度",
-        "summary": "回望2026：解放軍“智慧聯勤”建設跑出加速度 &nbsp;&nbsp; 中國評論新聞",
+        "title": "解放軍構建數據聯合治理模式賦能實戰化訓練",
+        "summary": "解放軍構建數據聯合治理模式賦能實戰化訓練 &nbsp;&nbsp; 中國評論新聞",
         "source": "中國評論新聞",
-        "date_iso": "2026-12-24",
-        "date_short": "12/24",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1uUDZXUEFXaXNwdnBWRXZ5UVZZRGo2andmM2ZlRVdFd1JmMXhndmhNR1FYVzdtdHhnYnprWGRQel9uZjJYUTVVa1FEdHNnZk91dk8xTTk3OHdGc2p0MFBZMDRn?oc=5",
+        "date_iso": "2026-12-28",
+        "date_short": "12/28",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1DODREcGlYZXRIUjRsYkpVTThQQ3BmbkZ3ZXhLM1hSOElTQV83alBOSnZ3TUYwWDBHelNMMHZGZE5sQWliRjRqVmwyTHFGaVBNLUszVzNQaDRpamsyUGF5bmZB?oc=5",
+        "lang": "zh-TW"
+      },
+      {
+        "title": "台海若開戰…解放軍這款武器成攻台先鋒！外媒點出：共軍上岸最大考驗",
+        "summary": "台海若開戰…解放軍這款武器成攻台先鋒！外媒點出：共軍上岸最大考驗 &nbsp;&nbsp; Yahoo新聞",
+        "source": "Yahoo新聞",
+        "date_iso": "2026-12-27",
+        "date_short": "12/27",
+        "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxQdTktd001TnQ5ZVEwMHkyUEh1Qmh0Q0FmaU1OVzNNWVN2RWoyS3RYd1RscTBoVzliaWo1R2RJMlBEa2JqbGNIekhmTDh1N2pGcDNGQ20zSHc1cmdLbE5FWEZaeklRNGhLUEZVYnE0X0RkUjlqUExWdkxzaTlma3J5VEgyQTNCSW1ZR2k1NmFqTFI2eXFzUVFLeThCd2podHFoc3UxWG1xZWk1N1ltX2hLaTVTeHlObDdKU3hXeVhfNFh3bjJkT0JoTTRBYWtTVk5SbmdHM1g3UnNUenBtczJLX3JYbUdqYTlDSjRSSHAtWndPZzRTOS0zanRvS1RMWHJ0Y0pSQmFJdGFVUFdBbV9YVWNLbVl1bmZLa2lZbjhFRE56WE15YnFhMUM4WUhzd05oSFJiaDNPQ2NDSHIzNU9KOWdfVkFySVlYMUpxNjlNbDlZZ0RQY0x2b205LXFueGJrSEEzTG9GSmYwTnAwTUNOa0N2U3U1SWVfRFNpUm9JRUZlTXFfdTdKLU9FbkdiTU80WjBLQnNyR1dYZ1Jmc1JsVmE0R3pUVFBPT2owNi1ZVWFKZzQ?oc=5",
         "lang": "zh-TW"
       },
       {
@@ -675,15 +676,6 @@
         "date_iso": "2026-12-19",
         "date_short": "12/19",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fZENFRWNnSDUyU3RwSF8yTGsyS25IdjdKeVZSSGVtQjVJNTRoUGlyaXR1QU1JUVlaVU1pa2wxNkY5SDZiUXZYeFcwTEF4NHhR0gFWQVVfeXFMUDBsamkwX0dPZEEtYnhFY2RON2IyX2ZGdE5uTGE4eGtRVVBEbl9HaHRCTEphOEdwemE0WlZPTFF5aV95VHZpVFRVYkRUM2h5M1dldVlJUWc?oc=5",
-        "lang": "zh-TW"
-      },
-      {
-        "title": "遼寧號海上部署逾60天創紀錄！ 美智庫示警共軍孤立台灣能力",
-        "summary": "遼寧號海上部署逾60天創紀錄！ 美智庫示警共軍孤立台灣能力 &nbsp;&nbsp; 自由軍武頻道",
-        "source": "自由軍武頻道",
-        "date_iso": "2026-12-19",
-        "date_short": "12/19",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14YzA3M25ITFZ4SldxSlZlOWUtS2RyNUZxaTdUM3haSHFnaHB3Mm9ZMzlMR2pRc3A5eVB0RS1HcktJQ29LNjJPNEZWSndVNkt6YUtfVTZDR3lLbGtUcUgxag?oc=5",
         "lang": "zh-TW"
       },
       {
