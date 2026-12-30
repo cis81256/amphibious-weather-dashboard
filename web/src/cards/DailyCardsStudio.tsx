@@ -10,7 +10,9 @@ import {
   Eye,
   EyeOff,
   FileSearch,
+  Lock,
   Newspaper,
+  RefreshCw,
   RotateCcw,
   Share2,
   Shuffle,
@@ -32,6 +34,9 @@ import { ThunderCardPanel } from './ThunderCardPanel';
 import { cleanNewsTitle } from './newsUtils';
 import type { ThunderCardEditorialOverrides } from './thunderCardAdapter';
 import { buildCardAiPrompt, PROMPT_ART_STYLES } from './promptGenerator';
+import { fetchLiveHukouWeather, isWeatherSnapshotStale } from './liveWeatherClient';
+import { useS1Auth } from '../auth/S1AuthContext';
+import { S1AuthGate, S1UserBadge } from '../auth/S1AuthGate';
 
 const CARD_WIDTH = 1080;
 
@@ -44,11 +49,14 @@ function readInitialCard(): CardKind {
 }
 
 export const DailyCardsStudio: React.FC = () => {
+  const { isActiveUser } = useS1Auth();
   const [snapshot, setSnapshot] = useState<DailyCardsSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeCard, setActiveCard] = useState<CardKind>(readInitialCard);
   const [weatherResetSignal, setWeatherResetSignal] = useState(0);
   const [weatherOverrides, setWeatherOverrides] = useState<ThunderCardEditorialOverrides>({});
+  const [weatherRefreshing, setWeatherRefreshing] = useState(false);
+  const [weatherLiveSource, setWeatherLiveSource] = useState<'static' | 'live'>('static');
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
@@ -79,8 +87,77 @@ export const DailyCardsStudio: React.FC = () => {
   const [previewScale, setPreviewScale] = useState(0.5);
   const [measuredHeight, setMeasuredHeight] = useState(1920);
 
+  const applyLiveWeather = async (baseSnap: DailyCardsSnapshot | null, cancelledRef?: { current: boolean }) => {
+    setWeatherRefreshing(true);
+    try {
+      const live = await fetchLiveHukouWeather();
+      if (cancelledRef?.current) return;
+      setWeatherData(structuredClone(live.hukou_weather));
+      setWeatherLiveSource('live');
+      const fallbackIntl: IntlNewsCardData = {
+        roc_date_with_day: live.roc_date_with_day,
+        date_range_label: '',
+        intl_items: [],
+        indopac_items: [],
+        strait_items: [],
+        mnd_recent_3d: [],
+        analysis: [],
+        judgment: '',
+        sources_note: ''
+      };
+      const fallbackPla: PlaAnalysisCardData = {
+        roc_date: live.roc_date,
+        topic_title: '',
+        topic_subtitle: '',
+        latest_mnd: null,
+        cur7: { aircraft_sum: 0, ships_sum: 0, ships_avg: 0, official_vessels_sum: 0 },
+        air_upper_fence: 20,
+        notable_table: [],
+        public_news: [],
+        facts: [],
+        analysis: [],
+        sources_list: []
+      };
+      setIntlData((prev) => prev ?? fallbackIntl);
+      setPlaData((prev) => prev ?? fallbackPla);
+      setSnapshot((prev) => {
+        const target = prev ?? baseSnap;
+        if (!target) {
+          return {
+            schema_version: '1.0.0',
+            generated_at: live.generated_at,
+            display_time: live.display_time,
+            roc_date: live.roc_date,
+            roc_date_with_day: live.roc_date_with_day,
+            month_day_label: live.month_day_label,
+            ai_mode: 'browser_live_weather',
+            default_footer: '迅雷部隊關心您',
+            hukou_weather: live.hukou_weather,
+            intl_news: fallbackIntl,
+            pla_analysis: fallbackPla,
+            candidate_pools: { intl: [], indopac: [], strait: [], pla_cn: [] }
+          };
+        }
+        return {
+          ...target,
+          generated_at: live.generated_at,
+          display_time: live.display_time,
+          roc_date: live.roc_date,
+          roc_date_with_day: live.roc_date_with_day,
+          month_day_label: live.month_day_label,
+          hukou_weather: live.hukou_weather
+        };
+      });
+    } catch (err) {
+      console.warn('[DailyCards] 瀏覽器即時氣象更新失敗，改沿用既有快照:', err);
+      if (!baseSnap) throw err;
+    } finally {
+      if (!cancelledRef?.current) setWeatherRefreshing(false);
+    }
+  };
+
   useEffect(() => {
-    let cancelled = false;
+    const cancelledRef = { current: false };
     const url = `${import.meta.env.BASE_URL}data/daily_cards.json`;
     fetch(url, { cache: 'no-store' })
       .then((res) => {
@@ -88,18 +165,29 @@ export const DailyCardsStudio: React.FC = () => {
         return res.json() as Promise<DailyCardsSnapshot>;
       })
       .then((data) => {
-        if (cancelled) return;
+        if (cancelledRef.current) return;
         setSnapshot(data);
         setWeatherData(structuredClone(data.hukou_weather));
         setIntlData(structuredClone(data.intl_news));
         setPlaData(structuredClone(data.pla_analysis));
         if (data.default_footer) setFooterText(data.default_footer);
+
+        // 若靜態快照不是台灣今日或已超過 30 分鐘，立即於瀏覽器端直連 Open-Meteo 更新（0 秒等待 GitHub 排程）
+        if (isWeatherSnapshotStale(data.generated_at, 30)) {
+          void applyLiveWeather(data, cancelledRef);
+        }
       })
-      .catch((err: unknown) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      .catch(async (err: unknown) => {
+        if (cancelledRef.current) return;
+        // 即使靜態快照讀不到，仍嘗試直連 Open-Meteo 確保氣象頁面永遠可用
+        try {
+          await applyLiveWeather(null, cancelledRef);
+        } catch {
+          if (!cancelledRef.current) setError(err instanceof Error ? err.message : String(err));
+        }
       });
     return () => {
-      cancelled = true;
+      cancelledRef.current = true;
     };
   }, []);
 
@@ -379,6 +467,7 @@ export const DailyCardsStudio: React.FC = () => {
       : snapshot.candidate_pools[candidateBucket] || [];
 
   const isThunderCanvasActive = activeCard === 'weather';
+  const canAccessActiveCard = isThunderCanvasActive || isActiveUser;
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#060b14]">
@@ -394,28 +483,44 @@ export const DailyCardsStudio: React.FC = () => {
               迅雷戰情｜每日情報圖卡產製系統
             </h1>
             <span className="hidden md:inline-block font-mono-num text-[11px] px-2 py-0.5 rounded bg-[#162A4A] border border-[#2A4B7C] text-slate-300">
-              同步：{snapshot.display_time}
+              {weatherLiveSource === 'live' ? '⚡ 即時直連：' : '同步：'}
+              {snapshot.display_time}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => openPromptModal()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FFC72C]/70 bg-[#FFC72C]/15 hover:bg-[#FFC72C] hover:text-[#0A1628] text-xs font-black text-[#FFC72C] transition cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              一鍵生成 AI 提示詞
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2A4B7C] bg-[#0F2342] hover:bg-[#162A4A] text-xs font-bold text-slate-200 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
-              恢復自動內容
-            </button>
-            {!isThunderCanvasActive && (
+          <div className="w-full sm:w-auto flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {isThunderCanvasActive && (
+              <button
+                type="button"
+                disabled={weatherRefreshing}
+                onClick={() => void applyLiveWeather(snapshot)}
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-60 text-[11px] sm:text-xs font-bold text-emerald-200 transition cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${weatherRefreshing ? 'animate-spin' : ''}`} />
+                {weatherRefreshing ? '更新中...' : '即時更新氣象'}
+              </button>
+            )}
+            {canAccessActiveCard && (
+              <button
+                type="button"
+                onClick={() => openPromptModal()}
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#FFC72C]/70 bg-[#FFC72C]/15 hover:bg-[#FFC72C] hover:text-[#0A1628] text-[11px] sm:text-xs font-black text-[#FFC72C] transition cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                一鍵生成 AI 提示詞
+              </button>
+            )}
+            {canAccessActiveCard && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#2A4B7C] bg-[#0F2342] hover:bg-[#162A4A] text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+                恢復自動內容
+              </button>
+            )}
+            {!isThunderCanvasActive && isActiveUser && (
               <button
                 type="button"
                 onClick={handleExportPng}
@@ -426,6 +531,7 @@ export const DailyCardsStudio: React.FC = () => {
                 {exporting ? '正在合成高清 PNG...' : '一鍵下載高清 PNG（1080px × 2x）'}
               </button>
             )}
+            <S1UserBadge />
           </div>
         </div>
       </header>
@@ -466,6 +572,9 @@ export const DailyCardsStudio: React.FC = () => {
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span className="sm:hidden whitespace-nowrap">{mobileLabel}</span>
                 <span className="hidden sm:inline whitespace-nowrap">{fullLabel}</span>
+                {id !== 'weather' && !isActiveUser && (
+                  <Lock className="w-3 h-3 shrink-0 opacity-80" aria-label="需登入" />
+                )}
               </button>
             ))}
           </div>
@@ -497,12 +606,12 @@ export const DailyCardsStudio: React.FC = () => {
           </div>
         </section>
 
-        {/* 每日天氣資訊圖卡：統一採用迅雷 Canvas 1.1.0 六款風格引擎 */}
+        {/* 每日天氣資訊圖卡：免登入公開存取 ＋ 即時直連更新；其餘軍事新聞與敵情研析須經 Project S1 帳號驗證 */}
         {isThunderCanvasActive ? (
           <ThunderCardPanel
             snapshot={snapshot}
             weatherData={weatherData}
-            loading={!snapshot}
+            loading={!snapshot || weatherRefreshing}
             loadError={error}
             footerText={footerText}
             showFooter={showFooter}
@@ -510,7 +619,12 @@ export const DailyCardsStudio: React.FC = () => {
             onOverridesChange={setWeatherOverrides}
           />
         ) : (
-        /* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
+        <S1AuthGate
+          variant="inline"
+          sectionTitle={activeCard === 'intl_news' ? '國際軍事新聞圖卡' : '共情敵情研析圖卡'}
+          showWeatherLink={false}
+        >
+        {/* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
           <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs text-slate-300 mb-3">
@@ -758,6 +872,7 @@ export const DailyCardsStudio: React.FC = () => {
             </section>
           </div>
         </div>
+        </S1AuthGate>
         )}
       </main>
 

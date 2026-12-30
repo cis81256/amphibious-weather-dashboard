@@ -30,6 +30,7 @@ import { ForecastHeatmap } from './components/ForecastHeatmap';
 import { InteractiveControlsBar } from './components/InteractiveControlsBar';
 import { RulesModal } from './components/RulesModal';
 import { OsintDashboardView, type OsintTab } from './osint/OsintDashboardView';
+import { S1UserBadge } from './auth/S1AuthGate';
 
 type MainTab = OsintTab | 'coast21';
 
@@ -340,10 +341,13 @@ export default function App() {
             北臺戰情・{activeTabMeta.desktopLabel}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-[10px] font-bold text-sky-200 shrink-0">
-          <Smartphone className="w-3 h-3" />
-          APP
-        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <S1UserBadge compact />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-[10px] font-bold text-sky-200 shrink-0">
+            <Smartphone className="w-3 h-3" />
+            APP
+          </span>
+        </div>
       </div>
 
       {/* 電腦／平板版（>= 768px）：統一 5 分頁單排導覽 */}
@@ -359,26 +363,29 @@ export default function App() {
           </span>
         </div>
 
-        <nav className="inline-flex items-center rounded-xl bg-[#0d1729] p-1 border border-slate-700/90 gap-1 shrink-0" aria-label="主分頁導覽">
-          {MAIN_TABS.map(({ id, desktopLabel, Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleSelectTab(id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs lg:text-sm font-bold transition cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'bg-sky-500 text-slate-950 shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                {desktopLabel}
-              </button>
-            );
-          })}
-        </nav>
+        <div className="flex items-center gap-2 shrink-0">
+          <nav className="inline-flex items-center rounded-xl bg-[#0d1729] p-1 border border-slate-700/90 gap-1 shrink-0" aria-label="主分頁導覽">
+            {MAIN_TABS.map(({ id, desktopLabel, Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleSelectTab(id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs lg:text-sm font-bold transition cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-sky-500 text-slate-950 shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  {desktopLabel}
+                </button>
+              );
+            })}
+          </nav>
+          <S1UserBadge />
+        </div>
       </div>
     </header>
   );
