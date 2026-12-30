@@ -19,7 +19,7 @@ import type {
   ViewMode,
   WhatIfConfig
 } from './types';
-import { isDataStaleForTaipei0600, loadLatestAssessment, triggerRemoteRefresh } from './lib/dataLoader';
+import { loadLatestAssessment } from './lib/dataLoader';
 import { buildCopyableIntelBrief, computeInteractiveBeaches } from './lib/clientEngine';
 import { exportDashboardToPng } from './lib/exportImage';
 import { HeaderBar } from './components/HeaderBar';
@@ -110,25 +110,8 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     loadLatestAssessment()
-      .then(async (data) => {
-        if (cancelled) return;
-        setSnapshot(data);
-
-        if (isDataStaleForTaipei0600(data.generated_at)) {
-          setAutoRefreshMsg('偵測到資料早於今日 06:00，正在自動連線中央氣象署抓取最新數據...');
-          const res = await triggerRemoteRefresh(false);
-          if (cancelled) return;
-          if (res.ok) {
-            const fresh = await loadLatestAssessment();
-            if (!cancelled) {
-              setSnapshot(fresh);
-              setAutoRefreshMsg(res.updated ? '✅ 已自動連線中央氣象署更新為今日最新資料！' : null);
-              if (res.updated) setTimeout(() => setAutoRefreshMsg(null), 5000);
-            }
-          } else {
-            setAutoRefreshMsg(null);
-          }
-        }
+      .then((data) => {
+        if (!cancelled) setSnapshot(data);
       })
       .catch((err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : '資料載入失敗');

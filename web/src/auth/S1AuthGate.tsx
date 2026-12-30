@@ -2,7 +2,6 @@ import React, { useState, type FormEvent } from 'react';
 import {
   Clock,
   CloudSun,
-  KeyRound,
   Lock,
   LogOut,
   RefreshCw,
@@ -35,18 +34,14 @@ export const S1AuthGate: React.FC<S1AuthGateProps> = ({
     loading,
     isConfigured,
     signInWithPassword,
-    signUpWithPassword,
     signOut,
     refreshProfile
   } = useS1Auth();
 
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
-  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
   if (isActiveUser) {
     return <>{children}</>;
@@ -144,14 +139,8 @@ export const S1AuthGate: React.FC<S1AuthGateProps> = ({
     e.preventDefault();
     setSubmitting(true);
     setErrorMsg(null);
-    setInfoMsg(null);
     try {
-      if (mode === 'login') {
-        await signInWithPassword(email, password);
-      } else {
-        const msg = await signUpWithPassword(email, password, displayName);
-        setInfoMsg(msg);
-      }
+      await signInWithPassword(email, password);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '驗證失敗，請重試');
     } finally {
@@ -173,62 +162,13 @@ export const S1AuthGate: React.FC<S1AuthGateProps> = ({
           </p>
         </div>
 
-        {/* 登入／申請註冊切換 */}
-        <div className="grid grid-cols-2 rounded-xl bg-[#081221] p-1 border border-[#2A4B7C] text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => {
-              setMode('login');
-              setErrorMsg(null);
-              setInfoMsg(null);
-            }}
-            className={`py-2 rounded-lg transition cursor-pointer ${
-              mode === 'login' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            帳號登入
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('signup');
-              setErrorMsg(null);
-              setInfoMsg(null);
-            }}
-            className={`py-2 rounded-lg transition cursor-pointer ${
-              mode === 'signup' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            註冊新帳號
-          </button>
-        </div>
-
         {errorMsg && (
           <div className="rounded-xl bg-red-950/50 border border-red-500/50 px-3.5 py-2.5 text-xs text-red-200 font-medium">
             {errorMsg}
           </div>
         )}
-        {infoMsg && (
-          <div className="rounded-xl bg-emerald-950/50 border border-emerald-500/50 px-3.5 py-2.5 text-xs text-emerald-200 font-medium">
-            {infoMsg}
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          {mode === 'signup' && (
-            <label className="block space-y-1">
-              <span className="text-xs font-semibold text-slate-300">姓名／級職顯示名稱</span>
-              <input
-                type="text"
-                required
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="例如：王小明 上尉"
-                className="w-full rounded-xl bg-[#081221] border border-[#2A4B7C] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
-              />
-            </label>
-          )}
-
           <label className="block space-y-1">
             <span className="text-xs font-semibold text-slate-300">Project S1 電子郵件帳號</span>
             <input
@@ -248,10 +188,10 @@ export const S1AuthGate: React.FC<S1AuthGateProps> = ({
               type="password"
               required
               minLength={6}
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === 'signup' ? '至少 6 碼' : '請輸入密碼'}
+              placeholder="請輸入密碼"
               className="w-full rounded-xl bg-[#081221] border border-[#2A4B7C] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
             />
           </label>
@@ -261,15 +201,13 @@ export const S1AuthGate: React.FC<S1AuthGateProps> = ({
             disabled={submitting}
             className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-black py-2.5 text-sm transition cursor-pointer"
           >
-            {mode === 'login' ? <Lock className="w-4 h-4" /> : <KeyRound className="w-4 h-4" />}
-            {submitting ? '驗證中...' : mode === 'login' ? '使用 Project S1 帳號登入' : '送出註冊申請'}
+            <Lock className="w-4 h-4" />
+            {submitting ? '驗證中...' : '使用 Project S1 帳號登入'}
           </button>
 
-          {mode === 'signup' && (
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              註冊後與 Project S1 共用同一組帳號，需由 Project S1 系統管理員於後台啟用後始可登入瀏覽。
-            </p>
-          )}
+          <p className="text-[11px] text-slate-400 leading-relaxed text-center">
+            為強化資安管控，本入口僅開放登入；如需新增或啟用帳號，請由 Project S1 系統管理員於內部後台核發。
+          </p>
         </form>
 
         {showWeatherLink && (

@@ -126,34 +126,48 @@ export const OsintStrategicMap: React.FC<OsintStrategicMapProps> = ({
       el.style.zIndex = isSel ? '20' : '10';
       el.title = `${site.name}：${statusAlertLabel(site.current.status)}`;
 
-      el.innerHTML = `
-        <div style="position:relative;width:${dotSize}px;height:${dotSize}px;">
-          <div style="
-            width:${dotSize}px;height:${dotSize}px;border-radius:9999px;
-            background:${color};
-            border:2.5px solid ${isSel ? '#38bdf8' : '#f8fafc'};
-            box-shadow:0 0 ${isSel ? 14 : 6}px ${isSel ? 'rgba(56,189,248,0.8)' : 'rgba(0,0,0,0.65)'};
-            display:flex;align-items:center;justify-content:center;
-            color:#ffffff;font-size:${showLabels ? 10 : 8}px;font-weight:700;
-            font-family:'JetBrains Mono',monospace;
-          ">
-            ${showLabels ? (site.current.veto_triggered ? '⊘' : site.current.index) : ''}
-          </div>
-          ${
-            showLabels
-              ? `<span style="
-                  position:absolute;left:${half + offset.dx}px;top:${half + offset.dy}px;
-                  background:${isSel ? '#0284c7' : 'rgba(8,16,30,0.92)'};
-                  color:#ffffff;
-                  border:1px solid ${isSel ? '#7dd3fc' : 'rgba(148,163,184,0.5)'};
-                  padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;
-                  white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.55);
-                  pointer-events:none;
-                ">${site.name}</span>`
-              : ''
-          }
-        </div>
-      `;
+      const wrap = document.createElement('div');
+      wrap.style.position = 'relative';
+      wrap.style.width = `${dotSize}px`;
+      wrap.style.height = `${dotSize}px`;
+
+      const dot = document.createElement('div');
+      dot.style.width = `${dotSize}px`;
+      dot.style.height = `${dotSize}px`;
+      dot.style.borderRadius = '9999px';
+      dot.style.background = color;
+      dot.style.border = `2.5px solid ${isSel ? '#38bdf8' : '#f8fafc'}`;
+      dot.style.boxShadow = `0 0 ${isSel ? 14 : 6}px ${isSel ? 'rgba(56,189,248,0.8)' : 'rgba(0,0,0,0.65)'}`;
+      dot.style.display = 'flex';
+      dot.style.alignItems = 'center';
+      dot.style.justifyContent = 'center';
+      dot.style.color = '#ffffff';
+      dot.style.fontSize = `${showLabels ? 10 : 8}px`;
+      dot.style.fontWeight = '700';
+      dot.style.fontFamily = "'JetBrains Mono',monospace";
+      dot.textContent = showLabels ? (site.current.veto_triggered ? '⊘' : String(site.current.index)) : '';
+      wrap.appendChild(dot);
+
+      if (showLabels) {
+        const label = document.createElement('span');
+        label.style.position = 'absolute';
+        label.style.left = `${half + offset.dx}px`;
+        label.style.top = `${half + offset.dy}px`;
+        label.style.background = isSel ? '#0284c7' : 'rgba(8,16,30,0.92)';
+        label.style.color = '#ffffff';
+        label.style.border = `1px solid ${isSel ? '#7dd3fc' : 'rgba(148,163,184,0.5)'}`;
+        label.style.padding = '1px 6px';
+        label.style.borderRadius = '4px';
+        label.style.fontSize = '11px';
+        label.style.fontWeight = '700';
+        label.style.whiteSpace = 'nowrap';
+        label.style.boxShadow = '0 2px 8px rgba(0,0,0,0.55)';
+        label.style.pointerEvents = 'none';
+        label.textContent = site.name;
+        wrap.appendChild(label);
+      }
+
+      el.appendChild(wrap);
 
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();

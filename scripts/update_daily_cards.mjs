@@ -11,13 +11,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { downloadProtectedSnapshot, uploadProtectedSnapshot } from './lib/intelIngestClient.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OSINT_SNAPSHOT_PATH = path.join(ROOT_DIR, 'web', 'public', 'data', 'osint_snapshot.json');
-const MND_LEDGER_PATH = path.join(ROOT_DIR, 'data', 'osint', 'mnd_ledger.json');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'web', 'public', 'data', 'daily_cards.json');
+const LOCAL_CACHE_DIR = path.join(ROOT_DIR, '.local_cache');
+const OSINT_SNAPSHOT_PATH = path.join(LOCAL_CACHE_DIR, 'osint_snapshot.json');
+const MND_LEDGER_PATH = path.join(LOCAL_CACHE_DIR, 'mnd_ledger.json');
+const PUBLIC_WEATHER_OUTPUT_PATH = path.join(ROOT_DIR, 'web', 'public', 'data', 'weather_card.json');
+const PROTECTED_INTEL_CACHE_PATH = path.join(LOCAL_CACHE_DIR, 'intel_cards.json');
 
 const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
 
@@ -692,10 +695,12 @@ async function main() {
   const tp = getTaipeiNow();
   console.log(`[cards] Building daily briefing cards snapshot at ${tp.iso}`);
 
-  const [osintSnapshot, mndLedger] = await Promise.all([
+  const [osintSnapshotLocal, mndLedgerLocal] = await Promise.all([
     fs.readFile(OSINT_SNAPSHOT_PATH, 'utf8').then(JSON.parse).catch(() => null),
-    fs.readFile(MND_LEDGER_PATH, 'utf8').then(JSON.parse).catch(() => [])
+    fs.readFile(MND_LEDGER_PATH, 'utf8').then(JSON.parse).catch(() => null)
   ]);
+  const osintSnapshot = osintSnapshotLocal || (await downloadProtectedSnapshot('osint_snapshot'));
+  const mndLedger = mndLedgerLocal || (await downloadProtectedSnapshot('mnd_ledger')) || [];
 
   const orderedLedger = [...(osintSnapshot?.ledger?.entries || mndLedger)].sort((a, b) =>
     a.date.localeCompare(b.date)
@@ -794,10 +799,40 @@ async function main() {
     candidate_pools: newsPools
   };
 
-  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(output, null, 2), 'utf8');
+  // 1. 公開氣象圖卡快照（僅含新竹湖口氣象與桃園觀音日出潮汐，不含任何軍情與敵情研析）
+  const publicWeatherOutput = {
+    schema_version: '1.0.0',
+    generated_at: tp.iso,
+    display_time: tp.displayTime,
+    roc_date: tp.rocDate,
+    roc_date_with_day: tp.rocDateWithDay,
+    month_day_label: tp.monthDayLabel,
+    default_footer: '迅雷部隊關心您',
+    hukou_weather: hukouWeather
+  };
+
+  // 2. 受保護軍情與敵情研析快照（僅上傳至 Supabase RLS intel_snapshots，不進公開靜態目錄）
+  const protectedIntelOutput = {
+    schema_version: '1.0.0',
+    generated_at: tp.iso,
+    display_time: tp.displayTime,
+    roc_date: tp.rocDate,
+    roc_date_with_day: tp.rocDateWithDay,
+    month_day_label: tp.monthDayLabel,
+    ai_mode: geminiResult ? `gemini (${geminiResult.model})` : 'rss_deterministic',
+    default_footer: '迅雷部隊關心您',
+    intl_news: output.intl_news,
+    pla_analysis: output.pla_analysis,
+    candidate_pools: output.candidate_pools
+  };
+
+  await fs.mkdir(path.dirname(PUBLIC_WEATHER_OUTPUT_PATH), { recursive: true });
+  await fs.writeFile(PUBLIC_WEATHER_OUTPUT_PATH, JSON.stringify(publicWeatherOutput, null, 2), 'utf8');
+  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true });
+  await fs.writeFile(PROTECTED_INTEL_CACHE_PATH, JSON.stringify(protectedIntelOutput, null, 2), 'utf8');
+  await uploadProtectedSnapshot('intel_cards', protectedIntelOutput);
   console.log(
-    `[cards] Wrote ${OUTPUT_PATH} | Hukou ${hukouWeather.temp_min}~${hukouWeather.temp_max}°C (Heat=${hukouWeather.heat_danger.index} ${hukouWeather.heat_danger.label}) | Overlap=${hukouWeather.guanyin_sun_tide.overlap_text} | Feeds: intl=${newsPools.intl.length}, indopac=${newsPools.indopac.length}, strait=${newsPools.strait.length}, pla=${newsPools.pla_cn.length} | AI=${output.ai_mode}`
+    `[cards] Wrote public ${PUBLIC_WEATHER_OUTPUT_PATH} & uploaded protected intel_cards | Hukou ${hukouWeather.temp_min}~${hukouWeather.temp_max}°C (Heat=${hukouWeather.heat_danger.index} ${hukouWeather.heat_danger.label}) | Overlap=${hukouWeather.guanyin_sun_tide.overlap_text} | Feeds: intl=${newsPools.intl.length}, indopac=${newsPools.indopac.length}, strait=${newsPools.strait.length}, pla=${newsPools.pla_cn.length} | AI=${output.ai_mode}`
   );
 }
 

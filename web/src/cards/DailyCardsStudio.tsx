@@ -37,6 +37,62 @@ import { buildCardAiPrompt, PROMPT_ART_STYLES } from './promptGenerator';
 import { fetchLiveHukouWeather, isWeatherSnapshotStale } from './liveWeatherClient';
 import { useS1Auth } from '../auth/S1AuthContext';
 import { S1AuthGate, S1UserBadge } from '../auth/S1AuthGate';
+import { fetchProtectedSnapshot, safeExternalUrl } from '../auth/protectedData';
+
+interface PublicWeatherCardFile {
+  schema_version: string;
+  generated_at: string;
+  display_time: string;
+  roc_date: string;
+  roc_date_with_day: string;
+  month_day_label: string;
+  default_footer?: string;
+  hukou_weather: HukouWeatherCardData;
+}
+
+interface ProtectedIntelCardsPayload {
+  schema_version?: string;
+  generated_at?: string;
+  display_time?: string;
+  roc_date?: string;
+  roc_date_with_day?: string;
+  month_day_label?: string;
+  ai_mode?: string;
+  default_footer?: string;
+  intl_news: IntlNewsCardData;
+  pla_analysis: PlaAnalysisCardData;
+  candidate_pools: DailyCardsSnapshot['candidate_pools'];
+}
+
+function makeEmptyIntl(rocDateWithDay = ''): IntlNewsCardData {
+  return {
+    roc_date_with_day: rocDateWithDay,
+    date_range_label: '',
+    intl_items: [],
+    indopac_items: [],
+    strait_items: [],
+    mnd_recent_3d: [],
+    analysis: [],
+    judgment: '',
+    sources_note: ''
+  };
+}
+
+function makeEmptyPla(rocDate = ''): PlaAnalysisCardData {
+  return {
+    roc_date: rocDate,
+    topic_title: '',
+    topic_subtitle: '',
+    latest_mnd: null,
+    cur7: { aircraft_sum: 0, ships_sum: 0, ships_avg: 0, official_vessels_sum: 0 },
+    air_upper_fence: 20,
+    notable_table: [],
+    public_news: [],
+    facts: [],
+    analysis: [],
+    sources_list: []
+  };
+}
 
 const CARD_WIDTH = 1080;
 
@@ -79,6 +135,8 @@ export const DailyCardsStudio: React.FC = () => {
   const [weatherData, setWeatherData] = useState<HukouWeatherCardData | null>(null);
   const [intlData, setIntlData] = useState<IntlNewsCardData | null>(null);
   const [plaData, setPlaData] = useState<PlaAnalysisCardData | null>(null);
+  const [intelLoaded, setIntelLoaded] = useState(false);
+  const [intelError, setIntelError] = useState<string | null>(null);
   const [candidateBucket, setCandidateBucket] = useState<'intl' | 'indopac' | 'strait' | 'pla_cn'>('intl');
 
   // 等比預覽縮放（外層縮放，內層 exportNodeRef 維持 1080px 原始寬度供高清 PNG 匯出）
@@ -158,23 +216,40 @@ export const DailyCardsStudio: React.FC = () => {
 
   useEffect(() => {
     const cancelledRef = { current: false };
-    const url = `${import.meta.env.BASE_URL}data/daily_cards.json`;
+    // 僅抓取公開氣象快照（不含任何軍事新聞或敵情研析），確保未登入者完全無法取得非氣象情資
+    const url = `${import.meta.env.BASE_URL}data/weather_card.json`;
     fetch(url, { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<DailyCardsSnapshot>;
+        return res.json() as Promise<PublicWeatherCardFile>;
       })
-      .then((data) => {
+      .then((pub) => {
         if (cancelledRef.current) return;
-        setSnapshot(data);
-        setWeatherData(structuredClone(data.hukou_weather));
-        setIntlData(structuredClone(data.intl_news));
-        setPlaData(structuredClone(data.pla_analysis));
-        if (data.default_footer) setFooterText(data.default_footer);
+        const emptyIntl = makeEmptyIntl(pub.roc_date_with_day);
+        const emptyPla = makeEmptyPla(pub.roc_date);
+        const combined: DailyCardsSnapshot = {
+          schema_version: pub.schema_version || '1.0.0',
+          generated_at: pub.generated_at,
+          display_time: pub.display_time,
+          roc_date: pub.roc_date,
+          roc_date_with_day: pub.roc_date_with_day,
+          month_day_label: pub.month_day_label,
+          ai_mode: 'weather_public_only',
+          default_footer: pub.default_footer || '迅雷部隊關心您',
+          hukou_weather: pub.hukou_weather,
+          intl_news: emptyIntl,
+          pla_analysis: emptyPla,
+          candidate_pools: { intl: [], indopac: [], strait: [], pla_cn: [] }
+        };
+        setSnapshot(combined);
+        setWeatherData(structuredClone(pub.hukou_weather));
+        setIntlData((prev) => prev ?? emptyIntl);
+        setPlaData((prev) => prev ?? emptyPla);
+        if (pub.default_footer) setFooterText(pub.default_footer);
 
-        // 若靜態快照不是台灣今日或已超過 30 分鐘，立即於瀏覽器端直連 Open-Meteo 更新（0 秒等待 GitHub 排程）
-        if (isWeatherSnapshotStale(data.generated_at, 30)) {
-          void applyLiveWeather(data, cancelledRef);
+        // 若公開氣象快照不是台灣今日或已超過 30 分鐘，立即於瀏覽器端直連 Open-Meteo 更新（0 秒等待 GitHub 排程）
+        if (isWeatherSnapshotStale(pub.generated_at, 30)) {
+          void applyLiveWeather(combined, cancelledRef);
         }
       })
       .catch(async (err: unknown) => {
@@ -190,6 +265,57 @@ export const DailyCardsStudio: React.FC = () => {
       cancelledRef.current = true;
     };
   }, []);
+
+  // 僅於通過 Project S1 驗證（isActiveUser === true）後，才向 Supabase RLS 讀取軍事新聞與共情研析
+  useEffect(() => {
+    if (!isActiveUser) {
+      setIntelLoaded(false);
+      setIntelError(null);
+      setIntlData((prev) => (prev ? makeEmptyIntl(prev.roc_date_with_day) : null));
+      setPlaData((prev) => (prev ? makeEmptyPla(prev.roc_date) : null));
+      setSnapshot((prev) =>
+        prev
+          ? {
+              ...prev,
+              ai_mode: 'weather_public_only',
+              intl_news: makeEmptyIntl(prev.roc_date_with_day),
+              pla_analysis: makeEmptyPla(prev.roc_date),
+              candidate_pools: { intl: [], indopac: [], strait: [], pla_cn: [] }
+            }
+          : prev
+      );
+      return;
+    }
+
+    let cancelled = false;
+    setIntelError(null);
+    fetchProtectedSnapshot<ProtectedIntelCardsPayload>('intel_cards')
+      .then((intel) => {
+        if (cancelled) return;
+        setIntlData(structuredClone(intel.intl_news));
+        setPlaData(structuredClone(intel.pla_analysis));
+        setSnapshot((prev) =>
+          prev
+            ? {
+                ...prev,
+                ai_mode: intel.ai_mode || 'rss_deterministic',
+                intl_news: intel.intl_news,
+                pla_analysis: intel.pla_analysis,
+                candidate_pools: intel.candidate_pools || { intl: [], indopac: [], strait: [], pla_cn: [] }
+              }
+            : prev
+        );
+        setIntelLoaded(true);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setIntelError(err instanceof Error ? err.message : '無法讀取受保護軍事情報快照');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isActiveUser]);
 
   useEffect(() => {
     const updateMetrics = () => {
@@ -624,7 +750,17 @@ export const DailyCardsStudio: React.FC = () => {
           sectionTitle={activeCard === 'intl_news' ? '國際軍事新聞圖卡' : '共情敵情研析圖卡'}
           showWeatherLink={false}
         >
-        {/* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */}
+        {intelError ? (
+          <div className="rounded-xl border border-red-500/40 bg-red-950/30 p-6 text-center max-w-lg mx-auto my-8">
+            <h2 className="text-base font-bold text-white">無法讀取受保護情資快照</h2>
+            <p className="text-xs text-slate-300 mt-2">{intelError}</p>
+          </div>
+        ) : !intelLoaded ? (
+          <div className="py-16 text-center text-sky-300 text-sm font-bold">
+            已驗證 Project S1 權限，正在從加密情資庫載入軍事新聞與共情研析...
+          </div>
+        ) : (
+        /* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
           <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs text-slate-300 mb-3">
@@ -840,11 +976,11 @@ export const DailyCardsStudio: React.FC = () => {
                         <div className="text-[10px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
                           <span>{cand.date_short || '近期'}</span>
                           <span>來源：{cand.source}</span>
-                          {cand.url && (
+                          {safeExternalUrl(cand.url) && (
                             <a
-                              href={cand.url}
+                              href={safeExternalUrl(cand.url)!}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="inline-flex items-center gap-0.5 text-sky-400 hover:underline"
                             >
                               原文 <ExternalLink className="w-2.5 h-2.5" />
@@ -872,6 +1008,7 @@ export const DailyCardsStudio: React.FC = () => {
             </section>
           </div>
         </div>
+        )}
         </S1AuthGate>
         )}
       </main>

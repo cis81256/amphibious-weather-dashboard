@@ -9,12 +9,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchOfficialMndLedger } from './fetch_mnd.mjs';
+import { downloadProtectedSnapshot, uploadProtectedSnapshot } from './lib/intelIngestClient.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OSINT_DATA_DIR = path.join(ROOT_DIR, 'data', 'osint');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'web', 'public', 'data', 'osint_snapshot.json');
+const LOCAL_CACHE_DIR = path.join(ROOT_DIR, '.local_cache');
+const OUTPUT_PATH = path.join(LOCAL_CACHE_DIR, 'osint_snapshot.json');
+const LEDGER_CACHE_PATH = path.join(LOCAL_CACHE_DIR, 'mnd_ledger.json');
 
 const WMO_WEATHER_ZH = {
   0: '晴朗',
@@ -688,18 +691,25 @@ async function main() {
   ]);
 
   // 1. 直接即時抓取國防部官網近 30 日官方公開動態（零示範資料）
+  await fs.mkdir(LOCAL_CACHE_DIR, { recursive: true });
   let ledger;
   try {
     ledger = await fetchOfficialMndLedger(30);
     if (ledger.length > 0) {
-      await fs.writeFile(path.join(OSINT_DATA_DIR, 'mnd_ledger.json'), JSON.stringify(ledger, null, 2), 'utf8');
+      await fs.writeFile(LEDGER_CACHE_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+      await uploadProtectedSnapshot('mnd_ledger', ledger);
       console.log(`[osint] Live MND fetch OK: ${ledger.length} official reports (${ledger[0].date} ~ ${ledger.at(-1).date})`);
     } else {
       throw new Error('Empty MND response');
     }
   } catch (err) {
-    console.warn(`[osint] Live MND fetch failed (${err.message}), using last saved official MND archive.`);
-    ledger = JSON.parse(await fs.readFile(path.join(OSINT_DATA_DIR, 'mnd_ledger.json'), 'utf8'));
+    console.warn(`[osint] Live MND fetch failed (${err.message}), trying protected Supabase mnd_ledger backup.`);
+    ledger = await downloadProtectedSnapshot('mnd_ledger');
+    if (!Array.isArray(ledger) || ledger.length === 0) {
+      ledger = JSON.parse(await fs.readFile(LEDGER_CACHE_PATH, 'utf8'));
+    } else {
+      await fs.writeFile(LEDGER_CACHE_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+    }
   }
 
   const [cwaStatus, aviationMap] = await Promise.all([
@@ -763,7 +773,8 @@ async function main() {
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(snapshot, null, 2), 'utf8');
-  console.log(`[osint] Wrote ${OUTPUT_PATH} (${evaluatedSites.length} North sites, ${ledgerAnalysis.entries.length} official MND rows)`);
+  await uploadProtectedSnapshot('osint_snapshot', snapshot);
+  console.log(`[osint] Wrote ${OUTPUT_PATH} & uploaded protected osint_snapshot (${evaluatedSites.length} North sites, ${ledgerAnalysis.entries.length} official MND rows)`);
   console.log(`[osint] 2D Matrix => ENV: ${riskMatrix.env_axis.label} | IW: ${riskMatrix.iw_axis.label}`);
 }
 

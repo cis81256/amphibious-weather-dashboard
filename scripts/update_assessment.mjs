@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { fetch7DayWeatherForBeaches } from './cwa_client.mjs';
 import { evaluateBeachDay } from './engine.mjs';
 import { syncToSupabase } from './supabase_sync.mjs';
+import { uploadProtectedSnapshot } from './lib/intelIngestClient.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -151,11 +152,15 @@ async function main() {
     geojson: enrichedGeojson
   };
 
-  const outDir = path.join(ROOT, 'web', 'public', 'data');
-  await fs.mkdir(outDir, { recursive: true });
-  const outPath = path.join(outDir, 'latest.json');
-  await fs.writeFile(outPath, JSON.stringify(snapshot, null, 2), 'utf-8');
-  console.log(`已寫入前端靜態評估快照: ${outPath}`);
+  // 寫入本機暫存（.gitignore，不進公開 Git / GitHub Pages），並上傳至受 RLS 保護之 Supabase intel_snapshots
+  const cacheDir = path.join(ROOT, '.local_cache');
+  await fs.mkdir(cacheDir, { recursive: true });
+  const cachePath = path.join(cacheDir, 'latest.json');
+  await fs.writeFile(cachePath, JSON.stringify(snapshot, null, 2), 'utf-8');
+  console.log(`已寫入本機評估暫存: ${cachePath}`);
+
+  const ingestRes = await uploadProtectedSnapshot('latest', snapshot);
+  console.log(`受保護 intel_snapshots 上傳狀態:`, ingestRes);
 
   const syncRes = await syncToSupabase({
     supabaseUrl,

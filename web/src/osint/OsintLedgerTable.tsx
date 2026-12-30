@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Table2, Download, Search, ExternalLink } from 'lucide-react';
 import type { LedgerEntry, OsintSnapshot } from './types';
+import { safeExternalUrl } from '../auth/protectedData';
 
 interface OsintLedgerTableProps {
   snapshot: OsintSnapshot;
@@ -172,15 +173,17 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono-num text-xs font-bold text-sky-300">{row.interval}</span>
-              <a
-                href={row.source_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline shrink-0"
-              >
-                國防部原頁
-                <ExternalLink className="w-3 h-3" />
-              </a>
+              {safeExternalUrl(row.source_url) && (
+                <a
+                  href={safeExternalUrl(row.source_url)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline shrink-0"
+                >
+                  國防部原頁
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center font-mono-num text-xs">
@@ -271,15 +274,19 @@ export const OsintLedgerTable: React.FC<OsintLedgerTableProps> = ({ snapshot }) 
                   </div>
                 </td>
                 <td className="py-2.5 pl-3 whitespace-nowrap">
-                  <a
-                    href={row.source_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-sky-400 hover:underline font-medium"
-                  >
-                    國防部原頁
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {safeExternalUrl(row.source_url) ? (
+                    <a
+                      href={safeExternalUrl(row.source_url)!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-sky-400 hover:underline font-medium"
+                    >
+                      國防部原頁
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="text-xs text-slate-500">—</span>
+                  )}
                 </td>
               </tr>
             ))}

@@ -9,6 +9,7 @@ import { OsintLedgerTable } from './OsintLedgerTable';
 import { OsintWarningIndicators, OsintForceBrief } from './OsintIWBoard';
 import { OsintMethodology } from './OsintMethodology';
 import { OsintPrintBriefing } from './OsintPrintBriefing';
+import { fetchProtectedSnapshot } from '../auth/protectedData';
 
 export type OsintTab = 'overview' | 'windows' | 'ledger' | 'intel';
 
@@ -27,12 +28,7 @@ export const OsintDashboardView: React.FC<OsintDashboardViewProps> = ({
 
   useEffect(() => {
     let cancelled = false;
-    const url = `${import.meta.env.BASE_URL}data/osint_snapshot.json`;
-    fetch(url, { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<OsintSnapshot>;
-      })
+    fetchProtectedSnapshot<OsintSnapshot>('osint_snapshot')
       .then((data) => {
         if (cancelled) return;
         setSnapshot(data);
