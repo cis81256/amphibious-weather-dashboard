@@ -201,6 +201,42 @@ function decodeXmlEntities(str) {
     .trim();
 }
 
+const JUNK_PORTAL_SOURCE_RE =
+  /(蕃新聞|yam|pchome|msn|line\s*today|yahoo|奇摩|ctwant|nownews|ettoday|三立|民視|壹蘋|中天|東森|鏡週刊|香港01|星島|大紀元|新唐人)/i;
+
+const AUTHORITATIVE_SOURCE_RE =
+  /(中央社|中央通訊社|\bCNA\b|路透|Reuters|美聯社|\bAP\b|法新社|\bAFP\b|NHK|韓聯社|Yonhap|聯合報|聯合新聞網|經濟日報|自由時報|公視|軍聞社|青年日報|USNI|Defense News|Breaking Defense|Naval News|BBC|德國之聲|美國之音)/i;
+
+function normalizeFeedSource(raw) {
+  const s = String(raw || '').trim();
+  if (!s || JUNK_PORTAL_SOURCE_RE.test(s)) return '';
+  if (/中央社|中央通訊社|\bCNA\b/i.test(s)) return '中央社';
+  if (/路透|Reuters/i.test(s)) return '路透社';
+  if (/韓聯社|Yonhap/i.test(s)) return '韓聯社';
+  if (/美聯社|\bAP\b/i.test(s)) return '美聯社';
+  if (/法新社|\bAFP\b/i.test(s)) return '法新社';
+  if (/聯合新聞網|聯合報/i.test(s)) return '聯合報';
+  if (/自由時報/i.test(s)) return '自由時報';
+  if (/軍聞社/i.test(s)) return '軍聞社';
+  if (/青年日報/i.test(s)) return '青年日報';
+  if (/公視/i.test(s)) return '公視';
+  return s;
+}
+
+function cleanRssSnippet(rawDesc, title) {
+  const clean = decodeXmlEntities(rawDesc)
+    .replace(/^[（(]\s*(?:中央社|路透|美聯社|法新社)[^）)]{0,28}(?:報導|電|專電)\s*[）)]\s*/u, '')
+    .replace(/\s*[-｜|]\s*[^-｜|]{2,18}\s*$/u, '')
+    .replace(/\s+([。，、；：！？])/gu, '$1')
+    .trim();
+  if (!clean || clean.length < 24) return '';
+  const stem = title.replace(/\s+/g, '').slice(0, 14);
+  if (stem && clean.replace(/\s+/g, '').startsWith(stem) && clean.length <= title.length + 18) {
+    return '';
+  }
+  return clean.slice(0, 120);
+}
+
 function parseRssItems(xml, defaultSource, limit = 15) {
   const items = [];
   const matches = xml.matchAll(/<item\b[\s\S]*?<\/item>/gi);
@@ -213,14 +249,17 @@ function parseRssItems(xml, defaultSource, limit = 15) {
     const sourceRaw = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i)?.[1] || '';
 
     let title = decodeXmlEntities(titleRaw);
-    let source = decodeXmlEntities(sourceRaw) || defaultSource;
+    let rawSource = decodeXmlEntities(sourceRaw) || defaultSource;
     if (title.includes(' - ')) {
       const idx = title.lastIndexOf(' - ');
       if (idx > 6 && title.length - idx < 32) {
-        if (!sourceRaw) source = title.slice(idx + 3).trim();
+        if (!sourceRaw) rawSource = title.slice(idx + 3).trim();
         title = title.slice(0, idx).trim();
       }
     }
+    // 剔除轉載入口／農場雜訊來源（如蕃新聞、Yahoo、MSN、LINE TODAY 等）
+    if (JUNK_PORTAL_SOURCE_RE.test(rawSource)) continue;
+    const source = normalizeFeedSource(rawSource) || defaultSource;
     const link = decodeXmlEntities(linkRaw);
     let dateIso = '';
     let dateShort = '';
@@ -237,11 +276,12 @@ function parseRssItems(xml, defaultSource, limit = 15) {
         dateShort = `${Number(tp.slice(5, 7))}/${Number(tp.slice(8, 10))}`;
       }
     }
-    const snippet = decodeXmlEntities(descRaw).slice(0, 140);
+    const snippet = cleanRssSnippet(descRaw, title);
     if (title && title.length >= 6) {
       items.push({
         title,
-        summary: snippet && snippet !== title ? snippet : `${dateShort ? `${dateShort} ` : ''}${title}（來源：${source}）`,
+        summary: snippet,
+        has_real_summary: Boolean(snippet),
         source,
         date_iso: dateIso,
         date_short: dateShort,
@@ -254,18 +294,25 @@ function parseRssItems(xml, defaultSource, limit = 15) {
 }
 
 const MIL_RELEVANCE_RE =
-  /共機|共艦|共軍|解放軍|東部戰區|聯合戰備警巡|戰備警巡|國防部|國軍|軍聞社|航艦|航母|遼寧艦|山東艦|福建艦|兩棲|登陸|軍演|演訓|飛彈|導彈|戰機|轟炸機|無人機|防空|潛艦|驅逐艦|護衛艦|海警|防衛省|自衛隊|印太|美軍|北約|俄烏|烏克蘭|俄軍|烏軍|以色列|紅海|胡塞|中東|空襲|軍援|軍售|Navy|Defense|Missile|Carrier|Fleet|PLA|Military|Drone|Strike|Submarine|Air Force/i;
+  /共機|共艦|共軍|解放軍|東部戰區|聯合戰備警巡|戰備警巡|國防部|國軍|軍聞社|航艦|航母|遼寧艦|山東艦|福建艦|兩棲|登陸|軍演|演訓|飛彈|導彈|戰機|轟炸機|無人機|防空|潛艦|驅逐艦|護衛艦|海警|防衛省|自衛隊|印太|美軍|北約|俄烏|烏克蘭|俄軍|烏軍|以色列|紅海|胡塞|中東|空襲|軍援|軍售|安理會|核潛艇|煉油廠|油輪|海軍|空軍|陸軍|Navy|Defense|Missile|Carrier|Fleet|PLA|Military|Drone|Strike|Submarine|Air Force/i;
 
 function rankAndDedupe(list, maxCount = 12) {
   const seen = new Set();
   const scored = [];
   for (const item of list) {
+    if (JUNK_PORTAL_SOURCE_RE.test(item.source || '')) continue;
     const key = item.title.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 18).toLowerCase();
     if (!key || seen.has(key)) continue;
     seen.add(key);
     const isZh = /[\u4e00-\u9fff]/.test(item.title);
     const isMil = MIL_RELEVANCE_RE.test(`${item.title} ${item.summary}`);
-    const score = (isZh ? 10 : 0) + (isMil ? 20 : 0) + (item.lang === 'zh-TW' ? 6 : 0);
+    const isAuth = AUTHORITATIVE_SOURCE_RE.test(item.source || '');
+    const score =
+      (isZh ? 10 : 0) +
+      (isMil ? 22 : 0) +
+      (item.lang === 'zh-TW' ? 6 : 0) +
+      (isAuth ? 14 : 0) +
+      (item.has_real_summary ? 12 : 0);
     scored.push({ item, score });
   }
   scored.sort((a, b) => b.score - a.score || (b.item.date_iso || '').localeCompare(a.item.date_iso || ''));
@@ -450,6 +497,12 @@ async function fetchLiveMilitaryFeeds() {
     {
       bucket: 'intl',
       lang: 'zh-TW',
+      source: '中央社',
+      url: 'https://feeds.feedburner.com/rsscna/intworld'
+    },
+    {
+      bucket: 'intl',
+      lang: 'zh-TW',
       source: 'Google新聞-國際軍事',
       url: 'https://news.google.com/rss/search?q=(%E4%BF%84%E7%83%8F+OR+%E7%83%8F%E5%85%8B%E8%98%AD+OR+%E4%B8%AD%E6%9D%B1+OR+%E5%8C%97%E7%B4%84+OR+%E7%B4%85%E6%B5%B7)+(%E8%BB%8D%E4%BA%8B+OR+%E7%A9%BA%E8%A5%B2+OR+%E9%A3%9B%E5%BD%88+OR+%E7%84%A1%E4%BA%BA%E6%A9%9F)+when:5d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant'
     },
@@ -468,6 +521,12 @@ async function fetchLiveMilitaryFeeds() {
     {
       bucket: 'indopac',
       lang: 'zh-TW',
+      source: '中央社',
+      url: 'https://feeds.feedburner.com/rsscna/intworld'
+    },
+    {
+      bucket: 'indopac',
+      lang: 'zh-TW',
       source: 'Google新聞-印太動態',
       url: 'https://news.google.com/rss/search?q=(%E6%97%A5%E6%9C%AC%E9%98%B2%E8%A1%9B%E7%9C%81+OR+%E8%87%AA%E8%A1%9B%E9%9A%8A+OR+%E5%8D%B0%E5%A4%AA+OR+%E5%8D%97%E6%B5%B7+OR+%E7%BE%8E%E8%BB%8D)+(%E8%BB%8D%E6%BC%94+OR+%E9%A3%9B%E5%BD%88+OR+%E8%89%A6%E9%9A%8A+OR+%E6%88%B0%E6%A9%9F+OR+%E9%98%B2%E8%A1%9B)+when:5d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant'
     },
@@ -482,6 +541,18 @@ async function fetchLiveMilitaryFeeds() {
       lang: 'en',
       source: 'Naval News',
       url: 'https://www.navalnews.com/feed/'
+    },
+    {
+      bucket: 'strait',
+      lang: 'zh-TW',
+      source: '中央社',
+      url: 'https://feeds.feedburner.com/rsscna/mainland'
+    },
+    {
+      bucket: 'strait',
+      lang: 'zh-TW',
+      source: '中央社',
+      url: 'https://feeds.feedburner.com/rsscna/politics'
     },
     {
       bucket: 'strait',
@@ -633,12 +704,19 @@ function trimTitle(str, max = 22) {
 
 function buildDeterministicCards(pools, mndSummary, tp) {
   const pick3 = (arr, fallback) => {
-    const picked = arr.slice(0, 3).map((x) => ({
-      title: trimTitle(x.title, 20),
-      body: `${x.date_short ? `${x.date_short} ` : ''}${x.title}。（來源：${x.source}）`,
-      source: x.source,
-      url: x.url || ''
-    }));
+    const picked = arr.slice(0, 3).map((x) => {
+      const cleanSrc = normalizeFeedSource(x.source);
+      const srcPrefix = cleanSrc ? `據${cleanSrc}報導，` : '外電報導指出，';
+      const bodyText = x.has_real_summary
+        ? `${x.date_short ? `${x.date_short} ` : ''}${x.summary}${/[。！？]$/.test(x.summary) ? '' : '。'}`
+        : `${x.date_short ? `${x.date_short} ` : ''}${srcPrefix}${x.title}，相關動態與區域影響持續追蹤。`;
+      return {
+        title: trimTitle(x.title, 22),
+        body: bodyText,
+        source: cleanSrc || x.source,
+        url: x.url || ''
+      };
+    });
     return picked.length ? picked : fallback;
   };
 

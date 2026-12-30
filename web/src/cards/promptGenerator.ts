@@ -5,8 +5,10 @@ import type {
   IntlNewsCardData,
   PlaAnalysisCardData
 } from './types';
-import { dedupeAndFillNews, formatRocDateBadge } from './newsUtils';
+import { dedupeAndFillNews, formatCleanSourcesNote, formatRocDateBadge } from './newsUtils';
 import { toWeatherCard, type ThunderCardEditorialOverrides } from './thunderCardAdapter';
+import { INTL_NEWS_THEMES, type IntlNewsDensity } from './intlNewsThemes';
+import { parseIntlCardDateLabels } from './IntlNewsCardTemplate';
 
 export interface PromptArtStyle {
   id: string;
@@ -52,6 +54,16 @@ export const PROMPT_ART_STYLES: ReadonlyArray<PromptArtStyle> = [
       '高留白雙欄非對稱網格、粗黑體超大核心數字（如氣溫或共機架次）、精煉色塊對比（白／深藍／警示紅／重點黃），去花俏裝飾的雜誌級資訊海報。'
   }
 ];
+
+export const INTL_PROMPT_ART_STYLES: ReadonlyArray<PromptArtStyle> = INTL_NEWS_THEMES.map((t) => ({
+  id: t.id,
+  label: t.label,
+  visualBrief: t.promptBrief
+}));
+
+export function getPromptStylesForCard(cardKind: CardKind): ReadonlyArray<PromptArtStyle> {
+  return cardKind === 'intl_news' ? INTL_PROMPT_ART_STYLES : PROMPT_ART_STYLES;
+}
 
 function computeOverlapTextForPrompt(sunrise: string | null | undefined, highTides: string[] | undefined): {
   solarRange: string;
@@ -120,15 +132,28 @@ export interface BuildPromptParams {
   weatherData: HukouWeatherCardData;
   weatherOverrides: ThunderCardEditorialOverrides;
   intlData: IntlNewsCardData;
+  intlDensity?: IntlNewsDensity;
+  showMndTable?: boolean;
   plaData: PlaAnalysisCardData;
   footerText: string;
   showFooter: boolean;
 }
 
 export function buildCardAiPrompt(params: BuildPromptParams): string {
-  const style =
-    PROMPT_ART_STYLES.find((s) => s.id === params.styleId) || PROMPT_ART_STYLES[0];
-  const { cardKind, snapshot, weatherData, weatherOverrides, intlData, plaData, footerText, showFooter } = params;
+  const styles = getPromptStylesForCard(params.cardKind);
+  const style = styles.find((s) => s.id === params.styleId) || styles[0];
+  const {
+    cardKind,
+    snapshot,
+    weatherData,
+    weatherOverrides,
+    intlData,
+    intlDensity = 'compact_large',
+    showMndTable = false,
+    plaData,
+    footerText,
+    showFooter
+  } = params;
 
   if (cardKind === 'weather') {
     const wc = toWeatherCard(
@@ -216,53 +241,85 @@ export function buildCardAiPrompt(params: BuildPromptParams): string {
   }
 
   if (cardKind === 'intl_news') {
-    const dateBadge = formatRocDateBadge(intlData.roc_date_with_day);
-    const intlItems = dedupeAndFillNews(intlData.intl_items, snapshot.candidate_pools.intl, 3, []);
+    const isCompact = intlDensity === 'compact_large';
+    const { topDateLabel, monthDayTitle } = parseIntlCardDateLabels(intlData.roc_date_with_day);
+    const intlLimit = isCompact ? 2 : 3;
+    const indoLimit = isCompact ? 2 : 3;
+    const straitLimit = isCompact ? 1 : 2;
+    const analysisLimit = isCompact ? 2 : 4;
+
+    const intlItems = dedupeAndFillNews(intlData.intl_items, snapshot.candidate_pools.intl, intlLimit, []);
     const used1 = intlItems.map((i) => i.title);
-    const indoItems = dedupeAndFillNews(intlData.indopac_items, snapshot.candidate_pools.indopac, 3, used1);
+    const indoItems = dedupeAndFillNews(intlData.indopac_items, snapshot.candidate_pools.indopac, indoLimit, used1);
     const used2 = [...used1, ...indoItems.map((i) => i.title)];
-    const straitItems = dedupeAndFillNews(intlData.strait_items, snapshot.candidate_pools.strait, 2, used2);
+    const straitItems = dedupeAndFillNews(intlData.strait_items, snapshot.candidate_pools.strait, straitLimit, used2);
+    const analysisItems = intlData.analysis.slice(0, analysisLimit);
 
     const fmtList = (list: typeof intlItems) =>
-      list.map((it, i) => `  ${i + 1}. 【${it.title}】${it.body}`).join('\n');
+      list.map((it, i) => `  ${i + 1}. ● 【${it.title}】\n     ${it.body}`).join('\n');
 
     const mndLines = intlData.mnd_recent_3d
       .slice(0, 3)
       .map((r) => `  • ${r.date}：共機 ${r.aircraft} 架次｜共艦 ${r.ships} 艘次｜公務船 ${r.official_vessels} 艘次`)
       .join('\n');
 
-    const analysisLines = intlData.analysis
-      .map((a) => `  • ${a.region}：${a.text}`)
+    const analysisLines = analysisItems
+      .map((a, i) => `  ${i + 1}. ● 【${a.region}】\n     ${a.text}`)
       .join('\n');
 
-    return [
-      `請幫我製作一張「國際軍事新聞」高質感每日簡報圖卡（9:16 手機直式），完整呈現以下當日公開軍情與情報研析：`,
+    const includeMnd = !isCompact || showMndTable;
+    const densityGuide = isCompact
+      ? '- 版面密度：大字精要版（2+2+1+2 則），務必採超大字級（主標題 ≥64px、分區標籤 ≥42px、新聞標題 ≥42px、內文 ≥33px），每則精簡 2～3 行並以清晰橫線分隔，確保手機 LINE 不需放大即可一眼讀完，嚴禁縮小字體硬塞內容！'
+      : '- 版面密度：完整詳報版（3+3+2 則＋國防部近 3 日數據表＋綜合判斷），標題字級 ≥34px、內文 ≥27px，層級分明、留白足夠、高對比易讀。';
+
+    const sections: string[] = [
+      `請幫我製作一張「${monthDayTitle} 國際・軍事新聞」超大字體、高吸睛度每日情報圖卡（9:16 手機直式，1080×1920），嚴格依照以下真實情資與視覺版型繪製：`,
       ``,
       commonRules(footerText, showFooter, style),
+      densityGuide,
       ``,
-      `【頁首】`,
-      `- 主標題：國際軍事新聞（單行不可斷字）`,
-      `- 日期徽章：${dateBadge}（${intlData.date_range_label}）`,
+      `【頁首設計】`,
+      `- 右上角斜切民國日期框：${topDateLabel}`,
+      `- 大標題（單行特粗不換行，左側配亮色粗豎線或雙斜槓）：${monthDayTitle} 國際・軍事新聞`,
       ``,
-      `【一、國際現勢】`,
+      `【分區一｜國際現勢】`,
       fmtList(intlItems),
       ``,
-      `【二、亞太動態】`,
+      `【分區二｜亞太動態】`,
       fmtList(indoItems),
       ``,
-      `【三、兩岸軍情（含國防部每日 06:00 統計表）】`,
-      mndLines,
-      fmtList(straitItems),
+      `【分區三｜兩岸軍情】`,
+      fmtList(straitItems)
+    ];
+
+    if (includeMnd && mndLines) {
+      sections.push(`- 附表（國防部每日 06:00 通報）：\n${mndLines}`);
+    }
+
+    sections.push(
       ``,
-      `【四、情報研析】`,
-      analysisLines,
+      `【分區四｜情報研析】`,
+      analysisLines
+    );
+
+    if (!isCompact && intlData.judgment) {
+      sections.push(``, `【綜合判斷（高對比醒目重點條）】`, `- ${intlData.judgment}`);
+    }
+
+    const cleanSources = formatCleanSourcesNote(
+      [...intlItems, ...indoItems, ...straitItems],
+      includeMnd || intlData.mnd_recent_3d.length > 0
+    );
+    sections.push(
       ``,
-      `【綜合判斷（高對比醒目色塊）】`,
-      `- ${intlData.judgment}`,
-      ``,
-      `【頁尾來源】`,
-      `- ${intlData.sources_note}`
-    ].join('\n');
+      `【頁尾落款】`,
+      `- 左下角精簡來源：來源：${cleanSources}（${monthDayTitle}彙整）`,
+      showFooter && footerText.trim()
+        ? `- 右下角斜切部隊落款緞帶：「${footerText.trim()}」`
+        : `- 右下角不放置單位落款`
+    );
+
+    return sections.join('\n');
   }
 
   // pla_analysis（共情敵情研析）

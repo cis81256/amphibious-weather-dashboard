@@ -1,7 +1,11 @@
 import React from 'react';
-import type { CandidateNewsItem, IntlNewsCardData } from './types';
-import { XunleiCardFooter, XunleiCardHeader, XunleiSectionPanel } from './CardChrome';
-import { dedupeAndFillNews, formatRocDateBadge } from './newsUtils';
+import type { CandidateNewsItem, IntlNewsCardData, NewsItem } from './types';
+import { dedupeAndFillNews, formatCleanSourcesNote } from './newsUtils';
+import {
+  getIntlNewsTheme,
+  type IntlNewsDensity,
+  type IntlNewsThemeId
+} from './intlNewsThemes';
 
 interface IntlNewsCardTemplateProps {
   data: IntlNewsCardData;
@@ -12,34 +16,210 @@ interface IntlNewsCardTemplateProps {
   };
   footerText: string;
   showFooter: boolean;
+  themeId?: IntlNewsThemeId;
+  density?: IntlNewsDensity;
+  showMndTable?: boolean;
+}
+
+/**
+ * 解析民國日期字串（如 "115.12.29.(二)" 或 "115.12.29."）取得：
+ * - topDateLabel: "115.12.29."
+ * - monthDayTitle: "12月29日"
+ */
+export function parseIntlCardDateLabels(rocDateWithDay: string): {
+  topDateLabel: string;
+  monthDayTitle: string;
+} {
+  const m = String(rocDateWithDay || '').match(/(\d{2,3})\.(\d{1,2})\.(\d{1,2})/);
+  if (!m) {
+    return {
+      topDateLabel: rocDateWithDay || '115.01.01.',
+      monthDayTitle: '今日'
+    };
+  }
+  const y = m[1];
+  const mo = String(Number(m[2])).padStart(2, '0');
+  const d = String(Number(m[3])).padStart(2, '0');
+  return {
+    topDateLabel: `${y}.${mo}.${d}.`,
+    monthDayTitle: `${Number(m[2])}月${Number(m[3])}日`
+  };
+}
+
+/**
+ * 精簡內文字數以維持大字版面俐落（約 2～3 行，確保在 390px 手機免放大閱讀）
+ */
+function trimBodyForDensity(body: string, maxChars: number): string {
+  const clean = String(body || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const sliced = clean.slice(0, maxChars);
+  const lastStop = Math.max(sliced.lastIndexOf('。'), sliced.lastIndexOf('；'), sliced.lastIndexOf('，'));
+  if (lastStop >= Math.floor(maxChars * 0.65)) {
+    return sliced.slice(0, lastStop + 1);
+  }
+  return `${sliced.replace(/[，、；：]+$/, '')}…`;
 }
 
 export const IntlNewsCardTemplate: React.FC<IntlNewsCardTemplateProps> = ({
   data,
   candidatePools,
   footerText,
-  showFooter
+  showFooter,
+  themeId = 'thunder_cyan',
+  density = 'compact_large',
+  showMndTable = false
 }) => {
-  const dateBadge = formatRocDateBadge(data.roc_date_with_day);
+  const theme = getIntlNewsTheme(themeId);
+  const isCompact = density === 'compact_large';
+  const { topDateLabel, monthDayTitle } = parseIntlCardDateLabels(data.roc_date_with_day);
 
-  // 渲染前跨區塊與區塊內標題去重＋精簡內文，避免相同報導重複出現或內文重貼標題
-  const intlItems = dedupeAndFillNews(data.intl_items, candidatePools?.intl || [], 3, []);
+  // 跨區塊與區塊內標題去重＋依版型密度取則數（大字精要 2+2+1 / 完整詳報 3+3+2）
+  const intlLimit = isCompact ? 2 : 3;
+  const indoLimit = isCompact ? 2 : 3;
+  const straitLimit = isCompact ? 1 : 2;
+  const analysisLimit = isCompact ? 2 : 4;
+
+  const intlItems = dedupeAndFillNews(data.intl_items, candidatePools?.intl || [], intlLimit, []);
   const usedAfterIntl = intlItems.map((i) => i.title);
-  const indopacItems = dedupeAndFillNews(data.indopac_items, candidatePools?.indopac || [], 3, usedAfterIntl);
+  const indopacItems = dedupeAndFillNews(data.indopac_items, candidatePools?.indopac || [], indoLimit, usedAfterIntl);
   const usedAfterIndo = [...usedAfterIntl, ...indopacItems.map((i) => i.title)];
-  const straitItems = dedupeAndFillNews(data.strait_items, candidatePools?.strait || [], 2, usedAfterIndo);
+  const straitItems = dedupeAndFillNews(data.strait_items, candidatePools?.strait || [], straitLimit, usedAfterIndo);
+  const analysisItems = data.analysis.slice(0, analysisLimit);
 
-  const renderNewsList = (items: typeof intlItems) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  // 手機優先超大字級：大字精要 42px 標 / 33px 文；完整詳報 34px 標 / 27px 文
+  const headlineSize = isCompact ? 42 : 34;
+  const bodySize = isCompact ? 33 : 27;
+  const badgeSize = isCompact ? 42 : 36;
+  const bulletSize = isCompact ? 24 : 18;
+  const bodyCharCap = isCompact ? 76 : 96;
+
+  const renderBullet = () => {
+    if (theme.bulletShape === 'circle') {
+      return (
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'inline-block',
+            width: `${bulletSize}px`,
+            height: `${bulletSize}px`,
+            borderRadius: '9999px',
+            background: theme.bulletColor,
+            flexShrink: 0,
+            marginTop: `${Math.round((headlineSize * 1.25 - bulletSize) / 2)}px`
+          }}
+        />
+      );
+    }
+    if (theme.bulletShape === 'diamond') {
+      const sz = Math.round(bulletSize * 0.78);
+      return (
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'inline-block',
+            width: `${sz}px`,
+            height: `${sz}px`,
+            background: theme.bulletColor,
+            transform: 'rotate(45deg)',
+            flexShrink: 0,
+            marginTop: `${Math.round((headlineSize * 1.25 - sz) / 2)}px`,
+            marginLeft: '3px',
+            marginRight: '3px'
+          }}
+        />
+      );
+    }
+    const sq = Math.round(bulletSize * 0.82);
+    return (
+      <span
+        aria-hidden="true"
+        style={{
+          display: 'inline-block',
+          width: `${sq}px`,
+          height: `${sq}px`,
+          borderRadius: '3px',
+          background: theme.bulletColor,
+          flexShrink: 0,
+          marginTop: `${Math.round((headlineSize * 1.25 - sq) / 2)}px`
+        }}
+      />
+    );
+  };
+
+  const renderSection = (title: string, children: React.ReactNode) => (
+    <section
+      style={{
+        background: theme.panelBg,
+        border: `3.5px solid ${theme.panelBorder}`,
+        borderRadius: `${theme.panelRadius}px`,
+        padding: isCompact ? '18px 28px 22px' : '16px 26px 20px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: isCompact ? '16px' : '14px'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            background: theme.badgeBg,
+            color: theme.badgeColor,
+            fontSize: `${badgeSize}px`,
+            fontWeight: 900,
+            lineHeight: 1.08,
+            letterSpacing: '0.04em',
+            padding: theme.badgeSkewed ? '9px 52px 9px 26px' : '8px 34px 8px 22px',
+            borderRadius: theme.badgeSkewed ? '10px 6px 6px 10px' : '8px',
+            clipPath: theme.badgeSkewed ? 'polygon(0 0, 100% 0, 89% 100%, 0% 100%)' : undefined,
+            fontStyle: theme.badgeSkewed ? 'italic' : 'normal',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          {title}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+
+  const renderNewsItems = (items: NewsItem[]) => (
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
       {items.map((item, idx) => (
-        <div key={`${item.title}-${idx}`} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-          <span className="xl-square-bullet" />
+        <div
+          key={`${item.title}-${idx}`}
+          style={{
+            paddingTop: idx === 0 ? '2px' : isCompact ? '16px' : '13px',
+            paddingBottom: idx === items.length - 1 ? '2px' : isCompact ? '16px' : '13px',
+            borderTop: idx === 0 ? 'none' : `2px solid ${theme.dividerColor}`,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '16px'
+          }}
+        >
+          {renderBullet()}
           <div style={{ minWidth: 0, flex: '1 1 auto' }}>
-            <div style={{ fontSize: '25px', fontWeight: 900, lineHeight: 1.32, color: 'var(--xl-accent-yellow)' }}>
+            <div
+              style={{
+                fontSize: `${headlineSize}px`,
+                fontWeight: 900,
+                lineHeight: 1.24,
+                letterSpacing: '0.01em',
+                color: theme.headlineColor
+              }}
+            >
               {item.title}
             </div>
-            <div style={{ fontSize: '21px', fontWeight: 500, lineHeight: 1.48, color: 'var(--xl-text-secondary)', marginTop: '4px' }}>
-              {item.body}
+            <div
+              style={{
+                fontSize: `${bodySize}px`,
+                fontWeight: 700,
+                lineHeight: 1.44,
+                color: theme.bodyColor,
+                marginTop: '6px'
+              }}
+            >
+              {trimBodyForDensity(item.body, bodyCharCap)}
             </div>
           </div>
         </div>
@@ -47,130 +227,351 @@ export const IntlNewsCardTemplate: React.FC<IntlNewsCardTemplateProps> = ({
     </div>
   );
 
+  const shouldRenderMnd = !isCompact || showMndTable;
+
+  const shortSource = formatCleanSourcesNote(
+    [...intlItems, ...indopacItems, ...straitItems],
+    shouldRenderMnd || data.mnd_recent_3d.length > 0
+  );
+
   return (
-    <article className="xl-canvas">
-      <XunleiCardHeader
-        kicker={`每日國際防務情資・${data.date_range_label}`}
-        title="國際軍事新聞"
-        dateBadge={dateBadge}
-        titleFontSize={52}
-      />
-
-      {/* 一、國際現勢 */}
-      <XunleiSectionPanel badge="一、國際現勢" meta="歐美／俄烏／中東">
-        {renderNewsList(intlItems)}
-      </XunleiSectionPanel>
-
-      {/* 二、亞太動態 */}
-      <XunleiSectionPanel badge="二、亞太動態" meta="印太盟國／美日韓菲">
-        {renderNewsList(indopacItems)}
-      </XunleiSectionPanel>
-
-      {/* 三、兩岸軍情（國防部每日 06:00 統計表 ＋ 兩岸重點） */}
-      <XunleiSectionPanel badge="三、兩岸軍情" meta="國防部每日 06:00 公布">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <table
+    <article
+      style={{
+        width: '1080px',
+        minWidth: '1080px',
+        maxWidth: '1080px',
+        boxSizing: 'border-box',
+        fontFamily: 'var(--xl-font-sans)',
+        backgroundColor: theme.exportBg,
+        backgroundImage: `linear-gradient(to right, ${theme.gridColor} 1px, transparent 1px), linear-gradient(to bottom, ${theme.gridColor} 1px, transparent 1px), ${theme.canvasBackground}`,
+        backgroundSize: '42px 42px, 42px 42px, 100% 100%',
+        padding: '18px 34px 26px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: isCompact ? '18px' : '16px',
+        position: 'relative',
+        overflow: 'hidden'
+      }}
+    >
+      {/* 頁首：右上斜切民國日期 ＋ 超大單行主標題 */}
+      <header
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+          paddingBottom: '14px',
+          borderBottom: `3px solid ${theme.headerRuleColor}`
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <div
             className="xl-tabular"
             style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              border: '1.5px solid var(--xl-panel-border)',
-              background: 'var(--xl-panel-bg-deep)',
-              textAlign: 'center',
-              fontSize: '22px'
+              background: theme.dateTabBg,
+              borderTop: `2.5px solid ${theme.dateTabBorder}`,
+              borderRight: `2.5px solid ${theme.dateTabBorder}`,
+              borderLeft: `5px solid ${theme.dateTabBorder}`,
+              borderBottom: `2.5px solid ${theme.dateTabBorder}`,
+              color: theme.dateTabColor,
+              fontSize: '30px',
+              fontWeight: 900,
+              letterSpacing: '0.04em',
+              padding: '4px 26px 4px 32px',
+              clipPath: 'polygon(10% 0, 100% 0, 100% 100%, 0% 100%)',
+              whiteSpace: 'nowrap'
             }}
           >
-            <thead>
-              <tr style={{ background: 'rgba(42, 75, 124, 0.55)', color: 'var(--xl-text-primary)' }}>
-                <th style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 900 }}>通報日期</th>
-                <th style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 900 }}>共機</th>
-                <th style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 900 }}>共艦</th>
-                <th style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 900 }}>公務船</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.mnd_recent_3d.slice(0, 3).map((row) => (
-                <tr key={row.date}>
-                  <td style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 700, color: 'var(--xl-text-secondary)' }}>
-                    {row.date}
-                  </td>
-                  <td
+            {topDateLabel}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+          {theme.headerStyle === 'double_slash' ? (
+            <span style={{ display: 'inline-flex', gap: '8px', flexShrink: 0 }} aria-hidden="true">
+              <span
+                style={{
+                  display: 'block',
+                  width: '12px',
+                  height: '58px',
+                  background: theme.headerAccentBar,
+                  transform: 'skewX(-18deg)'
+                }}
+              />
+              <span
+                style={{
+                  display: 'block',
+                  width: '12px',
+                  height: '58px',
+                  background: theme.headerAccentBar,
+                  transform: 'skewX(-18deg)'
+                }}
+              />
+            </span>
+          ) : (
+            <span
+              aria-hidden="true"
+              style={{
+                display: 'block',
+                width: '14px',
+                height: '62px',
+                borderRadius: '3px',
+                background: theme.headerAccentBar,
+                flexShrink: 0
+              }}
+            />
+          )}
+
+          <h1
+            className="xl-tabular"
+            style={{
+              margin: 0,
+              fontSize: '66px',
+              fontWeight: 900,
+              lineHeight: 1.08,
+              letterSpacing: '0.02em',
+              color: theme.headerTitleColor,
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {monthDayTitle} 國際・軍事新聞
+          </h1>
+        </div>
+      </header>
+
+      {/* 一、國際現勢 */}
+      {renderSection('國際現勢', renderNewsItems(intlItems))}
+
+      {/* 二、亞太動態 */}
+      {renderSection('亞太動態', renderNewsItems(indopacItems))}
+
+      {/* 三、兩岸軍情 */}
+      {renderSection(
+        '兩岸軍情',
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {renderNewsItems(straitItems)}
+
+          {shouldRenderMnd && data.mnd_recent_3d.length > 0 && (
+            <table
+              className="xl-tabular"
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                border: `2px solid ${theme.panelBorder}`,
+                background: theme.tableBg,
+                textAlign: 'center',
+                fontSize: isCompact ? '26px' : '24px'
+              }}
+            >
+              <thead>
+                <tr style={{ background: theme.tableHeaderBg, color: theme.tableHeaderColor }}>
+                  <th style={{ padding: '10px 12px', border: `1px solid ${theme.dividerColor}`, fontWeight: 900 }}>
+                    國防部通報
+                  </th>
+                  <th style={{ padding: '10px 12px', border: `1px solid ${theme.dividerColor}`, fontWeight: 900 }}>
+                    共機
+                  </th>
+                  <th style={{ padding: '10px 12px', border: `1px solid ${theme.dividerColor}`, fontWeight: 900 }}>
+                    共艦
+                  </th>
+                  <th style={{ padding: '10px 12px', border: `1px solid ${theme.dividerColor}`, fontWeight: 900 }}>
+                    公務船
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.mnd_recent_3d.slice(0, 3).map((row) => (
+                  <tr key={row.date}>
+                    <td
+                      style={{
+                        padding: '9px 12px',
+                        border: `1px solid ${theme.dividerColor}`,
+                        fontWeight: 800,
+                        color: theme.tableTextColor
+                      }}
+                    >
+                      {row.date}
+                    </td>
+                    <td
+                      style={{
+                        padding: '9px 12px',
+                        border: `1px solid ${theme.dividerColor}`,
+                        fontWeight: 900,
+                        color: row.aircraft >= 15 ? theme.tableAlertColor : theme.tableTextColor
+                      }}
+                    >
+                      {row.aircraft} 架次
+                    </td>
+                    <td
+                      style={{
+                        padding: '9px 12px',
+                        border: `1px solid ${theme.dividerColor}`,
+                        fontWeight: 800,
+                        color: theme.tableTextColor
+                      }}
+                    >
+                      {row.ships} 艘次
+                    </td>
+                    <td
+                      style={{
+                        padding: '9px 12px',
+                        border: `1px solid ${theme.dividerColor}`,
+                        fontWeight: 800,
+                        color: theme.tableTextColor
+                      }}
+                    >
+                      {row.official_vessels} 艘次
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {/* 四、情報研析 */}
+      {renderSection(
+        '情報研析',
+        <div style={{ display: 'flex', flexDirection: 'column', gap: isCompact ? '14px' : '16px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {analysisItems.map((item, idx) => (
+              <div
+                key={`${item.region}-${idx}`}
+                style={{
+                  paddingTop: idx === 0 ? '2px' : isCompact ? '14px' : '12px',
+                  paddingBottom: idx === analysisItems.length - 1 ? '2px' : isCompact ? '14px' : '12px',
+                  borderTop: idx === 0 ? 'none' : `2px solid ${theme.dividerColor}`,
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '16px'
+                }}
+              >
+                {renderBullet()}
+                <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+                  <div
                     style={{
-                      padding: '10px 14px',
-                      border: '1px solid var(--xl-panel-border)',
+                      fontSize: `${headlineSize}px`,
                       fontWeight: 900,
-                      color: row.aircraft >= 15 ? '#f87171' : 'var(--xl-text-primary)'
+                      lineHeight: 1.24,
+                      color: theme.headlineColor
                     }}
                   >
-                    {row.aircraft} 架次
-                  </td>
-                  <td style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 800, color: 'var(--xl-text-primary)' }}>
-                    {row.ships} 艘次
-                  </td>
-                  <td style={{ padding: '10px 14px', border: '1px solid var(--xl-panel-border)', fontWeight: 800, color: 'var(--xl-text-primary)' }}>
-                    {row.official_vessels} 艘次
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {renderNewsList(straitItems)}
-        </div>
-      </XunleiSectionPanel>
-
-      {/* 四、情報研析與綜合判斷 */}
-      <XunleiSectionPanel badge="四、情報研析" meta="情勢評估與綜合判斷">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {data.analysis.map((item, idx) => (
-              <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', fontSize: '21px', lineHeight: 1.48 }}>
-                <span className="xl-square-bullet" />
-                <div>
-                  <strong style={{ color: 'var(--xl-accent-yellow)', fontWeight: 900 }}>{item.region}：</strong>
-                  <span style={{ color: 'var(--xl-text-primary)', fontWeight: 500 }}>{item.text}</span>
+                    {item.region}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: `${bodySize}px`,
+                      fontWeight: 700,
+                      lineHeight: 1.44,
+                      color: theme.bodyColor,
+                      marginTop: '5px'
+                    }}
+                  >
+                    {trimBodyForDensity(item.text, bodyCharCap)}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
 
+          {!isCompact && data.judgment && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '18px',
+                background: theme.judgmentBg,
+                border: `2.5px solid ${theme.judgmentBorder}`,
+                borderRadius: '12px',
+                padding: '14px 20px'
+              }}
+            >
+              <span
+                style={{
+                  background: theme.judgmentTagBg,
+                  color: theme.judgmentTagColor,
+                  fontSize: '28px',
+                  fontWeight: 900,
+                  padding: '8px 18px',
+                  borderRadius: '8px',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
+                }}
+              >
+                綜合判斷
+              </span>
+              <span
+                style={{
+                  fontSize: '28px',
+                  fontWeight: 900,
+                  lineHeight: 1.4,
+                  color: theme.judgmentTextColor
+                }}
+              >
+                {data.judgment}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 頁尾：左下精簡來源 ＋ 右下斜切部隊落款緞帶 */}
+      <footer
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '20px',
+          paddingTop: '6px'
+        }}
+      >
+        <div
+          style={{
+            fontSize: '23px',
+            fontWeight: 700,
+            color: theme.sourceColor,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            flex: '1 1 auto'
+          }}
+        >
+          來源：{shortSource}（{monthDayTitle}彙整）
+        </div>
+
+        {showFooter && footerText.trim() && (
           <div
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '20px',
-              background: 'rgba(200, 30, 43, 0.18)',
-              border: '2px solid var(--xl-alert-red)',
-              borderRadius: '8px',
-              padding: '16px 20px'
+              gap: '12px',
+              background: theme.footerRibbonBg,
+              borderTop: `2.5px solid ${theme.footerRibbonBorder}`,
+              borderBottom: `2.5px solid ${theme.footerRibbonBorder}`,
+              borderRight: `2.5px solid ${theme.footerRibbonBorder}`,
+              borderLeft: `14px solid ${theme.footerRibbonAccent}`,
+              padding: '8px 28px 8px 22px',
+              transform: 'skewX(-14deg)',
+              flexShrink: 0
             }}
           >
             <span
               style={{
-                background: 'var(--xl-alert-red)',
-                color: '#F8FAFC',
-                fontSize: '24px',
+                display: 'inline-block',
+                transform: 'skewX(14deg)',
+                fontSize: '36px',
                 fontWeight: 900,
-                padding: '8px 18px',
-                borderRadius: '6px',
+                letterSpacing: '0.06em',
+                color: theme.footerRibbonColor,
                 whiteSpace: 'nowrap',
-                flexShrink: 0
+                fontStyle: 'italic'
               }}
             >
-              綜合判斷
-            </span>
-            <span style={{ fontSize: '23px', fontWeight: 900, lineHeight: 1.42, color: 'var(--xl-accent-yellow)' }}>
-              {data.judgment}
+              {footerText.trim()}
             </span>
           </div>
-        </div>
-      </XunleiSectionPanel>
-
-      <XunleiCardFooter
-        sourceText="資料來源：國防部官網、USNI News、Defense News、Breaking Defense、公開媒體彙整"
-        footerText={footerText}
-        showFooter={showFooter}
-      />
+        )}
+      </footer>
     </article>
   );
 };

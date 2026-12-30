@@ -31,9 +31,15 @@ import type {
 import { IntlNewsCardTemplate } from './IntlNewsCardTemplate';
 import { PlaAnalysisCardTemplate } from './PlaAnalysisCardTemplate';
 import { ThunderCardPanel } from './ThunderCardPanel';
-import { cleanNewsTitle } from './newsUtils';
+import { cleanNewsTitle, normalizeSourceName, sanitizeNewsBody } from './newsUtils';
 import type { ThunderCardEditorialOverrides } from './thunderCardAdapter';
-import { buildCardAiPrompt, PROMPT_ART_STYLES } from './promptGenerator';
+import { buildCardAiPrompt, getPromptStylesForCard, PROMPT_ART_STYLES } from './promptGenerator';
+import {
+  getIntlNewsTheme,
+  INTL_NEWS_THEMES,
+  type IntlNewsDensity,
+  type IntlNewsThemeId
+} from './intlNewsThemes';
 import { fetchLiveHukouWeather, isWeatherSnapshotStale } from './liveWeatherClient';
 import { useS1Auth } from '../auth/S1AuthContext';
 import { S1AuthGate, S1UserBadge } from '../auth/S1AuthGate';
@@ -95,6 +101,19 @@ function makeEmptyPla(rocDate = ''): PlaAnalysisCardData {
 }
 
 const CARD_WIDTH = 1080;
+const INTL_THEME_STORAGE_KEY = 'xunlei_intl_news_theme_v1';
+
+function readSavedIntlTheme(): IntlNewsThemeId {
+  try {
+    const saved = window.localStorage.getItem(INTL_THEME_STORAGE_KEY);
+    if (saved && INTL_NEWS_THEMES.some((t) => t.id === saved)) {
+      return saved as IntlNewsThemeId;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'thunder_cyan';
+}
 
 function readInitialCard(): CardKind {
   if (typeof window === 'undefined') return 'weather';
@@ -113,6 +132,9 @@ export const DailyCardsStudio: React.FC = () => {
   const [weatherOverrides, setWeatherOverrides] = useState<ThunderCardEditorialOverrides>({});
   const [weatherRefreshing, setWeatherRefreshing] = useState(false);
   const [weatherLiveSource, setWeatherLiveSource] = useState<'static' | 'live'>('static');
+  const [intlTheme, setIntlTheme] = useState<IntlNewsThemeId>(readSavedIntlTheme);
+  const [intlDensity, setIntlDensity] = useState<IntlNewsDensity>('compact_large');
+  const [showMndOnCompact, setShowMndOnCompact] = useState(false);
   const [footerText, setFooterText] = useState('迅雷部隊關心您');
   const [showFooter, setShowFooter] = useState(true);
   const [exporting, setExporting] = useState(false);
@@ -338,11 +360,23 @@ export const DailyCardsStudio: React.FC = () => {
       window.clearTimeout(t2);
       window.removeEventListener('resize', updateMetrics);
     };
-  }, [activeCard, weatherData, intlData, plaData, showFooter, footerText]);
+  }, [activeCard, weatherData, intlData, plaData, showFooter, footerText, intlTheme, intlDensity, showMndOnCompact, intelLoaded]);
+
+  const handleSelectIntlTheme = (nextTheme: IntlNewsThemeId) => {
+    setIntlTheme(nextTheme);
+    try {
+      window.localStorage.setItem(INTL_THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const openPromptModal = (customStyleId?: string) => {
     if (!snapshot || !weatherData || !intlData || !plaData) return;
-    const styleId = customStyleId || promptStyleId;
+    const styles = getPromptStylesForCard(activeCard);
+    const defaultForCard = activeCard === 'intl_news' ? intlTheme : promptStyleId;
+    const candidateId = customStyleId || defaultForCard;
+    const styleId = styles.some((s) => s.id === candidateId) ? candidateId : styles[0].id;
     setPromptStyleId(styleId);
     setPromptDraft(
       buildCardAiPrompt({
@@ -352,6 +386,8 @@ export const DailyCardsStudio: React.FC = () => {
         weatherData,
         weatherOverrides,
         intlData,
+        intlDensity,
+        showMndTable: showMndOnCompact,
         plaData,
         footerText,
         showFooter
@@ -362,8 +398,9 @@ export const DailyCardsStudio: React.FC = () => {
   };
 
   const handleRandomPromptStyle = () => {
-    const others = PROMPT_ART_STYLES.filter((s) => s.id !== promptStyleId);
-    const next = others[Math.floor(Math.random() * others.length)] || PROMPT_ART_STYLES[0];
+    const styles = getPromptStylesForCard(activeCard);
+    const others = styles.filter((s) => s.id !== promptStyleId);
+    const next = others[Math.floor(Math.random() * others.length)] || styles[0];
     openPromptModal(next.id);
   };
 
@@ -430,12 +467,14 @@ export const DailyCardsStudio: React.FC = () => {
       const node = exportNodeRef.current;
       const naturalHeight = Math.max(800, node.scrollHeight);
       const dateCode = snapshot.roc_date.replace(/\.$/, '').replace(/\./g, '');
+      const intlThemeSpec = getIntlNewsTheme(intlTheme);
       const cardNameMap: Record<CardKind, string> = {
         weather: '每日氣象戰情圖卡_新竹湖口',
-        intl_news: '國際軍事新聞圖卡',
+        intl_news: `國際軍事新聞圖卡_${intlThemeSpec.shortLabel}`,
         pla_analysis: '共情敵情研析圖卡'
       };
       const filename = `${dateCode}_${cardNameMap[activeCard]}.png`;
+      const exportBg = activeCard === 'intl_news' ? intlThemeSpec.exportBg : '#0A1628';
 
       const isIOS =
         typeof navigator !== 'undefined' &&
@@ -466,7 +505,7 @@ export const DailyCardsStudio: React.FC = () => {
             skipFonts: opt.skipFonts,
             width: CARD_WIDTH,
             height: naturalHeight,
-            backgroundColor: '#0A1628',
+            backgroundColor: exportBg,
             style: {
               transform: 'none',
               margin: '0',
@@ -536,11 +575,19 @@ export const DailyCardsStudio: React.FC = () => {
   };
 
   const applyCandidateToSlot = (cand: CandidateNewsItem, slotIdx: number) => {
-    const cleanTitle = cleanNewsTitle(cand.title, 26);
+    const cleanTitle = cleanNewsTitle(cand.title, 22);
+    const cleanSrc = normalizeSourceName(cand.source);
+    const cleanSum = sanitizeNewsBody(cand.summary || '');
+    const hasRealSum = cleanSum.length >= 22 && !cleanSum.startsWith(cleanTitle.slice(0, 10));
+    const srcLead = cleanSrc ? `據${cleanSrc}報導，` : '外電報導指出，';
+    const rawBody = hasRealSum
+      ? `${cand.date_short ? `${cand.date_short} ` : ''}${cleanSum}`
+      : `${cand.date_short ? `${cand.date_short} ` : ''}${srcLead}${cand.title}。`;
+    const body = sanitizeNewsBody(rawBody);
     const newsItem: NewsItem = {
       title: cleanTitle,
-      body: `${cand.date_short ? `${cand.date_short} ` : ''}據${cand.source}報導，${cand.title}。`,
-      source: cand.source,
+      body: /[。！？]$/.test(body) ? body : `${body}。`,
+      source: cleanSrc || cand.source,
       url: cand.url
     };
 
@@ -762,13 +809,112 @@ export const DailyCardsStudio: React.FC = () => {
         ) : (
         /* 國際軍事新聞／共情敵情研析：1080px 預覽 ＋ 右側快速編輯與新聞候選池 */
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-          <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center">
-            <div className="w-full flex items-center justify-between text-xs text-slate-300 mb-3">
-              <span className="font-bold text-white">迅雷戰情圖卡即時預覽（畫布固定寬度 1080px）</span>
-              <span className="font-mono-num text-[#FFC72C]">
-                1080 × {measuredHeight} px（匯出 2x = 2160 × {measuredHeight * 2} px）
-              </span>
-            </div>
+          <section className="xl:col-span-7 app-widget rounded-xl bg-[#0A1628]/90 border border-[#2A4B7C] p-3.5 flex flex-col items-center gap-3">
+            {activeCard === 'intl_news' ? (
+              <div className="w-full space-y-2.5 border-b border-[#2A4B7C]/70 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-black text-white">
+                      國際・軍事新聞圖卡（六款大字模板・手機直讀優化）
+                    </div>
+                    <div className="font-mono-num text-[11px] text-[#FFC72C] mt-0.5">
+                      1080 × {measuredHeight} px（匯出 2x = 2160 × {measuredHeight * 2} px）
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openPromptModal(intlTheme)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FFC72C]/70 bg-[#FFC72C]/15 hover:bg-[#FFC72C] hover:text-[#0A1628] text-xs font-black text-[#FFC72C] transition cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      生成 AI 提示詞
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportPng}
+                      disabled={exporting}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FFC72C] hover:bg-amber-300 disabled:opacity-60 text-[#0A1628] font-black text-xs cursor-pointer shadow"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      {exporting ? '合成中...' : '下載高清 PNG'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* 六款視覺模板切換（手機 3×2、桌機 6 欄，與天氣頁操作一致） */}
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                  {INTL_NEWS_THEMES.map((t) => {
+                    const active = intlTheme === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleSelectIntlTheme(t.id)}
+                        title={t.tagline}
+                        className={`px-2 py-2 rounded-lg border text-xs font-black transition cursor-pointer truncate ${
+                          active
+                            ? 'bg-[#FFC72C]/15 text-[#FFC72C] border-[#FFC72C] shadow-[0_0_0_1px_#FFC72C]'
+                            : 'bg-[#081221] text-slate-200 border-[#2A4B7C] hover:bg-[#162A4A]'
+                        }`}
+                      >
+                        {t.shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 版面密度（大字精要 vs 完整詳報）＋ 國防部 3 日共軍表開關 */}
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <div className="inline-flex rounded-lg bg-[#081221] border border-[#2A4B7C] p-0.5">
+                    <button
+                      type="button"
+                      aria-pressed={intlDensity === 'compact_large'}
+                      onClick={() => setIntlDensity('compact_large')}
+                      className={`px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${
+                        intlDensity === 'compact_large'
+                          ? 'bg-sky-500 text-slate-950'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      大字精要版（對標範例）
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={intlDensity === 'full_detail'}
+                      onClick={() => setIntlDensity('full_detail')}
+                      className={`px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${
+                        intlDensity === 'full_detail'
+                          ? 'bg-sky-500 text-slate-950'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      完整詳報版（含共軍表）
+                    </button>
+                  </div>
+
+                  {intlDensity === 'compact_large' && (
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#081221] border border-[#2A4B7C] text-slate-200 font-semibold cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={showMndOnCompact}
+                        onChange={(e) => setShowMndOnCompact(e.target.checked)}
+                        className="accent-[#FFC72C]"
+                      />
+                      附國防部 3 日共軍表
+                    </label>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="w-full flex items-center justify-between text-xs text-slate-300">
+                <span className="font-bold text-white">迅雷戰情圖卡即時預覽（畫布固定寬度 1080px）</span>
+                <span className="font-mono-num text-[#FFC72C]">
+                  1080 × {measuredHeight} px（匯出 2x = 2160 × {measuredHeight * 2} px）
+                </span>
+              </div>
+            )}
 
             <div
               ref={previewWrapRef}
@@ -789,6 +935,9 @@ export const DailyCardsStudio: React.FC = () => {
                       candidatePools={snapshot.candidate_pools}
                       footerText={footerText}
                       showFooter={showFooter}
+                      themeId={intlTheme}
+                      density={intlDensity}
+                      showMndTable={showMndOnCompact}
                     />
                   )}
                   {activeCard === 'pla_analysis' && (
@@ -1059,7 +1208,7 @@ export const DailyCardsStudio: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-                  {PROMPT_ART_STYLES.map((st) => {
+                  {getPromptStylesForCard(activeCard).map((st) => {
                     const active = promptStyleId === st.id;
                     return (
                       <button
