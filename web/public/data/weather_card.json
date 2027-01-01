@@ -1,70 +1,60 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T16:00:27+08:00",
-  "display_time": "2026-12-31 16:00 UTC+8",
-  "roc_date": "115.12.31.",
-  "roc_date_with_day": "115.12.31.(四)",
-  "month_day_label": "12月31日(四)",
+  "generated_at": "2027-01-01T10:04:23+08:00",
+  "display_time": "2027-01-01 10:04 UTC+8",
+  "roc_date": "116.01.01.",
+  "roc_date_with_day": "116.01.01.(五)",
+  "month_day_label": "1月1日(五)",
   "default_footer": "迅雷部隊關心您",
   "hukou_weather": {
     "location": "新竹湖口",
-    "date_label": "12月31日(四)",
-    "roc_date": "115.12.31.",
+    "date_label": "1月1日(五)",
+    "roc_date": "116.01.01.",
     "condition": "毛毛雨",
-    "temp_min": 14,
-    "temp_max": 23,
-    "apparent_min": 14,
-    "apparent_max": 23,
-    "wind_text": "西南 4級",
-    "wind_ms": 5.8,
-    "rain_prob_pct": 29,
-    "humidity_pct": 83,
+    "temp_min": 11,
+    "temp_max": 16,
+    "apparent_min": 6,
+    "apparent_max": 15,
+    "wind_text": "東北 5級",
+    "wind_ms": 8.7,
+    "rain_prob_pct": 100,
+    "humidity_pct": 72,
     "heat_danger": {
-      "index": 31,
-      "level": "watch",
-      "label": "注意"
+      "index": 23,
+      "level": "safe",
+      "label": "安全"
     },
     "guanyin_sun_tide": {
       "sunrise": "0640",
       "sunrise_window": "0740～0940",
       "high_tides": [
-        "0400",
-        "1700"
+        "0500",
+        "1800"
       ],
       "high_tide_windows": [
-        "0100～0200",
-        "1400～1500"
+        "0200～0300",
+        "1500～1600"
       ],
       "overlap_text": "無"
     },
     "trend_6d": [
-      {
-        "date": "2026-12-31",
-        "label": "12/31",
-        "weekday": "四",
-        "temp_min": 14,
-        "temp_max": 23,
-        "rain_prob": 29,
-        "rain_mm": 1.4,
-        "weather_label": "毛毛雨"
-      },
       {
         "date": "2027-01-01",
         "label": "1/1",
         "weekday": "五",
         "temp_min": 11,
         "temp_max": 16,
-        "rain_prob": 67,
-        "rain_mm": 2.9,
-        "weather_label": "陣毛毛雨"
+        "rain_prob": 100,
+        "rain_mm": 3.4,
+        "weather_label": "毛毛雨"
       },
       {
         "date": "2027-01-02",
         "label": "1/2",
         "weekday": "六",
         "temp_min": 11,
-        "temp_max": 15,
-        "rain_prob": 20,
+        "temp_max": 14,
+        "rain_prob": 67,
         "rain_mm": 0,
         "weather_label": "陰天"
       },
@@ -73,7 +63,7 @@
         "label": "1/3",
         "weekday": "日",
         "temp_min": 11,
-        "temp_max": 17,
+        "temp_max": 18,
         "rain_prob": 2,
         "rain_mm": 0,
         "weather_label": "多雲時晴"
@@ -82,11 +72,11 @@
         "date": "2027-01-04",
         "label": "1/4",
         "weekday": "一",
-        "temp_min": 14,
+        "temp_min": 13,
         "temp_max": 21,
-        "rain_prob": 29,
-        "rain_mm": 0,
-        "weather_label": "陰天"
+        "rain_prob": 14,
+        "rain_mm": 0.6,
+        "weather_label": "微毛毛雨"
       },
       {
         "date": "2027-01-05",
@@ -94,14 +84,24 @@
         "weekday": "二",
         "temp_min": 15,
         "temp_max": 19,
-        "rain_prob": 73,
-        "rain_mm": 5.1,
-        "weather_label": "毛毛雨"
+        "rain_prob": 43,
+        "rain_mm": 0.3,
+        "weather_label": "微毛毛雨"
+      },
+      {
+        "date": "2027-01-06",
+        "label": "1/6",
+        "weekday": "三",
+        "temp_min": 13,
+        "temp_max": 16,
+        "rain_prob": 37,
+        "rain_mm": 1.2,
+        "weather_label": "微毛毛雨"
       }
     ],
     "analysis_points": [
-      "今（31）日新竹湖口地區毛毛雨，氣溫 14～23°C（體感 14～23°C），日夜溫差偏大，早晚請注意保暖。",
-      "未來一週以 1/1(五) 水氣偏多、降雨機率較高（最高 67%），戶外訓練請預作防雨準備。",
+      "今（1）日新竹湖口地區毛毛雨，氣溫 11～16°C（體感 6～15°C），早晚偏涼，請依操課環境適時添減衣物。",
+      "未來一週以 1/2(六) 水氣偏多、降雨機率較高（最高 67%），戶外訓練請預作防雨準備。",
       "受冷空氣影響，1/1(五)前後清晨低溫下探 11°C；本日桃園觀音日照潮汐重疊時段為「無」。"
     ],
     "headline_tip": "早晚注意保暖｜1/1前後低溫下探 11°C",
