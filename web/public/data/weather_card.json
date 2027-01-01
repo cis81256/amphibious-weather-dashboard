@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T10:04:23+08:00",
-  "display_time": "2027-01-01 10:04 UTC+8",
+  "generated_at": "2027-01-01T16:32:08+08:00",
+  "display_time": "2027-01-01 16:32 UTC+8",
   "roc_date": "116.01.01.",
   "roc_date_with_day": "116.01.01.(五)",
   "month_day_label": "1月1日(五)",
@@ -16,7 +16,7 @@
     "apparent_min": 6,
     "apparent_max": 15,
     "wind_text": "東北 5級",
-    "wind_ms": 8.7,
+    "wind_ms": 8.8,
     "rain_prob_pct": 100,
     "humidity_pct": 72,
     "heat_danger": {
@@ -52,9 +52,9 @@
         "date": "2027-01-02",
         "label": "1/2",
         "weekday": "六",
-        "temp_min": 11,
+        "temp_min": 10,
         "temp_max": 14,
-        "rain_prob": 67,
+        "rain_prob": 53,
         "rain_mm": 0,
         "weather_label": "陰天"
       },
@@ -62,11 +62,11 @@
         "date": "2027-01-03",
         "label": "1/3",
         "weekday": "日",
-        "temp_min": 11,
-        "temp_max": 18,
-        "rain_prob": 2,
+        "temp_min": 10,
+        "temp_max": 17,
+        "rain_prob": 0,
         "rain_mm": 0,
-        "weather_label": "多雲時晴"
+        "weather_label": "陰天"
       },
       {
         "date": "2027-01-04",
@@ -74,18 +74,18 @@
         "weekday": "一",
         "temp_min": 13,
         "temp_max": 21,
-        "rain_prob": 14,
-        "rain_mm": 0.6,
-        "weather_label": "微毛毛雨"
+        "rain_prob": 18,
+        "rain_mm": 0,
+        "weather_label": "晴時多雲"
       },
       {
         "date": "2027-01-05",
         "label": "1/5",
         "weekday": "二",
         "temp_min": 15,
-        "temp_max": 19,
-        "rain_prob": 43,
-        "rain_mm": 0.3,
+        "temp_max": 18,
+        "rain_prob": 49,
+        "rain_mm": 0.1,
         "weather_label": "微毛毛雨"
       },
       {
@@ -93,18 +93,18 @@
         "label": "1/6",
         "weekday": "三",
         "temp_min": 13,
-        "temp_max": 16,
-        "rain_prob": 37,
+        "temp_max": 17,
+        "rain_prob": 54,
         "rain_mm": 1.2,
         "weather_label": "微毛毛雨"
       }
     ],
     "analysis_points": [
       "今（1）日新竹湖口地區毛毛雨，氣溫 11～16°C（體感 6～15°C），早晚偏涼，請依操課環境適時添減衣物。",
-      "未來一週以 1/2(六) 水氣偏多、降雨機率較高（最高 67%），戶外訓練請預作防雨準備。",
-      "受冷空氣影響，1/1(五)前後清晨低溫下探 11°C；本日桃園觀音日照潮汐重疊時段為「無」。"
+      "未來一週以 1/2(六)、1/5(二) 水氣偏多、降雨機率較高（最高 53%），戶外訓練請預作防雨準備。",
+      "受冷空氣影響，1/2(六)前後清晨低溫下探 10°C；本日桃園觀音日照潮汐重疊時段為「無」。"
     ],
-    "headline_tip": "早晚注意保暖｜1/1前後低溫下探 11°C",
+    "headline_tip": "早晚注意保暖｜1/2前後低溫下探 10°C",
     "source_note": "資料來源：Open-Meteo（新竹湖口／桃園觀音實測與預報）、中央氣象署公開基準"
   }
 }
